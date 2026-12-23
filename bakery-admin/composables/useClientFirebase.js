@@ -29,7 +29,6 @@ export const useClientFirebase = () => {
         measurementId: "G-5X6YLGVP1Z"
       }
 
-      console.log('🔄 Initializing Client Firebase...')
       const app = initializeApp(firebaseConfig)
 
       clientAuth = getAuth(app)
@@ -37,10 +36,6 @@ export const useClientFirebase = () => {
       clientStorage = getStorage(app)
 
       clientFirebaseInitialized = true
-      console.log('✅ Client Firebase initialized successfully')
-      console.log('✅ Auth:', !!clientAuth)
-      console.log('✅ Database:', !!clientDb)
-      console.log('✅ Storage:', !!clientStorage)
 
     } catch (error) {
       console.error('❌ Client Firebase initialization failed:', error)

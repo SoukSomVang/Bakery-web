@@ -20,38 +20,28 @@ import {
 import { sortByCreatedAtDesc } from '../../shared-configs/sort-utils.js'
 
 const getFirebaseInstances = () => {
-  console.log('🔧 Using client-side Firebase configuration...')
-
   // Use client-side Firebase initialization
   const { db, auth, storage } = useClientFirebase()
 
-  console.log('✅ Auth from client config:', !!auth)
-  console.log('✅ Database from client config:', !!db)
-  console.log('✅ Storage from client config:', !!storage)
-
   return {
     db: db,
+    auth: auth,
     storage: storage
   }
 }
 
 export const useFirebase = () => {
-  console.log('🔧 useFirebase called')
-
   // Get Firebase instances
-  const { db, storage } = getFirebaseInstances()
+  const { db, auth, storage } = getFirebaseInstances()
 
-  // Debug database initialization
-  console.log('📊 Database check:', !!db)
-  console.log('📊 Storage check:', !!storage)
+  // Audit trail: who made each change (M3). Rules check isAdmin() only.
+  const currentEmail = () => auth?.currentUser?.email || null
 
   if (!db) {
     console.error('❌ Firebase Database is not initialized in useFirebase')
     console.error('Please check the Firebase configuration')
     console.error('This might indicate that Firestore is not enabled in your Firebase project.')
-    console.error('Please visit: https://console.firebase.google.com/project/bakery-house-f7e32/firestore')
-  } else {
-    console.log('✅ Firebase Database found in useFirebase')
+    console.error('Please visit: https://console.firebase.google.com/project/bakery-house-bf7a5/firestore')
   }
 
   const $db = db
@@ -88,16 +78,17 @@ export const useFirebase = () => {
         const errorMessage = 'Firebase Database is not initialized. Please check your Firebase configuration.'
         console.error('❌', errorMessage)
         console.error('This usually means Firestore is not enabled in your Firebase project.')
-        console.error('Please visit: https://console.firebase.google.com/project/bakery-house-f7e32/firestore')
+        console.error('Please visit: https://console.firebase.google.com/project/bakery-house-bf7a5/firestore')
         console.error('And click "Create database" if you haven\'t already.')
         throw new Error(errorMessage)
       }
       const docRef = await addDoc(collection($db, 'bakeryItems'), {
         ...item,
         createdAt: new Date(),
-        updatedAt: new Date()
+        createdBy: currentEmail(),
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       })
-      console.log('✅ Bakery item added successfully with ID:', docRef.id)
       return docRef.id
     } catch (error) {
       console.error('❌ Error adding bakery item:', error)
@@ -115,7 +106,8 @@ export const useFirebase = () => {
       const docRef = doc($db, 'bakeryItems', id)
       await updateDoc(docRef, {
         ...item,
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       })
     } catch (error) {
       console.error('Error updating bakery item:', error)
@@ -148,7 +140,9 @@ export const useFirebase = () => {
       const docRef = await addDoc(collection($db, 'storageData'), {
         ...data,
         createdAt: new Date(),
-        updatedAt: new Date()
+        createdBy: currentEmail(),
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       })
       return docRef.id
     } catch (error) {
@@ -162,7 +156,8 @@ export const useFirebase = () => {
       const docRef = doc($db, 'storageData', id)
       await updateDoc(docRef, {
         ...data,
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       })
     } catch (error) {
       console.error('Error updating storage data:', error)
@@ -195,7 +190,9 @@ export const useFirebase = () => {
       const docRef = await addDoc(collection($db, 'branches'), {
         ...branch,
         createdAt: new Date(),
-        updatedAt: new Date()
+        createdBy: currentEmail(),
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       })
       return docRef.id
     } catch (error) {
@@ -209,7 +206,8 @@ export const useFirebase = () => {
       const docRef = doc($db, 'branches', id)
       await updateDoc(docRef, {
         ...branch,
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       })
     } catch (error) {
       console.error('Error updating branch:', error)
@@ -257,7 +255,9 @@ export const useFirebase = () => {
       const docRef = await addDoc(collection($db, 'bakeries'), {
         ...bakery,
         createdAt: new Date(),
-        updatedAt: new Date()
+        createdBy: currentEmail(),
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       })
       return docRef.id
     } catch (error) {
@@ -271,7 +271,8 @@ export const useFirebase = () => {
       const docRef = doc($db, 'bakeries', id)
       await updateDoc(docRef, {
         ...bakery,
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       })
     } catch (error) {
       console.error('Error updating bakery:', error)
@@ -352,9 +353,10 @@ export const useFirebase = () => {
       const docRef = await addDoc(collection($db, 'bakeryTypes'), {
         ...type,
         createdAt: new Date(),
-        updatedAt: new Date()
+        createdBy: currentEmail(),
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       })
-      console.log('✅ Bakery type added successfully with ID:', docRef.id)
       return docRef.id
     } catch (error) {
       console.error('❌ Error adding bakery type:', error)
@@ -367,7 +369,8 @@ export const useFirebase = () => {
       const docRef = doc($db, 'bakeryTypes', id)
       await updateDoc(docRef, {
         ...type,
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       })
     } catch (error) {
       console.error('Error updating bakery type:', error)
@@ -422,10 +425,11 @@ export const useFirebase = () => {
       const docRef = await addDoc(collection($db, 'news'), {
         ...news,
         createdAt: new Date(),
+        createdBy: currentEmail(),
         updatedAt: new Date(),
+        updatedBy: currentEmail(),
         publishedAt: news.isPublished ? new Date() : null
       })
-      console.log('✅ News added successfully with ID:', docRef.id)
       return docRef.id
     } catch (error) {
       console.error('❌ Error adding news:', error)
@@ -438,7 +442,8 @@ export const useFirebase = () => {
       const docRef = doc($db, 'news', id)
       const updateData = {
         ...news,
-        updatedAt: new Date()
+        updatedAt: new Date(),
+        updatedBy: currentEmail()
       }
 
       // Update publishedAt if status changed to published
