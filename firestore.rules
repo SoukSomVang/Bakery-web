@@ -5,7 +5,7 @@ service cloud.firestore {
     // anyone can create a Firebase account with the site's public API key.
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email in ['ADMIN_EMAIL_HERE'];
+        && request.auth.token.email in ['bakeryhousebk@gmail.com'];
     }
 
     // Content shown on the public website: anyone can read, only admins write.
