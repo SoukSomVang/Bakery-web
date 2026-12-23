@@ -1,5 +1,6 @@
 <template>
-  <div class="flex min-h-screen bg-gray-100">
+  <NuxtPage v-if="$route.path === '/login'" />
+  <div v-else class="flex min-h-screen bg-gray-100">
     <!-- Sidebar -->
     <div class="bg-gray-800 text-white w-64 min-h-screen p-4">
       <div class="mb-8">
@@ -70,6 +71,14 @@
           News
         </NuxtLink>
       </nav>
+
+      <div class="mt-8 pt-4 border-t border-gray-700">
+        <p v-if="user" class="px-4 text-xs text-gray-400 truncate" :title="user.email">{{ user.email }}</p>
+        <button type="button" class="nav-link w-full mt-2" @click="onLogout">
+          <i class="mdi mdi-logout w-5 h-5"></i>
+          Log out
+        </button>
+      </div>
     </div>
 
     <!-- Main Content -->
@@ -83,6 +92,12 @@
 </template>
 
 <script setup>
+const { user, logout } = useAdminAuth()
+const onLogout = async () => {
+  await logout()
+  await navigateTo('/login')
+}
+
 // Meta tags for admin panel
 useSeoMeta({
   title: "Bakery Admin Panel",
@@ -98,7 +113,10 @@ useHead({
   link: [
     {
       rel: 'stylesheet',
-      href: 'https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css'
+      // Pinned version + SRI hash (H4): a changed file on the CDN is refused.
+      href: 'https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css',
+      integrity: 'sha384-HphS8cQyN+eYiJ5PMbzShG6qZdRtvHPVLPkYb8JwMkmNgaIxrFVDhQe3jIbq3EZ2',
+      crossorigin: 'anonymous'
     }
   ]
 });
