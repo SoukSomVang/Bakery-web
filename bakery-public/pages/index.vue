@@ -18,10 +18,10 @@
 
       <!-- White Card Overlay -->
       <div
-        class="absolute top-1/2 left-1/2 md:left-2/3 transform -translate-x-1/2 -translate-y-1/2 z-10 px-4 w-full flex justify-center"
+        class="absolute top-1/2 left-1/2 lg:left-2/3 transform -translate-x-1/2 -translate-y-1/2 z-10 px-4 w-full flex justify-center"
       >
         <div
-          class="bg-white/70 backdrop-blur-sm py-8 md:py-12 px-6 md:px-16 shadow-2xl rounded-lg animate-fade-in-up w-[90%] sm:w-[600px] md:w-[800px] max-w-3xl"
+          class="bg-white/70 backdrop-blur-sm py-8 md:py-12 px-6 md:px-12 xl:px-16 shadow-2xl rounded-lg animate-fade-in-up w-[90%] sm:w-[560px] lg:w-[640px] xl:w-[800px] max-w-3xl"
         >
           <!-- Logo -->
           <div class="flex justify-center mb-6">
@@ -56,18 +56,18 @@
     <section class="w-full bg-gray-50 py-16 scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-4xl font-bold text-gray-800 mb-4">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
             {{ t('home.whyChoose') }}
           </h2>
-          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
             {{ t('home.commitment') }}
           </p>
         </div>
         <div class="grid lg:grid-cols-2 gap-8 items-center">
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-4">
             <!-- Feature 1 -->
             <div
-              class="bg-red-800 text-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              class="bg-red-800 text-white p-5 sm:p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <div
                 class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4"
@@ -82,7 +82,7 @@
 
             <!-- Feature 2 -->
             <div
-              class="bg-white p-6 shadow-lg rounded-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              class="bg-white p-5 sm:p-6 shadow-lg rounded-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <div
                 class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4"
@@ -99,7 +99,7 @@
 
             <!-- Feature 3 -->
             <div
-              class="bg-white p-6 shadow-lg rounded-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              class="bg-white p-5 sm:p-6 shadow-lg rounded-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <div
                 class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4"
@@ -116,7 +116,7 @@
 
             <!-- Feature 4 -->
             <div
-              class="bg-red-800 text-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              class="bg-red-800 text-white p-5 sm:p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <div
                 class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4"
@@ -149,7 +149,7 @@
         class="w-full px-6 sm:px-12 md:px-20 lg:pe-40 flex items-center justify-center md:justify-end"
       >
         <button
-          class="text-2xl sm:text-3xl text-white font-semibold bg-red-800 mb-8 md:mb-12 px-8 sm:px-10 md:px-12 py-3 sm:py-4 rounded-full cursor-pointer transition-all duration-300 hover:bg-red-900"
+          class="text-xl sm:text-3xl text-white font-semibold bg-red-800 mb-8 md:mb-12 px-8 sm:px-10 md:px-12 py-3 sm:py-4 rounded-full cursor-pointer transition-all duration-300 hover:bg-red-900"
           @click="$router.push('/products')"
         >
           {{ t('home.allBakery') }}
@@ -158,9 +158,9 @@
     </section>
 
     <!-- Product Showcase -->
-    <section class="py-16 bg-white scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out">
+    <section class="py-12 md:py-16 bg-white overflow-hidden scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out">
       <div class="container mx-auto px-4">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           <div class="order-2 lg:order-1">
             <div class="max-w-lg">
               <span
@@ -168,7 +168,7 @@
                 >{{ t('home.wholeBreadSection.featuredProduct') }}</span
               >
               <h2
-                class="text-4xl lg:text-5xl font-bold mb-6 text-gray-800 leading-tight"
+                class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-gray-800 leading-tight"
               >
                 {{ t('home.wholeBreadSection.title') }}
               </h2>
@@ -188,7 +188,7 @@
           <div class="order-1 lg:order-2 flex justify-center">
             <div class="relative max-w-sm w-full">
               <div
-                class="absolute inset-0 bg-gradient-to-r from-red-100 to-orange-100 rounded-2xl transform rotate-6"
+                class="absolute inset-0 bg-gradient-to-r from-red-100 to-orange-100 rounded-2xl transform rotate-3 sm:rotate-6"
               ></div>
               <img
                 :src="wholeBreadImage"
@@ -205,14 +205,14 @@
     <section class="py-16 bg-gray-50 scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-4xl font-bold text-gray-800 mb-4">{{ t('home.ourCustomers') }}</h2>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">{{ t('home.ourCustomers') }}</h2>
           <!-- <p class="text-lg text-gray-600">
             Bringing quality products to your table
           </p> -->
         </div>
 
         <!-- Brand Cards -->
-        <div class="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="grid sm:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
           <!-- Kafepa Card -->
           <a
             :href="brands[0].link"
@@ -220,15 +220,15 @@
             rel="noopener noreferrer"
             class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
           >
-            <div class="w-full h-64 bg-gray-50">
+            <div class="w-full h-48 sm:h-64 bg-gray-50">
               <img
                 :src="brands[0].image"
                 :alt="brands[0].name"
                 class="w-full h-full object-cover"
               />
             </div>
-            <div class="p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
+            <div class="p-5 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
                 {{ brands[0].name }}
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
@@ -247,15 +247,15 @@
             rel="noopener noreferrer"
             class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
           >
-            <div class="w-full h-64 bg-gray-50">
+            <div class="w-full h-48 sm:h-64 bg-gray-50">
               <img
                 :src="brands[1].image"
                 :alt="brands[1].name"
                 class="w-full h-full object-cover"
               />
             </div>
-            <div class="p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
+            <div class="p-5 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
                 {{ brands[1].name }}
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
@@ -278,14 +278,14 @@
       <div class="container mx-auto px-4">
         <!-- Section Header -->
         <div class="text-center mb-12">
-          <h2 class="text-4xl font-bold text-gray-800 mb-4">{{ t('news.title') }}</h2>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">{{ t('news.title') }}</h2>
           <p class="text-lg text-gray-600">{{ t('news.subtitle') }}</p>
         </div>
 
         <!-- Loading Skeletons -->
         <div
           v-if="newsLoading"
-          class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
         >
           <div
             v-for="n in 3"
@@ -305,7 +305,7 @@
         <!-- News Cards Grid (up to 3 newest) -->
         <div
           v-else
-          class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
         >
           <div
             v-for="item in latestNews"

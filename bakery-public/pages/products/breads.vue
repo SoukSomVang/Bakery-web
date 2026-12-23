@@ -2,15 +2,15 @@
   <div class="min-h-screen bg-gray-50">
 
     <!-- Products Section -->
-    <section class="py-16">
+    <section class="py-10 md:py-16">
       <div class="container mx-auto px-4">
         <!-- Loading State with Skeleton -->
-        <div v-if="loading" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div v-if="loading" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 mb-12">
           <SkeletonProductCard v-for="i in 8" :key="i" />
         </div>
 
         <!-- Error State -->
-        <div v-else-if="error" class="text-center py-20">
+        <div v-else-if="error" class="text-center py-12 md:py-20">
           <div class="text-red-600 text-xl mb-4">{{ error }}</div>
           <button
             @click="fetchBreads"
@@ -31,17 +31,17 @@
         </div>
 
         <!-- Breads Grid -->
-        <div v-if="!loading && !error" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div v-if="!loading && !error" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 mb-12">
           <div v-for="bread in paginatedBreads" :key="bread.id">
             <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 h-full flex flex-col">
               <img
                 :src="bread.image || 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300&h=200&fit=crop'"
                 :alt="bread.name"
-                class="w-full h-48 object-cover flex-shrink-0"
+                class="w-full h-36 sm:h-48 object-cover flex-shrink-0"
               />
-              <div class="p-4 flex flex-col flex-grow">
-                <h3 class="text-lg font-bold text-gray-800 mb-2">{{ bread.name }}</h3>
-                <p v-if="bread.description" class="text-gray-600 text-sm mb-2 line-clamp-3">{{ bread.description }}</p>
+              <div class="p-3 sm:p-4 flex flex-col flex-grow">
+                <h3 class="text-base sm:text-lg font-bold text-gray-800 mb-1 sm:mb-2 leading-snug">{{ bread.name }}</h3>
+                <p v-if="bread.description" class="text-gray-600 text-xs sm:text-sm mb-2 line-clamp-3">{{ bread.description }}</p>
                 <div class="text-red-600 font-semibold mt-auto">
                   {{ typeof bread.price === 'number' ? bread.price.toLocaleString() : bread.price }} KIP
                 </div>
@@ -51,7 +51,7 @@
         </div>
 
         <!-- No Breads Message -->
-        <div v-if="!loading && !error && filteredBreads.length === 0" class="text-center py-20">
+        <div v-if="!loading && !error && filteredBreads.length === 0" class="text-center py-12 md:py-20">
           <div class="text-gray-600 text-xl">No breads found.</div>
           <p class="text-gray-500 mt-2">{{ searchQuery ? 'Try adjusting your search terms.' : 'Check back later for fresh bread varieties.' }}</p>
         </div>
@@ -66,9 +66,10 @@
             </div>
 
             <!-- Pagination Controls -->
-            <div class="flex items-center space-x-2">
+            <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
               <!-- First Page -->
               <button
+                class="hidden sm:block"
                 @click="goToFirstPage"
                 :disabled="currentPage === 1"
                 :class="[
@@ -100,16 +101,16 @@
               </button>
 
               <!-- Page Numbers -->
-              <div class="flex space-x-1 mx-4">
+              <div class="flex flex-wrap justify-center gap-1 mx-1 sm:mx-4">
                 <!-- Show ellipsis if needed -->
-                <span v-if="visiblePages[0] > 1" class="px-3 py-2 text-gray-500 font-medium">...</span>
+                <span v-if="visiblePages[0] > 1" class="px-1 sm:px-3 py-2 text-gray-500 font-medium">...</span>
 
                 <button
                   v-for="page in visiblePages"
                   :key="page"
                   @click="goToPage(page)"
                   :class="[
-                    'min-w-[44px] px-3 py-2 rounded-lg font-medium transition-colors border text-center',
+                    'min-w-[40px] sm:min-w-[44px] px-2 sm:px-3 py-2 rounded-lg font-medium transition-colors border text-center',
                     currentPage === page
                       ? 'bg-red-600 text-white border-red-600 shadow-md'
                       : 'bg-white text-gray-700 border-gray-300 hover:bg-red-50 hover:border-red-300 hover:text-red-600'
@@ -119,7 +120,7 @@
                 </button>
 
                 <!-- Show ellipsis if needed -->
-                <span v-if="visiblePages[visiblePages.length - 1] < totalPages" class="px-3 py-2 text-gray-500 font-medium">...</span>
+                <span v-if="visiblePages[visiblePages.length - 1] < totalPages" class="px-1 sm:px-3 py-2 text-gray-500 font-medium">...</span>
               </div>
 
               <!-- Next -->
@@ -140,6 +141,7 @@
 
               <!-- Last Page -->
               <button
+                class="hidden sm:block"
                 @click="goToLastPage"
                 :disabled="currentPage === totalPages"
                 :class="[
@@ -161,7 +163,7 @@
               <select
                 v-model="itemsPerPage"
                 @change="changeItemsPerPage(itemsPerPage)"
-                class="border border-gray-300 rounded px-3 py-1 text-sm focus:ring-2 focus:ring-red-800 focus:border-red-800"
+                class="border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-red-800 focus:border-red-800"
               >
                 <option v-for="option in itemsPerPageOptions" :key="option" :value="option">
                   {{ option }}
@@ -177,13 +179,13 @@
     <section class="py-16 bg-white">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Customers</h2>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Customers</h2>
           <p class="text-gray-600 max-w-2xl mx-auto">
             Trusted by leading restaurants, hotels, and cafes across the region
           </p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           <!-- Partner 1 -->
           <div class="bg-gray-50 rounded-lg p-6 hover:shadow-lg transition-shadow duration-300">
             <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">

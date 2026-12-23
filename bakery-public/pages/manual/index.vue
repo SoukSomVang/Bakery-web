@@ -2,7 +2,7 @@
   <div class="min-h-screen bg-white">
     <!-- PDF-Style Header -->
     <div class="bg-white border-b-2 border-gray-200 print:border-black">
-      <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
         <!-- Manual Title -->
         <div class="text-center mb-6">
           <h2 class="text-lg">{{ t('manual.title') }}</h2>
@@ -41,7 +41,7 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
       <!-- Error Message -->
       <div
         v-if="error"

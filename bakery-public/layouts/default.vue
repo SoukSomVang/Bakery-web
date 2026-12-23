@@ -12,7 +12,7 @@
         </NuxtLink>
 
         <!-- Navigation Links -->
-        <div class="hidden md:flex items-center space-x-8">
+        <div class="hidden lg:flex items-center lg:space-x-1 xl:space-x-4">
           <NuxtLink
             to="/"
             class="nav-link"
@@ -143,14 +143,14 @@
         </div>
 
         <!-- Action Buttons - Hidden on mobile -->
-        <div class="hidden md:flex items-center space-x-4">
+        <div class="hidden lg:flex items-center space-x-3 xl:space-x-4">
           <!-- Language Switcher -->
           <LanguageSwitcher />
 
           <!-- Contact Us Button -->
-          <NuxtLink to="/contact-us">
+          <NuxtLink to="/contact-us" class="hidden xl:block">
             <button
-              class="bg-red-800 text-white px-6 py-2 rounded-md hover:bg-red-900 transition-colors"
+              class="bg-red-800 text-white px-6 py-2 rounded-md hover:bg-red-900 transition-colors whitespace-nowrap"
             >
               {{ t('nav.contactUs') }}
             </button>
@@ -158,7 +158,12 @@
         </div>
 
         <!-- Mobile Menu Button -->
-        <button @click="toggleMobileMenu" class="md:hidden p-2">
+        <button
+          @click="toggleMobileMenu"
+          class="lg:hidden p-2 -mr-2"
+          :aria-expanded="isMobileMenuOpen"
+          aria-label="Menu"
+        >
           <svg
             class="w-6 h-6 transform transition-transform duration-200"
             :class="{ 'rotate-90': isMobileMenuOpen }"
@@ -181,54 +186,54 @@
         <div
           v-show="isMobileMenuOpen"
           @click="toggleMobileMenu"
-          class="fixed inset-0 bg-black bg-opacity-50 md:hidden"
-          style="top: 72px; z-index: 40;"
+          class="absolute top-full left-0 w-full h-screen bg-black bg-opacity-50 lg:hidden"
+          style="z-index: 40;"
         ></div>
       </Transition>
 
       <!-- Mobile Menu -->
       <div
         v-show="isMobileMenuOpen"
-        class="md:hidden absolute top-[75%] left-0 w-full bg-white border-t border-gray-200 shadow-lg"
+        class="lg:hidden absolute top-full left-0 w-full bg-white border-t border-gray-200 shadow-lg"
         style="z-index: 50;"
       >
         <div class="px-4 py-2 space-y-1 max-h-[calc(100vh-80px)] overflow-y-auto">
-          <NuxtLink to="/" class="block py-2 text-gray-700 hover:text-red-800">
+          <NuxtLink to="/" class="block py-3 text-gray-700 hover:text-red-800">
             {{ t('nav.home') }}
           </NuxtLink>
           <NuxtLink
             to="/products"
-            class="block py-2 text-gray-700 hover:text-red-800"
+            class="block py-3 text-gray-700 hover:text-red-800"
           >
             {{ t('nav.allBakery') }}
           </NuxtLink>
           <NuxtLink
             to="/products/cakes"
-            class="block py-2 text-gray-700 hover:text-red-800"
+            class="block py-3 text-gray-700 hover:text-red-800"
           >
             {{ t('nav.cakes') }}
           </NuxtLink>
           <NuxtLink
             to="/contact-us"
-            class="block py-2 text-gray-700 hover:text-red-800"
+            class="block py-3 text-gray-700 hover:text-red-800"
           >
             {{ t('nav.contactUs') }}
           </NuxtLink>
           <NuxtLink
             to="/about-us"
-            class="block py-2 text-gray-700 hover:text-red-800"
+            class="block py-3 text-gray-700 hover:text-red-800"
           >
             {{ t('nav.aboutUs') }}
           </NuxtLink>
           <NuxtLink
             to="/manual"
-            class="block py-2 text-gray-700 hover:text-red-800"
+            class="block py-3 text-gray-700 hover:text-red-800"
           >
             {{ t('nav.manual') }}
           </NuxtLink>
           <NuxtLink
             to="/news"
-            class="block py-2 text-gray-700 hover:text-red-800"
+            class="block py-3 text-gray-700 hover:text-red-800"
           >
             {{ t('nav.news') }}
           </NuxtLink>
@@ -274,19 +279,19 @@
           </div>
           <NuxtLink
             to="/gallery"
-            class="block py-2 text-gray-700 hover:text-red-800"
+            class="block py-3 text-gray-700 hover:text-red-800"
           >
             Gallery
           </NuxtLink>
           <NuxtLink
             to="/branches"
-            class="block py-2 text-gray-700 hover:text-red-800"
+            class="block py-3 text-gray-700 hover:text-red-800"
           >
             Locations
           </NuxtLink>
           <NuxtLink
             to="/catering"
-            class="block py-2 text-gray-700 hover:text-red-800"
+            class="block py-3 text-gray-700 hover:text-red-800"
           >
             Catering
           </NuxtLink> -->
@@ -338,23 +343,23 @@
     <!-- Footer -->
     <footer class="bg-gray-900 text-white py-12">
       <div class="container mx-auto px-4">
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 lg:gap-8">
           <!-- Explore -->
           <div>
             <h3 class="text-lg font-semibold mb-4">{{ t('footer.explore') }}</h3>
             <ul class="space-y-2">
               <li>
-                <NuxtLink to="/" class="text-red-400 hover:text-red-300"
+                <NuxtLink to="/" class="inline-block py-1 text-red-400 hover:text-red-300"
                   >{{ t('nav.home') }}</NuxtLink
                 >
               </li>
               <li>
-                <NuxtLink to="/about-us" class="text-red-400 hover:text-red-300"
+                <NuxtLink to="/about-us" class="inline-block py-1 text-red-400 hover:text-red-300"
                   >{{ t('nav.aboutUs') }}</NuxtLink
                 >
               </li>
               <li>
-                <NuxtLink to="/manual" class="text-red-400 hover:text-red-300"
+                <NuxtLink to="/manual" class="inline-block py-1 text-red-400 hover:text-red-300"
                   >{{ t('nav.manual') }}</NuxtLink
                 >
               </li>
@@ -366,14 +371,14 @@
             <h3 class="text-lg font-semibold mb-4">{{ t('footer.products') }}</h3>
             <ul class="space-y-2">
               <li>
-                <NuxtLink to="/products" class="text-red-400 hover:text-red-300"
+                <NuxtLink to="/products" class="inline-block py-1 text-red-400 hover:text-red-300"
                   >{{ t('footer.allBakeries') }}</NuxtLink
                 >
               </li>
               <li>
                 <NuxtLink
                   to="/products/cakes"
-                  class="text-red-400 hover:text-red-300"
+                  class="inline-block py-1 text-red-400 hover:text-red-300"
                   >{{ t('nav.cakes') }}</NuxtLink
                 >
               </li>
@@ -385,28 +390,28 @@
             <h3 class="text-lg font-semibold mb-4">Services</h3>
             <ul class="space-y-2">
               <li>
-                <NuxtLink to="/catering" class="text-red-400 hover:text-red-300"
+                <NuxtLink to="/catering" class="inline-block py-1 text-red-400 hover:text-red-300"
                   >Catering</NuxtLink
                 >
               </li>
               <li>
                 <NuxtLink
                   to="/products/cookies"
-                  class="text-red-400 hover:text-red-300"
+                  class="inline-block py-1 text-red-400 hover:text-red-300"
                   >Custom Orders</NuxtLink
                 >
               </li>
               <li>
                 <NuxtLink
                   to="/products/cakes"
-                  class="text-red-400 hover:text-red-300"
+                  class="inline-block py-1 text-red-400 hover:text-red-300"
                   >Wedding Cakes</NuxtLink
                 >
               </li>
               <li>
                 <NuxtLink
                   to="/contact-us"
-                  class="text-red-400 hover:text-red-300"
+                  class="inline-block py-1 text-red-400 hover:text-red-300"
                   >Consultation</NuxtLink
                 >
               </li>
@@ -414,42 +419,42 @@
           </div> -->
 
           <!-- Contact -->
-          <div>
+          <div class="col-span-2 sm:col-span-1">
             <h3 class="text-lg font-semibold mb-4">{{ t('footer.getInTouch') }}</h3>
             <ul class="space-y-2">
               <li>
                 <a
                   href="mailto:bakeryhouse@gmail.com"
-                  class="text-gray-300 hover:text-white"
+                  class="inline-block py-1 text-gray-300 hover:text-white break-all"
                   >bakeryhouse@gmail.com</a
                 >
               </li>
               <li>
-                <a class="text-gray-300 hover:text-white">+856 20 552 212 14</a>
+                <a href="tel:+8562055221214" class="inline-block py-1 text-gray-300 hover:text-white">+856 20 552 212 14</a>
               </li>
               <li>
                 <NuxtLink
                   to="/contact-us"
-                  class="text-red-400 hover:text-red-300"
+                  class="inline-block py-1 text-red-400 hover:text-red-300"
                   >{{ t('aboutUs.contactUs') }}</NuxtLink
                 >
               </li>
             </ul>
             <div class="mt-4">
               <h4 class="text-sm font-semibold mb-2">{{ t('footer.followUs') }}</h4>
-              <div class="flex space-x-3">
+              <div class="flex space-x-1 -ml-2">
                 <!-- WhatsApp -->
-                <a href="https://wa.me/8562055221214" class="text-gray-400" target="_blank">
+                <a href="https://wa.me/8562055221214" class="text-gray-400 p-2 inline-flex" target="_blank" rel="noopener">
                   <img :src="WhatsappIcon" alt="whatsapp-icon" class="w-5 h-5">
                 </a>
 
                 <!-- TikTok -->
-                <a href="https://www.tiktok.com/@bakeryhouse78?_t=ZS-90NpDLS35HD&_r=1" class="text-gray-400" target="_blank">
+                <a href="https://www.tiktok.com/@bakeryhouse78?_t=ZS-90NpDLS35HD&_r=1" class="text-gray-400 p-2 inline-flex" target="_blank" rel="noopener">
                   <img :src="TikTokIcon" alt="tiktok-icon" class="w-5 h-5">
                 </a>
 
                 <!-- Facebook -->
-                <a href="#" class="text-gray-400" target="_blank">
+                <a href="#" class="text-gray-400 p-2 inline-flex" target="_blank" rel="noopener">
                   <img :src="FacebookIcon" alt="facebook-icon" class="w-5 h-5">
                 </a>
               </div>
@@ -457,7 +462,7 @@
           </div>
 
           <!-- Company Info -->
-          <div>
+          <div class="col-span-2 sm:col-span-1">
             <h3 class="text-lg font-semibold mb-4">{{ t('aboutUs.bakeryHouse') }}</h3>
             <address class="text-gray-300 not-italic">
               {{ t('aboutUs.bakeryHouse') }}<br />
@@ -471,7 +476,7 @@
         <!-- About Us -->
         <div class="mt-12 pt-8 border-t border-gray-700">
           <h3 class="text-lg font-semibold mb-4">{{ t('footer.aboutUsTitle') }}</h3>
-          <p class="text-gray-300 max-w-2xl">
+          <p class="text-gray-300 max-w-2xl leading-relaxed">
             {{ t('footer.aboutUsDesc') }}
           </p>
           <p class="text-gray-300 mt-4">
@@ -493,7 +498,7 @@
       <button
         v-show="showScrollTop"
         @click="scrollToTop"
-        class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-red-800 text-white rounded-full shadow-lg hover:bg-red-900 transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-red-800 focus:ring-offset-2"
+        class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-11 h-11 sm:w-12 sm:h-12 bg-red-800 text-white rounded-full shadow-lg hover:bg-red-900 transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-red-800 focus:ring-offset-2"
         title="Scroll to top"
       >
         <svg
@@ -630,7 +635,7 @@ onUnmounted(() => {
 
 <style scoped>
 .nav-link {
-  @apply text-gray-700 hover:text-red-800 px-3 py-2 text-sm font-medium transition-colors duration-200;
+  @apply text-gray-700 hover:text-red-800 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200;
 }
 
 .nav-link.active {

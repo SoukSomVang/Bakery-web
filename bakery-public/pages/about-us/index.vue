@@ -12,7 +12,7 @@
 
       <!-- Content -->
       <div
-        class="relative z-10 flex items-center min-h-[80vh] px-4 md:px-8 py-12 md:py-20"
+        class="relative z-10 flex items-center min-h-[60vh] md:min-h-[80vh] px-4 md:px-8 py-12 md:py-20"
       >
         <div class="container mx-auto">
           <div class="grid lg:grid-cols-2 gap-10 md:gap-12 items-center">
@@ -113,14 +113,14 @@
     <!-- Brands Section -->
     <section class="py-12 md:py-16 bg-gray-50 scroll-section opacity-0 translate-y-10 transition-all duration-700">
       <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
+        <div class="text-center mb-8 md:mb-12">
           <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">
             {{ t('home.ourCustomers') }}
           </h2>
         </div>
 
         <!-- Brand Cards -->
-        <div class="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="grid sm:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
           <!-- Kafepa Card -->
           <a
             :href="brands[0].link"
@@ -128,15 +128,15 @@
             rel="noopener noreferrer"
             class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
           >
-            <div class="w-full h-64 bg-gray-50">
+            <div class="w-full h-48 sm:h-64 bg-gray-50">
               <img
                 :src="brands[0].image"
                 :alt="brands[0].name"
                 class="w-full h-full object-cover"
               />
             </div>
-            <div class="p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
+            <div class="p-5 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
                 {{ brands[0].name }}
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
@@ -155,15 +155,15 @@
             rel="noopener noreferrer"
             class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
           >
-            <div class="w-full h-64 bg-gray-50">
+            <div class="w-full h-48 sm:h-64 bg-gray-50">
               <img
                 :src="brands[1].image"
                 :alt="brands[1].name"
                 class="w-full h-full object-cover"
               />
             </div>
-            <div class="p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
+            <div class="p-5 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
                 {{ brands[1].name }}
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">

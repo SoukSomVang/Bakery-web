@@ -1,18 +1,18 @@
 <template>
   <div class="min-h-screen bg-gray-50">
     <!-- Product Details Section -->
-    <section class="py-16 bg-white scroll-section opacity-0 translate-y-10 transition-all duration-700">
+    <section class="py-12 md:py-16 bg-white overflow-hidden scroll-section opacity-0 translate-y-10 transition-all duration-700">
       <div class="container mx-auto px-4">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           <div>
             <div class="max-w-lg">
               <span class="text-red-600 font-semibold text-sm uppercase tracking-wider mb-6 block">
                 {{ t('wholeBread.featuredProduct') }}
               </span>
-              <h2 class="text-4xl lg:text-5xl font-bold mb-6 text-gray-800 leading-tight">
+              <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-gray-800 leading-tight">
                 {{ t('wholeBread.title') }}
               </h2>
-              <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+              <p class="text-gray-600 text-base md:text-lg mb-6 leading-relaxed">
                 {{ t('wholeBread.description') }}
               </p>
 
@@ -96,7 +96,7 @@
           <!-- Product Image -->
           <div class="flex justify-center">
             <div class="relative max-w-sm w-full">
-              <div class="absolute inset-0 bg-gradient-to-r from-red-100 to-orange-100 rounded-2xl transform rotate-6"></div>
+              <div class="absolute inset-0 bg-gradient-to-r from-red-100 to-orange-100 rounded-2xl transform rotate-3 sm:rotate-6"></div>
               <img
                 :src="wholeBreadImage"
                 alt="Mild Choice Soft Bread"
@@ -109,11 +109,11 @@
     </section>
 
     <!-- Background / Our Story Section -->
-    <section class="py-16 bg-white scroll-section opacity-0 translate-y-10 transition-all duration-700">
+    <section class="py-12 md:py-16 bg-white scroll-section opacity-0 translate-y-10 transition-all duration-700">
       <div class="container mx-auto px-4">
         <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-4xl font-bold text-gray-800 mb-6">{{ t('wholeBread.backgroundTitle') }}</h2>
-          <p class="text-gray-600 text-lg leading-relaxed">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">{{ t('wholeBread.backgroundTitle') }}</h2>
+          <p class="text-gray-600 text-base md:text-lg leading-relaxed">
             {{ t('wholeBread.backgroundText') }}
           </p>
         </div>
@@ -121,14 +121,14 @@
     </section>
 
     <!-- Our Partners Section -->
-    <section class="py-16 bg-gray-50 scroll-section opacity-0 translate-y-10 transition-all duration-700">
+    <section class="py-12 md:py-16 bg-gray-50 scroll-section opacity-0 translate-y-10 transition-all duration-700">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
-          <h2 class="text-4xl font-bold text-gray-800 mb-4">{{ t('wholeBread.ourPartners') }}</h2>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">{{ t('wholeBread.ourPartners') }}</h2>
         </div>
 
         <!-- Partner Cards -->
-        <div class="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="grid sm:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
           <!-- Kafepa Card -->
           <a
             :href="brands[0].link"
@@ -136,15 +136,15 @@
             rel="noopener noreferrer"
             class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
           >
-            <div class="w-full h-64 bg-gray-50">
+            <div class="w-full h-48 sm:h-64 bg-gray-50">
               <img
                 :src="brands[0].image"
                 :alt="brands[0].name"
                 class="w-full h-full object-cover"
               />
             </div>
-            <div class="p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
+            <div class="p-5 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
                 {{ brands[0].name }}
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
@@ -163,15 +163,15 @@
             rel="noopener noreferrer"
             class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
           >
-            <div class="w-full h-64 bg-gray-50">
+            <div class="w-full h-48 sm:h-64 bg-gray-50">
               <img
                 :src="brands[1].image"
                 :alt="brands[1].name"
                 class="w-full h-full object-cover"
               />
             </div>
-            <div class="p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
+            <div class="p-5 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
                 {{ brands[1].name }}
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">

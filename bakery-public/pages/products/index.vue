@@ -2,7 +2,7 @@
   <div class="min-h-screen bg-gray-50">
     <!-- Hero Section -->
     <section
-      class="relative bg-cover bg-center h-[60vh]"
+      class="relative bg-cover bg-center h-[40vh] sm:h-[50vh] lg:h-[60vh]"
       :style="{
         backgroundImage: `url('${productSectionImage}')`,
       }"
@@ -10,26 +10,26 @@
       <div class="absolute inset-0 bg-black/50"></div>
       <div class="relative z-10 h-full flex items-center justify-center px-4">
         <div class="text-center text-white">
-          <h1 class="text-5xl lg:text-7xl font-bold mb-4 italic">
+          <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold mb-4 italic">
             {{ t('products.ourBakery') }}
           </h1>
-          <p class="text-xl lg:text-2xl">{{ t('products.freshBaked') }}</p>
+          <p class="text-lg sm:text-xl lg:text-2xl">{{ t('products.freshBaked') }}</p>
         </div>
       </div>
     </section>
 
     <!-- All Products Grid -->
-    <section class="py-16">
+    <section class="py-10 md:py-16">
       <div class="container mx-auto px-4">
-        <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">{{ t('products.allProducts') }}</h2>
+        <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-8 md:mb-12">{{ t('products.allProducts') }}</h2>
 
         <!-- Loading State with Skeleton -->
-        <div v-if="loading" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div v-if="loading" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 mb-12">
           <SkeletonProductCard v-for="i in 8" :key="i" />
         </div>
 
         <!-- Error State -->
-        <div v-else-if="error" class="text-center py-20">
+        <div v-else-if="error" class="text-center py-12 md:py-20">
           <div class="text-red-600 text-xl mb-4">{{ error }}</div>
           <div v-if="retryCount > 0" class="text-gray-600 mb-4">
             {{ t('products.retryAttempt') }}: {{ retryCount }}/{{ maxRetries }}
@@ -54,17 +54,17 @@
         </div>
 
         <!-- Products Grid -->
-        <div v-if="!loading && !error && filteredProducts.length > 0" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div v-if="!loading && !error && filteredProducts.length > 0" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 mb-12">
           <div v-for="product in paginatedProducts" :key="product.id">
             <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-shadow hover:shadow-xl h-full flex flex-col">
               <img
                 :src="getProductImage(product)"
                 :alt="product.name"
-                class="w-full h-48 object-cover flex-shrink-0"
+                class="w-full h-36 sm:h-48 object-cover flex-shrink-0"
               />
-              <div class="p-4 flex flex-col flex-grow">
-                <h3 class="text-lg font-bold text-gray-800 mb-2">{{ product.name }}</h3>
-                <p v-if="product.description" class="text-gray-600 text-sm mb-2 line-clamp-3">{{ product.description }}</p>
+              <div class="p-3 sm:p-4 flex flex-col flex-grow">
+                <h3 class="text-base sm:text-lg font-bold text-gray-800 mb-1 sm:mb-2 leading-snug">{{ product.name }}</h3>
+                <p v-if="product.description" class="text-gray-600 text-xs sm:text-sm mb-2 line-clamp-3">{{ product.description }}</p>
                 <!-- <div class="text-red-600 font-semibold mt-auto">
                   {{ typeof product.price === 'number' ? product.price.toLocaleString() : product.price }} KIP
                 </div> -->
@@ -74,13 +74,13 @@
         </div>
 
         <!-- No Products Message -->
-        <div v-else-if="!loading && !error && filteredProducts.length === 0 && allProducts.length > 0" class="text-center py-20">
+        <div v-else-if="!loading && !error && filteredProducts.length === 0 && allProducts.length > 0" class="text-center py-12 md:py-20">
           <div class="text-gray-600 text-xl">{{ t('products.noProductsFound') }}</div>
           <p class="text-gray-500 mt-2">{{ t('products.adjustSearch') }}</p>
         </div>
 
         <!-- No Products Available -->
-        <div v-else-if="!loading && !error && allProducts.length === 0" class="text-center py-20">
+        <div v-else-if="!loading && !error && allProducts.length === 0" class="text-center py-12 md:py-20">
           <div class="text-gray-600 text-xl">{{ t('products.noProductsAvailable') }}</div>
           <p class="text-gray-500 mt-2">{{ t('products.checkBackLater') }}</p>
         </div>
@@ -95,9 +95,10 @@
             </div>
 
             <!-- Pagination Controls -->
-            <div class="flex items-center space-x-2">
+            <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
               <!-- First Page -->
               <button
+                class="hidden sm:block"
                 @click="goToFirstPage"
                 :disabled="currentPage === 1"
                 :class="[
@@ -129,16 +130,16 @@
               </button>
 
               <!-- Page Numbers -->
-              <div class="flex space-x-1 mx-4">
+              <div class="flex flex-wrap justify-center gap-1 mx-1 sm:mx-4">
                 <!-- Show ellipsis if needed -->
-                <span v-if="visiblePages[0] > 1" class="px-3 py-2 text-gray-500 font-medium">...</span>
+                <span v-if="visiblePages[0] > 1" class="px-1 sm:px-3 py-2 text-gray-500 font-medium">...</span>
 
                 <button
                   v-for="page in visiblePages"
                   :key="page"
                   @click="goToPage(page)"
                   :class="[
-                    'min-w-[44px] px-3 py-2 rounded-lg font-medium transition-colors border text-center',
+                    'min-w-[40px] sm:min-w-[44px] px-2 sm:px-3 py-2 rounded-lg font-medium transition-colors border text-center',
                     currentPage === page
                       ? 'bg-red-600 text-white border-red-600 shadow-md'
                       : 'bg-white text-gray-700 border-gray-300 hover:bg-red-50 hover:border-red-300 hover:text-red-600'
@@ -148,7 +149,7 @@
                 </button>
 
                 <!-- Show ellipsis if needed -->
-                <span v-if="visiblePages[visiblePages.length - 1] < totalPages" class="px-3 py-2 text-gray-500 font-medium">...</span>
+                <span v-if="visiblePages[visiblePages.length - 1] < totalPages" class="px-1 sm:px-3 py-2 text-gray-500 font-medium">...</span>
               </div>
 
               <!-- Next -->
@@ -169,6 +170,7 @@
 
               <!-- Last Page -->
               <button
+                class="hidden sm:block"
                 @click="goToLastPage"
                 :disabled="currentPage === totalPages"
                 :class="[
@@ -190,7 +192,7 @@
               <select
                 v-model="itemsPerPage"
                 @change="changeItemsPerPage(itemsPerPage)"
-                class="border border-gray-300 rounded px-3 py-1 text-sm focus:ring-2 focus:ring-red-800 focus:border-red-800"
+                class="border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-red-800 focus:border-red-800"
               >
                 <option v-for="option in itemsPerPageOptions" :key="option" :value="option">
                   {{ option }}

@@ -1,12 +1,12 @@
 <template>
   <div class="min-h-screen bg-gray-50">
-    <div class="container mx-auto px-4 py-16">
+    <div class="container mx-auto px-4 py-10 md:py-16">
       <!-- Page Header -->
-      <header class="text-center mb-12">
-        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <header class="text-center mb-8 md:mb-12">
+        <h1 class="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
           {{ t('news.title') }}
         </h1>
-        <p class="text-lg text-gray-600">{{ t('news.subtitle') }}</p>
+        <p class="text-base md:text-lg text-gray-600">{{ t('news.subtitle') }}</p>
       </header>
 
       <!-- Loading -->
@@ -47,7 +47,7 @@
       <!-- Empty -->
       <div
         v-else-if="newsList.length === 0"
-        class="bg-white rounded-lg shadow-sm p-12 text-center max-w-2xl mx-auto"
+        class="bg-white rounded-lg shadow-sm p-8 sm:p-12 text-center max-w-2xl mx-auto"
       >
         <svg
           class="w-16 h-16 mx-auto text-gray-300 mb-4"
@@ -160,7 +160,7 @@
         </div>
 
         <!-- Load More Button -->
-        <div v-if="hasMore" class="text-center mt-12">
+        <div v-if="hasMore" class="text-center mt-8 md:mt-12">
           <button
             @click="loadMore"
             class="inline-flex items-center bg-red-800 hover:bg-red-900 text-white px-8 py-3 rounded-lg font-semibold transition-colors"

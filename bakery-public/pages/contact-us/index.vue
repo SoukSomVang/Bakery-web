@@ -1,13 +1,13 @@
 <template>
   <div class="min-h-screen bg-gray-50">
     <!-- Contact Information & Location Section -->
-    <section class="py-16 bg-white scroll-section opacity-0 translate-y-10 transition-all duration-700">
-      <div class="container mx-auto px-6">
-        <div class="grid lg:grid-cols-2 gap-12">
+    <section class="py-10 md:py-16 bg-white scroll-section opacity-0 translate-y-10 transition-all duration-700">
+      <div class="container mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-12">
           <!-- Contact Information -->
           <div class="space-y-8">
-            <div>
-              <h2 class="text-3xl font-bold text-gray-800 mb-6">{{ t('contact.contactInformation') }}</h2>
+            <div class="min-w-0">
+              <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 sm:mb-6">{{ t('contact.contactInformation') }}</h2>
               <p class="text-gray-600 mb-8 leading-relaxed">
                 {{ t('contact.readyToServe') }}
               </p>
@@ -16,40 +16,40 @@
             <!-- Contact Cards -->
             <div class="space-y-6">
               <!-- Phone -->
-              <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                <div class="bg-red-100 p-3 rounded-full">
+              <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
                   <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
                   </svg>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ t('contact.phone') }}</h3>
                   <p class="text-gray-600">+856 20 522 212 14</p>
                 </div>
               </div>
 
               <!-- Email -->
-              <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                <div class="bg-red-100 p-3 rounded-full">
+              <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
                   <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
                     <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
                   </svg>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ t('contact.email') }}</h3>
-                  <p class="text-gray-600">bakeryhouse@gmail.com</p>
+                  <a href="mailto:bakeryhouse@gmail.com" class="text-gray-600 hover:text-red-700 break-all">bakeryhouse@gmail.com</a>
                 </div>
               </div>
 
               <!-- Address -->
-              <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                <div class="bg-red-100 p-3 rounded-full">
+              <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
                   <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
                   </svg>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ t('aboutUs.bakeryHouse') }}</h3>
                   <p class="text-gray-600">Nongnieng Road, Ban Nongnieng</p>
                   <p class="text-gray-600">Saysettha District, Vientiane Capital</p>
@@ -58,22 +58,22 @@
               </div>
 
               <!-- Social Media -->
-              <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                <div class="bg-red-100 p-3 rounded-full">
+              <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
                   <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-3.22l-3.02 3.02a1 1 0 01-1.56-.8V15H5a2 2 0 01-2-2V5zm6 7a1 1 0 100-2 1 1 0 000 2zm-3 0a1 1 0 100-2 1 1 0 000 2zm6 0a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
                   </svg>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ t('contact.followUs') }}</h3>
-                  <div class="flex space-x-4">
-                    <a href="https://wa.me/8562055221214" class="text-red-600 hover:text-red-800 transition-colors" target="_blank">
+                  <div class="flex space-x-2 -ml-2">
+                    <a href="https://wa.me/8562055221214" class="text-red-600 hover:text-red-800 transition-colors p-2 inline-flex" target="_blank" rel="noopener">
                       <img :src="WhatsappIcon" alt="FaceBook icon" class="w-5 h-5">
                     </a>
-                    <a href="https://www.tiktok.com/@bakeryhouse78?_t=ZS-90NpDLS35HD&_r=1" class="text-red-600 hover:text-red-800 transition-colors" target="_blank">
+                    <a href="https://www.tiktok.com/@bakeryhouse78?_t=ZS-90NpDLS35HD&_r=1" class="text-red-600 hover:text-red-800 transition-colors p-2 inline-flex" target="_blank" rel="noopener">
                       <img :src="TikTokIcon" alt="FaceBook icon" class="w-5 h-5">
                     </a>
-                    <a href="#" class="text-red-600 hover:text-red-800 transition-colors" target="_blank">
+                    <a href="#" class="text-red-600 hover:text-red-800 transition-colors p-2 inline-flex" target="_blank" rel="noopener">
                       <img :src="FacebookIcon" alt="FaceBook icon" class="w-5 h-5">
                     </a>
                   </div>
@@ -89,7 +89,7 @@
               <img 
                 :src="BackgrounImage" 
                 alt="Bakery House Interior" 
-                class="w-full h-96 object-cover rounded-lg shadow-lg"
+                class="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-lg shadow-lg"
               >
               <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-lg"></div>
               <div class="absolute bottom-4 left-4 text-white">
@@ -99,8 +99,8 @@
             </div>
 
             <!-- Location Details -->
-            <div class="bg-gray-50 p-8 rounded-lg shadow-lg">
-              <h3 class="text-2xl font-bold text-gray-800 mb-6">{{ t('contact.ourMainLocation') }}</h3>
+            <div class="bg-gray-50 p-5 sm:p-8 rounded-lg shadow-lg">
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">{{ t('contact.ourMainLocation') }}</h3>
 
               <div class="space-y-4">
                 <!-- Address -->

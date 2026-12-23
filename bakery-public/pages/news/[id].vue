@@ -5,7 +5,7 @@
       <div class="animate-pulse">
         <div class="h-8 bg-gray-300 rounded w-3/4 mb-4"></div>
         <div class="h-4 bg-gray-300 rounded w-1/4 mb-8"></div>
-        <div class="h-96 bg-gray-300 rounded mb-8"></div>
+        <div class="h-56 sm:h-96 bg-gray-300 rounded mb-8"></div>
         <div class="space-y-3">
           <div class="h-4 bg-gray-300 rounded"></div>
           <div class="h-4 bg-gray-300 rounded"></div>
@@ -16,7 +16,7 @@
 
     <!-- Error State -->
     <div v-else-if="error" class="container mx-auto px-4 py-16">
-      <div class="bg-red-50 border border-red-200 rounded-lg p-8 text-center">
+      <div class="bg-red-50 border border-red-200 rounded-lg p-6 sm:p-8 text-center">
         <h2 class="text-2xl font-bold text-red-800 mb-4">{{ t('news.error') }}</h2>
         <p class="text-red-600 mb-6">{{ error }}</p>
         <button
@@ -29,15 +29,15 @@
     </div>
 
     <!-- News Content -->
-    <article v-else-if="newsItem" class="container mx-auto px-4 py-16">
+    <article v-else-if="newsItem" class="container mx-auto px-4 py-8 md:py-16">
       <!-- Article Header -->
       <header class="mb-8">
-        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <h1 class="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
           {{ currentLocale.value === 'en' && newsItem.titleEn ? newsItem.titleEn : newsItem.title }}
         </h1>
 
         <!-- Meta Information -->
-        <div class="flex flex-wrap items-center gap-4 text-gray-600">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:text-base text-gray-600">
           <div v-if="newsItem.publishedAt" class="flex items-center">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -82,7 +82,7 @@
           />
 
           <!-- Additional Images Grid (shows first 2, +N overlay on the 2nd if more) -->
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-2 gap-2 sm:gap-4">
             <div
               v-for="(image, index) in newsItem.images.slice(1, 3)"
               :key="index"
@@ -92,7 +92,7 @@
               <img
                 :src="image"
                 :alt="`${currentLocale.value === 'en' && newsItem.titleEn ? newsItem.titleEn : newsItem.title} - Image ${index + 2}`"
-                class="w-full h-[350px] object-cover rounded-lg shadow-lg group-hover:shadow-xl transition-shadow"
+                class="w-full h-40 sm:h-64 md:h-[350px] object-cover rounded-lg shadow-lg group-hover:shadow-xl transition-shadow"
               />
 
               <!-- "+N more" overlay on the second tile when extra images exist -->
@@ -100,8 +100,8 @@
                 v-if="index === 1 && hiddenImageCount > 0"
                 class="absolute inset-0 bg-black/60 group-hover:bg-black/70 rounded-lg flex flex-col items-center justify-center text-white transition-colors"
               >
-                <span class="text-5xl font-bold leading-none">+{{ hiddenImageCount }}</span>
-                <span class="mt-2 text-sm font-medium uppercase tracking-wider">
+                <span class="text-3xl sm:text-5xl font-bold leading-none">+{{ hiddenImageCount }}</span>
+                <span class="mt-1 sm:mt-2 text-xs sm:text-sm font-medium uppercase tracking-wider">
                   {{ t('news.viewAll') }}
                 </span>
               </div>
@@ -112,7 +112,7 @@
 
       <!-- Article Content -->
       <div class="prose prose-lg max-w-none">
-        <div class="bg-white rounded-lg shadow-sm p-8 mb-8">
+        <div class="bg-white rounded-lg shadow-sm p-5 sm:p-8 mb-8">
           <div class="text-gray-700 leading-relaxed whitespace-pre-wrap">
             {{ currentLocale.value === 'en' && newsItem.contentEn ? newsItem.contentEn : newsItem.content }}
           </div>
@@ -134,7 +134,7 @@
       </div>
 
       <!-- Back Button -->
-      <div class="mt-12 pt-8 border-t border-gray-200">
+      <div class="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-gray-200">
         <button
           @click="goBack"
           class="inline-flex items-center text-red-800 hover:text-red-900 font-semibold transition-colors"
@@ -155,7 +155,7 @@
     >
       <div class="container mx-auto px-4 py-8">
         <div class="flex justify-between items-center mb-6 sticky top-0 bg-black/95 py-3">
-          <h3 class="text-white text-xl font-bold">
+          <h3 class="text-white text-lg sm:text-xl font-bold">
             {{ t('news.allImages') }}
             <span class="text-gray-400 font-normal">({{ newsItem?.images?.length || 0 }})</span>
           </h3>
@@ -169,13 +169,13 @@
             </svg>
           </button>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
           <img
             v-for="(image, index) in newsItem?.images || []"
             :key="index"
             :src="image"
             :alt="`Image ${index + 1}`"
-            class="w-full h-48 object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity"
+            class="w-full h-32 sm:h-48 object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity"
             loading="lazy"
             @click="openImageModal(image)"
           />
@@ -192,7 +192,7 @@
       <div class="relative max-w-7xl max-h-full">
         <button
           @click="closeImageModal"
-          class="absolute -top-12 right-0 text-white hover:text-gray-300 transition-colors"
+          class="absolute top-2 right-2 sm:-top-12 sm:right-0 p-1 rounded-full bg-black/50 sm:bg-transparent text-white hover:text-gray-300 transition-colors"
         >
           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
