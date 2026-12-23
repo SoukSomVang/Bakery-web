@@ -33,7 +33,7 @@
       <!-- Article Header -->
       <header class="mb-8">
         <h1 class="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
-          {{ currentLocale.value === 'en' && newsItem.titleEn ? newsItem.titleEn : newsItem.title }}
+          {{ displayTitle }}
         </h1>
 
         <!-- Meta Information -->
@@ -68,7 +68,7 @@
         <img
           v-if="!newsItem.images || newsItem.images.length === 1"
           :src="newsItem.imageUrl || newsItem.images[0]"
-          :alt="currentLocale.value === 'en' && newsItem.titleEn ? newsItem.titleEn : newsItem.title"
+          :alt="displayTitle"
           class="w-full h-auto max-h-[600px] object-cover rounded-lg shadow-xl"
         />
 
@@ -77,7 +77,7 @@
           <!-- Main/Featured Image -->
           <img
             :src="newsItem.images[0]"
-            :alt="currentLocale.value === 'en' && newsItem.titleEn ? newsItem.titleEn : newsItem.title"
+            :alt="displayTitle"
             class="w-full h-auto max-h-[800px] object-cover rounded-lg shadow-xl"
           />
 
@@ -91,7 +91,7 @@
             >
               <img
                 :src="image"
-                :alt="`${currentLocale.value === 'en' && newsItem.titleEn ? newsItem.titleEn : newsItem.title} - Image ${index + 2}`"
+                :alt="`${displayTitle} - Image ${index + 2}`"
                 class="w-full h-40 sm:h-64 md:h-[350px] object-cover rounded-lg shadow-lg group-hover:shadow-xl transition-shadow"
               />
 
@@ -114,7 +114,7 @@
       <div class="prose prose-lg max-w-none">
         <div class="bg-white rounded-lg shadow-sm p-5 sm:p-8 mb-8">
           <div class="text-gray-700 leading-relaxed whitespace-pre-wrap">
-            {{ currentLocale.value === 'en' && newsItem.contentEn ? newsItem.contentEn : newsItem.content }}
+            {{ displayContent }}
           </div>
         </div>
 
@@ -216,6 +216,14 @@ import { useRoute, useRouter } from 'vue-router'
 const route = useRoute()
 const router = useRouter()
 const { currentLocale, t } = useTranslation()
+
+const isEn = computed(() => currentLocale.value === 'en')
+const displayTitle = computed(() =>
+  isEn.value && newsItem.value?.titleEn ? newsItem.value.titleEn : newsItem.value?.title
+)
+const displayContent = computed(() =>
+  isEn.value && newsItem.value?.contentEn ? newsItem.value.contentEn : newsItem.value?.content
+)
 
 const goBack = () => {
   if (import.meta.client && window.history.length > 1) {
