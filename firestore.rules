@@ -1,28 +1,61 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Only these accounts may change data. "Signed in" alone is not enough:
-    // anyone can create a Firebase account with the site's public API key.
-    function isAdmin() {
-      return request.auth != null
-        && request.auth.token.email in ['bakeryhousebk@gmail.com'];
+    // Roles
+    //   super_admin: everything, including managing admin users.
+    //   editor:      site content only (news, bakery items, types, categories, products).
+    // Roles live in adminUsers/{email} (email in lower case), written by a super admin.
+    // The owner account below is always super admin, so it can never be locked out.
+    // "Signed in" alone is never enough: anyone can create a Firebase account
+    // with the site's public API key if sign-up is left on.
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function isOwner() {
+      return signedIn() && myEmail() == 'bakeryhousebk@gmail.com';
+    }
+    function myRole(role) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/adminUsers/$(myEmail()))
+        && get(/databases/$(database)/documents/adminUsers/$(myEmail())).data.role == role;
+    }
+    function isSuperAdmin() {
+      return isOwner() || myRole('super_admin');
+    }
+    function isEditor() {
+      return isSuperAdmin() || myRole('editor');
     }
 
-    // Content shown on the public website: anyone can read, only admins write.
-    // Drafts (isPublished != true) are visible to admins only. Every public
+    // Content shown on the public website: anyone can read.
+    // Drafts (isPublished != true) are visible to editors only. Every public
     // news query filters isPublished == true, so it still passes.
-    match /news/{id}        { allow read: if resource.data.isPublished == true || isAdmin();
-                              allow write: if isAdmin(); }
-    match /bakeryItems/{id} { allow read: if true; allow write: if isAdmin(); }
-    match /branches/{id}    { allow read: if true; allow write: if isAdmin(); }
-    match /bakeryTypes/{id} { allow read: if true; allow write: if isAdmin(); }
-    match /products/{id}    { allow read: if true; allow write: if isAdmin(); }
-    match /categories/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /news/{id}        { allow read: if resource.data.isPublished == true || isEditor();
+                              allow write: if isEditor(); }
+    match /bakeryItems/{id} { allow read: if true; allow write: if isEditor(); }
+    match /bakeryTypes/{id} { allow read: if true; allow write: if isEditor(); }
+    match /products/{id}    { allow read: if true; allow write: if isEditor(); }
+    match /categories/{id}  { allow read: if true; allow write: if isEditor(); }
+    match /branches/{id}    { allow read: if true; allow write: if isSuperAdmin(); }
 
-    // Internal data used only by the admin panel.
-    match /storageData/{id} { allow read, write: if isAdmin(); }
-    match /bakeries/{id}    { allow read, write: if isAdmin(); }
-    match /admin/{document=**} { allow read, write: if isAdmin(); }
+    // Internal data: super admin only.
+    match /storageData/{id} { allow read, write: if isSuperAdmin(); }
+    match /bakeries/{id}    { allow read, write: if isSuperAdmin(); }
+    match /admin/{document=**} { allow read, write: if isSuperAdmin(); }
+
+    // Admin users and their roles. Each user may read their own entry (to learn
+    // their role); only a super admin may list or change entries.
+    match /adminUsers/{email} {
+      allow read: if (signedIn() && myEmail() == email) || isSuperAdmin();
+      allow delete: if isSuperAdmin();
+      allow create, update: if isSuperAdmin()
+        && email == email.lower()
+        && request.resource.data.email == email
+        && request.resource.data.role in ['super_admin', 'editor'];
+    }
 
     // Every other collection (including the old "test" one) is closed.
   }

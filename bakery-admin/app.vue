@@ -36,6 +36,7 @@
         </NuxtLink> -->
 
         <NuxtLink
+          v-if="can('/branches')"
           to="/branches"
           class="nav-link"
           :class="{ active: $route.path.startsWith('/branches') }"
@@ -70,10 +71,21 @@
           <i class="mdi mdi-newspaper w-5 h-5"></i>
           News
         </NuxtLink>
+
+        <NuxtLink
+          v-if="isSuperAdmin"
+          to="/users"
+          class="nav-link"
+          :class="{ active: $route.path.startsWith('/users') }"
+        >
+          <i class="mdi mdi-account-key w-5 h-5"></i>
+          Users &amp; Roles
+        </NuxtLink>
       </nav>
 
       <div class="mt-8 pt-4 border-t border-gray-700">
         <p v-if="user" class="px-4 text-xs text-gray-400 truncate" :title="user.email">{{ user.email }}</p>
+        <p v-if="user?.role" class="px-4 mt-1 text-xs text-gray-500">{{ ROLES[user.role] }}</p>
         <button type="button" class="nav-link w-full mt-2" @click="onLogout">
           <i class="mdi mdi-logout w-5 h-5"></i>
           Log out
@@ -92,7 +104,9 @@
 </template>
 
 <script setup>
-const { user, logout } = useAdminAuth()
+import { ROLES } from '~/composables/useAdminAuth'
+
+const { user, isSuperAdmin, can, logout } = useAdminAuth()
 const onLogout = async () => {
   await logout()
   await navigateTo('/login')

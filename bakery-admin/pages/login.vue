@@ -65,7 +65,9 @@ const submit = async () => {
     // One message for every failure so the form does not reveal which emails exist.
     error.value = e?.code === 'auth/too-many-requests'
       ? 'Too many attempts. Please wait a few minutes and try again.'
-      : 'Email or password is incorrect.'
+      : e?.code === 'admin/no-role'
+        ? 'This account has no admin access. Ask the super admin to add you.'
+        : 'Email or password is incorrect.'
   } finally {
     password.value = ''
     loading.value = false

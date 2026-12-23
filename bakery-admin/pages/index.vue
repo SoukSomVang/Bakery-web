@@ -55,6 +55,7 @@
           </div>
         </div>
         <NuxtLink
+          v-if="isSuperAdmin"
           to="/branches"
           class="text-sm text-purple-600 hover:underline mt-2 inline-block"
           >Manage</NuxtLink
@@ -99,6 +100,7 @@
           <p>Add Item</p>
         </NuxtLink>
         <NuxtLink
+          v-if="isSuperAdmin"
           to="/branches/create"
           class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition-colors flex items-center gap-2"
         >
@@ -119,12 +121,14 @@
 
 <script setup>
 const bakeryStore = useBakeryStore();
+const { isSuperAdmin } = useAdminAuth();
 
 // Load all data on component mount
 onMounted(async () => {
   try {
     await Promise.all([
-      bakeryStore.fetchBakeries(),
+      // bakeries is super-admin-only data (see firestore.rules)
+      isSuperAdmin.value ? bakeryStore.fetchBakeries() : Promise.resolve(),
       bakeryStore.fetchBakeryItems(),
       bakeryStore.fetchBranches(),
       bakeryStore.fetchBakeryTypes(),
