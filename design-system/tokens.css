@@ -1,0 +1,105 @@
+/*
+ * BakeryHouse design tokens — single source of truth for both apps.
+ * Values are taken from the live public site (bakery-house.org); see MASTER.md.
+ * Tailwind apps use the same values through design-system/tailwind-preset.cjs.
+ * Keep the two files in sync: change a value here AND in the preset.
+ */
+:root {
+  /* Brand (deep bakery red — the public site's red-800) */
+  --brand-50: #fef2f2;
+  --brand-100: #fee2e2;
+  --brand-200: #fecaca;
+  --brand-300: #fca5a5;
+  --brand-400: #f87171;
+  --brand-500: #ef4444;
+  --brand-600: #dc2626;
+  --brand-700: #b91c1c;
+  --brand-800: #991b1b;
+  --brand-900: #7f1d1d;
+  --brand-950: #450a0a;
+
+  /* Semantic colours */
+  --color-primary: var(--brand-800);        /* buttons, active nav, links */
+  --color-primary-hover: var(--brand-900);
+  --color-primary-soft: var(--brand-50);    /* active nav background, chips */
+  --color-on-primary: #ffffff;
+  --color-accent: var(--brand-600);         /* small highlights, theme-color */
+
+  --color-bg: #f9fafb;                      /* page background (gray-50) */
+  --color-surface: #ffffff;                 /* cards, nav, modals */
+  --color-surface-muted: #f3f4f6;           /* table header, hover rows (gray-100) */
+  --color-border: #e5e7eb;                  /* gray-200 */
+  --color-border-strong: #d1d5db;           /* inputs (gray-300) */
+
+  --color-text-strong: #111827;             /* headings (gray-900) 17.7:1 on white */
+  --color-text: #1f2937;                    /* body (gray-800) 14.7:1 */
+  --color-text-muted: #4b5563;              /* secondary (gray-600) 7.6:1 */
+  --color-text-subtle: #6b7280;             /* hints, meta (gray-500) 4.8:1 — minimum for text */
+
+  --color-danger: #dc2626;                  /* delete, errors (always with icon + text) */
+  --color-danger-soft: #fef2f2;
+  --color-success: #15803d;                 /* green-700, 5.0:1 */
+  --color-success-soft: #f0fdf4;
+  --color-warning: #b45309;                 /* amber-700, 5.0:1 */
+  --color-warning-soft: #fffbeb;
+
+  --color-footer: #111827;                  /* public footer (gray-900) */
+
+  /* Typography */
+  --font-sans: 'Noto Sans Lao', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --text-xs: 0.75rem;    /* 12px meta only */
+  --text-sm: 0.875rem;   /* 14px labels, table cells, nav */
+  --text-base: 1rem;     /* 16px body, inputs */
+  --text-lg: 1.125rem;   /* 18px card titles */
+  --text-xl: 1.25rem;    /* 20px section titles */
+  --text-2xl: 1.5rem;    /* 24px page titles (admin) */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px public section headings */
+  --leading-body: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing — 4px grid (Tailwind 1 = 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Radius */
+  --radius-sm: 0.25rem;  /* rounded — small inputs, tags */
+  --radius-md: 0.375rem; /* rounded-md — compact buttons */
+  --radius-lg: 0.5rem;   /* rounded-lg — DEFAULT: buttons, inputs, cards */
+  --radius-xl: 0.75rem;  /* rounded-xl — large panels */
+  --radius-2xl: 1rem;    /* rounded-2xl — login card, feature blocks */
+  --radius-full: 9999px; /* pills, avatars, icon chips */
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layers */
+  --z-sticky: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

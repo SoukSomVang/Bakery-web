@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-full">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <!-- Header -->
       <div class="mb-8">
@@ -11,7 +11,7 @@
             <i class="mdi mdi-arrow-left w-6 h-6"></i>
           </NuxtLink>
           <div>
-            <h1 class="text-3xl font-bold text-gray-900">Create New Bakery</h1>
+            <h1 class="page-title">Create New Bakery</h1>
             <p class="mt-2 text-gray-600">Add a new bakery location to your system</p>
           </div>
         </div>
@@ -46,7 +46,7 @@
                 v-model="form.name"
                 type="text"
                 required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                class="form-input"
                 placeholder="Enter bakery name"
               />
             </div>
@@ -60,7 +60,7 @@
                 id="description"
                 v-model="form.description"
                 type="text"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                class="form-input"
                 placeholder="Brief description"
               />
             </div>
@@ -80,7 +80,7 @@
                 v-model="form.address"
                 type="text"
                 required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                class="form-input"
                 placeholder="Enter street address"
               />
             </div>
@@ -95,7 +95,7 @@
                 v-model="form.city"
                 type="text"
                 required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                class="form-input"
                 placeholder="Enter city"
               />
             </div>
@@ -110,7 +110,7 @@
                 v-model="form.country"
                 type="text"
                 required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                class="form-input"
                 placeholder="Enter country"
               />
             </div>
@@ -129,7 +129,7 @@
                 id="phone"
                 v-model="form.phone"
                 type="tel"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                class="form-input"
                 placeholder="Enter phone number"
               />
             </div>
@@ -143,7 +143,7 @@
                 id="email"
                 v-model="form.email"
                 type="email"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                class="form-input"
                 placeholder="Enter email address"
               />
             </div>
@@ -162,7 +162,7 @@
                 id="operatingHours"
                 v-model="form.operatingHours"
                 type="text"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                class="form-input"
                 placeholder="e.g. Mon-Fri: 8AM-6PM, Sat-Sun: 9AM-5PM"
               />
             </div>
@@ -176,7 +176,7 @@
                 id="managerName"
                 v-model="form.managerName"
                 type="text"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                class="form-input"
                 placeholder="Enter manager's name"
               />
             </div>
@@ -192,7 +192,7 @@
                   type="file"
                   accept="image/*"
                   @change="handleImageUpload"
-                  class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                  class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-900 hover:file:bg-primary-100"
                 />
               </div>
               <div v-if="imagePreview" class="mt-4">
@@ -207,7 +207,7 @@
                   id="isActive"
                   v-model="form.isActive"
                   type="checkbox"
-                  class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  class="h-4 w-4 text-primary-800 focus:ring-primary-700 border-gray-300 rounded"
                 />
                 <label for="isActive" class="ml-2 block text-sm text-gray-900">
                   Bakery is currently active
@@ -220,14 +220,14 @@
           <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
             <NuxtLink 
               to="/bakeries"
-              class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 font-medium transition-colors duration-200"
+              class="btn-secondary"
             >
               Cancel
             </NuxtLink>
             <button
               type="submit"
               :disabled="loading"
-              class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 font-medium transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              class="btn-primary"
             >
               <svg v-if="loading" class="animate-spin h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>

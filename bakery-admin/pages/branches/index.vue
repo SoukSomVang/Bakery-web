@@ -7,7 +7,7 @@
       @refresh="refreshData"
     />
     
-    <div class="p-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <!-- Actions -->
       <div class="flex justify-between items-center mb-6">
         <div class="flex items-center space-x-4">
@@ -45,8 +45,8 @@
           <!-- Branch Header -->
           <div class="flex items-start justify-between mb-4">
             <div class="flex items-center space-x-3">
-              <div class="p-2 bg-blue-100 rounded-full">
-                <i class="mdi mdi-office-building w-5 h-5 text-blue-600"></i>
+              <div class="p-2 bg-primary-100 rounded-full">
+                <i class="mdi mdi-office-building w-5 h-5 text-primary-800"></i>
               </div>
               <div>
                 <h3 class="font-semibold text-gray-900">{{ branch.name }}</h3>
@@ -92,13 +92,13 @@
               <div class="flex space-x-2">
                 <NuxtLink 
                   :to="`/branches/edit/${branch.id}`"
-                  class="text-blue-600 hover:text-blue-800"
+                  class="text-primary-800 hover:text-primary-900"
                 >
                   <i class="mdi mdi-pencil w-4 h-4"></i>
                 </NuxtLink>
                 <button 
                   @click="deleteBranch(branch)"
-                  class="text-red-600 hover:text-red-800"
+                  class="font-medium text-danger hover:text-red-800"
                   :disabled="loading"
                 >
                   <i class="mdi mdi-delete w-4 h-4"></i>
@@ -127,7 +127,7 @@
 
       <!-- Loading State -->
       <div v-if="loading" class="flex justify-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-800"></div>
       </div>
     </div>
 
@@ -236,11 +236,11 @@ const getStatusClass = (status) => {
     case 'inactive':
       return `${baseClass} bg-red-100 text-red-800`
     case 'under renovation':
-      return `${baseClass} bg-yellow-100 text-yellow-800`
+      return `${baseClass} bg-amber-100 text-amber-800`
     case 'temporary closed':
-      return `${baseClass} bg-orange-100 text-orange-800`
+      return `${baseClass} bg-primary-100 text-primary-900`
     default:
-      return `${baseClass} bg-blue-100 text-blue-800`
+      return `${baseClass} bg-primary-100 text-primary-900`
   }
 }
 

@@ -7,7 +7,7 @@
       @refresh="refreshData"
     />
     
-    <div class="p-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <!-- Actions -->
       <div class="flex justify-between items-center mb-6">
         <div class="flex items-center space-x-4">
@@ -64,7 +64,7 @@
                   </div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">
+                  <span class="px-2 py-1 text-xs bg-primary-100 text-primary-900 rounded-full">
                     {{ record.type }}
                   </span>
                 </td>
@@ -89,13 +89,13 @@
                   <div class="flex space-x-2">
                     <NuxtLink 
                       :to="`/storage/edit/${record.id}`"
-                      class="text-blue-600 hover:text-blue-800"
+                      class="text-primary-800 hover:text-primary-900"
                     >
                       <i class="mdi mdi-pencil w-4 h-4"></i>
                     </NuxtLink>
                     <button 
                       @click="deleteRecord(record)"
-                      class="text-red-600 hover:text-red-800"
+                      class="font-medium text-danger hover:text-red-800"
                       :disabled="loading"
                     >
                       <i class="mdi mdi-delete w-4 h-4"></i>
@@ -126,7 +126,7 @@
 
       <!-- Loading State -->
       <div v-if="loading" class="flex justify-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-800"></div>
       </div>
     </div>
 
@@ -233,13 +233,13 @@ const getStatusClass = (status) => {
     case 'in stock':
       return `${baseClass} bg-green-100 text-green-800`
     case 'low stock':
-      return `${baseClass} bg-yellow-100 text-yellow-800`
+      return `${baseClass} bg-amber-100 text-amber-800`
     case 'out of stock':
       return `${baseClass} bg-red-100 text-red-800`
     case 'expired':
       return `${baseClass} bg-gray-100 text-gray-800`
     default:
-      return `${baseClass} bg-blue-100 text-blue-800`
+      return `${baseClass} bg-primary-100 text-primary-900`
   }
 }
 

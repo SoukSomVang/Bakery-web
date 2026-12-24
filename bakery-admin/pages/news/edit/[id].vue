@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-full">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <!-- Header -->
       <div class="mb-8">
@@ -8,7 +8,7 @@
             <i class="mdi mdi-arrow-left text-2xl"></i>
           </NuxtLink>
           <div>
-            <h1 class="text-3xl font-bold text-gray-900">Edit News Article</h1>
+            <h1 class="page-title">Edit News Article</h1>
             <p class="mt-1 text-gray-600">Update news article information</p>
           </div>
         </div>
@@ -16,7 +16,7 @@
 
       <!-- Loading State -->
       <div v-if="initialLoading" class="flex justify-center items-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-800"></div>
       </div>
 
       <!-- Error Message -->
@@ -36,7 +36,7 @@
             v-model="form.title"
             type="text"
             required
-            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="form-input"
             placeholder="Enter news title in Lao"
           />
         </div>
@@ -50,7 +50,7 @@
             id="titleEn"
             v-model="form.titleEn"
             type="text"
-            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="form-input"
             placeholder="Enter news title in English"
           />
         </div>
@@ -64,7 +64,7 @@
             id="summary"
             v-model="form.summary"
             rows="2"
-            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="form-input"
             placeholder="Brief summary in Lao"
           ></textarea>
         </div>
@@ -78,7 +78,7 @@
             id="summaryEn"
             v-model="form.summaryEn"
             rows="2"
-            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="form-input"
             placeholder="Brief summary in English"
           ></textarea>
         </div>
@@ -93,7 +93,7 @@
             v-model="form.content"
             rows="8"
             required
-            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="form-input"
             placeholder="Enter full content in Lao"
           ></textarea>
         </div>
@@ -107,7 +107,7 @@
             id="contentEn"
             v-model="form.contentEn"
             rows="8"
-            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="form-input"
             placeholder="Enter full content in English"
           ></textarea>
         </div>
@@ -121,7 +121,7 @@
             <button
               type="button"
               @click="addImageUrl"
-              class="px-3 py-1 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors flex items-center gap-1"
+              class="btn-primary btn-sm"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -158,7 +158,7 @@
               v-model="imageUrls[index]"
               type="url"
               :required="index === 0"
-              class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              class="form-input"
               :placeholder="`https://example.com/image${index + 1}.jpg`"
             />
             <!-- Image Preview -->
@@ -186,7 +186,7 @@
             id="author"
             v-model="form.author"
             type="text"
-            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="form-input"
             placeholder="Author name"
           />
         </div>
@@ -200,7 +200,7 @@
             id="category"
             v-model="form.category"
             type="text"
-            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="form-input"
             placeholder="e.g., Announcement, Product, Event"
           />
         </div>
@@ -214,7 +214,7 @@
             id="tags"
             v-model="tagsInput"
             type="text"
-            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="form-input"
             placeholder="Enter tags separated by commas"
           />
           <p class="mt-1 text-sm text-gray-500">Separate multiple tags with commas</p>
@@ -226,7 +226,7 @@
             id="isPublished"
             v-model="form.isPublished"
             type="checkbox"
-            class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+            class="h-4 w-4 text-primary-800 focus:ring-primary-700 border-gray-300 rounded"
           />
           <label for="isPublished" class="ml-2 block text-sm text-gray-900">
             Published
@@ -237,14 +237,14 @@
         <div class="flex justify-end space-x-4 pt-6 border-t">
           <NuxtLink
             to="/news"
-            class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors"
+            class="btn-secondary"
           >
             Cancel
           </NuxtLink>
           <button
             type="submit"
             :disabled="loading"
-            class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            class="btn-primary"
           >
             <span v-if="loading" class="animate-spin">⏳</span>
             {{ loading ? 'Updating...' : 'Update News Article' }}

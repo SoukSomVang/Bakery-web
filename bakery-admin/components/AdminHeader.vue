@@ -1,24 +1,17 @@
 <template>
-  <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
-    <div class="flex items-center justify-between">
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+    <div class="page-header mb-0">
       <div>
-        <h1 class="text-2xl font-semibold text-gray-900">{{ title }}</h1>
-        <p v-if="subtitle" class="text-sm text-gray-600">{{ subtitle }}</p>
+        <h1 class="page-title">{{ title }}</h1>
+        <p v-if="subtitle" class="page-subtitle">{{ subtitle }}</p>
       </div>
-      
-      <div class="flex items-center space-x-4">
-        <button 
-          @click="refreshData" 
-          class="btn-secondary text-sm"
-          :disabled="loading"
-        >
-          <i class="mdi mdi-refresh w-4 h-4 mr-2" :class="{ 'animate-spin': loading }"></i>
+
+      <div class="flex items-center gap-4">
+        <span class="text-sm text-gray-500">Updated {{ lastUpdated }}</span>
+        <button type="button" class="btn-secondary" :disabled="loading" @click="refreshData">
+          <i class="mdi mdi-refresh text-lg" :class="{ 'animate-spin': loading }" aria-hidden="true"></i>
           Refresh
         </button>
-        
-        <div class="text-sm text-gray-500">
-          Last updated: {{ lastUpdated }}
-        </div>
       </div>
     </div>
   </header>

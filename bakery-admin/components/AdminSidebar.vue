@@ -51,7 +51,7 @@ import Logo from "@/assets/images/logo/png-black-red-logo.png";
 }
 
 .nav-link.active {
-  @apply bg-blue-600 hover:bg-blue-700;
+  @apply bg-primary-800 hover:bg-primary-900;
 }
 
 /* Ensure MDI icons are properly aligned */

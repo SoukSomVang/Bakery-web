@@ -1,111 +1,140 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="mb-6">
-        <h1 class="text-3xl font-bold text-gray-900">Users &amp; Roles</h1>
-        <p class="mt-2 text-gray-600">Choose who can use the admin panel and what they can change.</p>
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Users &amp; Roles</h1>
+        <p class="page-subtitle">Choose who can use the admin panel and what they can change.</p>
       </div>
+    </div>
 
-      <!-- What each role can do -->
-      <div class="grid gap-4 md:grid-cols-2 mb-6">
-        <div class="bg-white rounded-lg border p-4">
-          <h2 class="font-semibold text-gray-900">Super admin</h2>
+    <!-- What each role can do -->
+    <div class="grid gap-4 md:grid-cols-2 mb-6">
+      <div class="card flex gap-4">
+        <span class="icon-chip shrink-0" aria-hidden="true"><i class="mdi mdi-shield-crown-outline"></i></span>
+        <div>
+          <h2 class="section-title">Super admin</h2>
           <p class="text-sm text-gray-600 mt-1">Everything: news, bakery items, types, branches, and this page (add or remove users).</p>
         </div>
-        <div class="bg-white rounded-lg border p-4">
-          <h2 class="font-semibold text-gray-900">Editor</h2>
+      </div>
+      <div class="card flex gap-4">
+        <span class="icon-chip shrink-0" aria-hidden="true"><i class="mdi mdi-pencil-outline"></i></span>
+        <div>
+          <h2 class="section-title">Editor</h2>
           <p class="text-sm text-gray-600 mt-1">News, bakery items and bakery types. Cannot change branches or users.</p>
         </div>
       </div>
+    </div>
 
-      <!-- Add user -->
-      <form class="bg-white rounded-lg border p-4 mb-6" @submit.prevent="addUser">
-        <h2 class="font-semibold text-gray-900 mb-3">Add a user</h2>
-        <div class="flex flex-col sm:flex-row gap-3">
+    <!-- Add user -->
+    <form class="card mb-6" novalidate @submit.prevent="addUser">
+      <h2 class="section-title mb-4">Add a user</h2>
+      <div class="grid gap-4 sm:grid-cols-[1fr_12rem_auto] sm:items-end">
+        <div>
+          <label for="new-email" class="form-label">Email</label>
           <input
+            id="new-email"
             v-model.trim="newEmail"
             type="email"
             required
             placeholder="name@example.com"
             autocomplete="off"
-            class="flex-1 border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="form-input"
+            :aria-invalid="emailError ? 'true' : undefined"
+            aria-describedby="new-email-help"
           />
-          <select v-model="newRole" class="border rounded-md px-3 py-2">
+        </div>
+        <div>
+          <label for="new-role" class="form-label">Role</label>
+          <select id="new-role" v-model="newRole" class="form-select">
             <option v-for="(label, key) in ROLES" :key="key" :value="key">{{ label }}</option>
           </select>
-          <button
-            type="submit"
-            :disabled="saving"
-            class="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-5 py-2 rounded-md font-medium"
-          >
-            Add
-          </button>
         </div>
-        <p class="text-xs text-gray-500 mt-3">
-          This gives the person a role. They also need a login: in the Firebase console open
-          Authentication → Users → Add user with the same email, then click
-          <strong>Send password email</strong> below so they choose their own password.
-        </p>
-      </form>
-
-      <div v-if="message" class="mb-4 px-4 py-3 rounded border" :class="messageError ? 'bg-red-50 border-red-300 text-red-700' : 'bg-green-50 border-green-300 text-green-700'">
-        {{ message }}
+        <button type="submit" :disabled="saving" class="btn-primary">
+          <i class="mdi mdi-account-plus-outline text-lg" aria-hidden="true"></i>
+          Add user
+        </button>
       </div>
+      <p v-if="emailError" class="form-error" role="alert">{{ emailError }}</p>
+      <p id="new-email-help" class="form-help">
+        This gives the person a role. They also need a login: in the Firebase console open
+        Authentication → Users → Add user with the same email, then click
+        <strong>Password email</strong> below so they choose their own password.
+      </p>
+    </form>
 
-      <!-- User list -->
-      <div class="bg-white rounded-lg border overflow-hidden">
-        <div v-if="loading" class="p-6 text-gray-500">Loading…</div>
-        <div v-else class="overflow-x-auto">
-          <table class="min-w-full text-sm">
-            <thead class="bg-gray-50 text-left text-gray-600">
-              <tr>
-                <th class="px-4 py-3 font-medium">Email</th>
-                <th class="px-4 py-3 font-medium">Role</th>
-                <th class="px-4 py-3 font-medium">Added by</th>
-                <th class="px-4 py-3 font-medium text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y">
-              <tr>
-                <td class="px-4 py-3 font-medium text-gray-900">{{ OWNER_EMAIL }}</td>
-                <td class="px-4 py-3">Super admin <span class="text-xs text-gray-500">(owner, fixed)</span></td>
-                <td class="px-4 py-3 text-gray-500">—</td>
-                <td class="px-4 py-3"></td>
-              </tr>
-              <tr v-for="u in users" :key="u.id">
-                <td class="px-4 py-3 text-gray-900">{{ u.email }}</td>
-                <td class="px-4 py-3">
-                  <select
-                    :value="u.role"
-                    :disabled="saving || u.email === myEmail"
-                    class="border rounded px-2 py-1"
-                    @change="changeRole(u, $event.target.value)"
-                  >
-                    <option v-for="(label, key) in ROLES" :key="key" :value="key">{{ label }}</option>
-                  </select>
-                </td>
-                <td class="px-4 py-3 text-gray-500">{{ u.createdBy || '—' }}</td>
-                <td class="px-4 py-3 text-right whitespace-nowrap">
-                  <button type="button" class="text-blue-600 hover:underline mr-4" :disabled="saving" @click="sendPasswordEmail(u)">
-                    Send password email
+    <div aria-live="polite">
+      <p v-if="message" class="mb-4" :class="messageError ? 'alert-error' : 'alert-success'">
+        <i :class="['mdi', messageError ? 'mdi-alert-circle-outline' : 'mdi-check-circle-outline', 'text-lg']" aria-hidden="true"></i>
+        <span>{{ message }}</span>
+      </p>
+    </div>
+
+    <!-- User list -->
+    <div class="table-wrap">
+      <div v-if="loading" class="p-6 space-y-3" aria-label="Loading users">
+        <div v-for="i in 3" :key="i" class="h-10 animate-pulse rounded bg-gray-100"></div>
+      </div>
+      <div v-else class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Email</th>
+              <th scope="col">Role</th>
+              <th scope="col" class="hidden xl:table-cell">Added by</th>
+              <th scope="col" class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-medium text-gray-900">{{ OWNER_EMAIL }}</td>
+              <td><span class="badge-primary">Super admin</span> <span class="text-xs text-gray-500">owner, fixed</span></td>
+              <td class="hidden xl:table-cell text-gray-500">—</td>
+              <td></td>
+            </tr>
+            <tr v-for="u in users" :key="u.id">
+              <td class="text-gray-900">{{ u.email }}</td>
+              <td>
+                <label :for="`role-${u.id}`" class="sr-only">Role for {{ u.email }}</label>
+                <select
+                  :id="`role-${u.id}`"
+                  :value="u.role"
+                  :disabled="saving || u.email === myEmail"
+                  class="form-select min-h-[36px] py-1 w-40"
+                  @change="changeRole(u, $event.target.value)"
+                >
+                  <option v-for="(label, key) in ROLES" :key="key" :value="key">{{ label }}</option>
+                </select>
+              </td>
+              <td class="hidden xl:table-cell text-gray-500">{{ u.createdBy || '—' }}</td>
+              <td class="text-right whitespace-nowrap">
+                <template v-if="pendingRemove === u.id">
+                  <span class="mr-2 text-sm text-gray-700">Remove access?</span>
+                  <button type="button" class="btn-danger-solid btn-sm" :disabled="saving" @click="removeUser(u)">Yes, remove</button>
+                  <button type="button" class="btn-ghost btn-sm" @click="pendingRemove = null">Cancel</button>
+                </template>
+                <template v-else>
+                  <button type="button" class="btn-ghost btn-sm" :disabled="saving" @click="sendPasswordEmail(u)">
+                    <i class="mdi mdi-email-outline text-lg" aria-hidden="true"></i>
+                    Password email
                   </button>
                   <button
                     v-if="u.email !== myEmail"
                     type="button"
-                    class="text-red-600 hover:underline"
+                    class="btn-danger btn-sm ml-2"
                     :disabled="saving"
-                    @click="removeUser(u)"
+                    @click="pendingRemove = u.id"
                   >
+                    <i class="mdi mdi-account-remove-outline text-lg" aria-hidden="true"></i>
                     Remove
                   </button>
-                </td>
-              </tr>
-              <tr v-if="users.length === 0">
-                <td colspan="4" class="px-4 py-6 text-center text-gray-500">No other users yet.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+                </template>
+              </td>
+            </tr>
+            <tr v-if="users.length === 0">
+              <td colspan="4" class="py-8 text-center text-gray-500">No other users yet. Add one above.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -116,7 +145,7 @@ import { collection, deleteDoc, doc, getDocs, setDoc } from 'firebase/firestore'
 import { sendPasswordResetEmail } from 'firebase/auth'
 import { OWNER_EMAIL, ROLES } from '~/composables/useAdminAuth'
 
-useSeoMeta({ title: 'Users & Roles - Bakery Admin' })
+useSeoMeta({ title: 'Users & Roles - BakeryHouse Admin' })
 
 const { db, auth } = useClientFirebase()
 const { user } = useAdminAuth()
@@ -129,6 +158,8 @@ const newEmail = ref('')
 const newRole = ref('editor')
 const message = ref('')
 const messageError = ref(false)
+const emailError = ref('')
+const pendingRemove = ref(null)
 
 const say = (text, isError = false) => {
   message.value = text
@@ -159,9 +190,11 @@ const save = async (email, role, isNew) => {
 
 const addUser = async () => {
   const email = newEmail.value.toLowerCase()
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email.', true)
-  if (email === OWNER_EMAIL) return say('The owner is always super admin.', true)
-  if (users.value.some((u) => u.email === email)) return say('That user is already in the list. Change their role below.', true)
+  emailError.value = ''
+  message.value = ''
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (emailError.value = 'Enter an email like name@example.com.')
+  if (email === OWNER_EMAIL) return (emailError.value = 'The owner is always super admin.')
+  if (users.value.some((u) => u.email === email)) return (emailError.value = 'That user is already in the list. Change their role below.')
   const role = newRole.value
   saving.value = true
   try {
@@ -193,7 +226,7 @@ const changeRole = async (u, role) => {
 }
 
 const removeUser = async (u) => {
-  if (!confirm(`Remove admin access for ${u.email}?`)) return
+  pendingRemove.value = null
   saving.value = true
   try {
     await deleteDoc(doc(db, 'adminUsers', u.email))

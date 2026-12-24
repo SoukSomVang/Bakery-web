@@ -39,7 +39,7 @@
             <button 
               v-if="showCancel"
               @click="closeModal"
-              class="px-4 py-2 text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
+              class="btn-secondary"
             >
               {{ cancelText }}
             </button>
@@ -102,9 +102,9 @@ const confirmButtonClass = computed(() => {
     case 'error':
       return `${baseClasses} bg-red-600 hover:bg-red-700`
     case 'warning':
-      return `${baseClasses} bg-yellow-600 hover:bg-yellow-700`
+      return `${baseClasses} bg-amber-600 hover:bg-amber-700`
     case 'confirm':
-      return `${baseClasses} bg-blue-600 hover:bg-blue-700`
+      return `${baseClasses} bg-primary-800 hover:bg-primary-900`
     default:
       return `${baseClasses} bg-gray-600 hover:bg-gray-700`
   }

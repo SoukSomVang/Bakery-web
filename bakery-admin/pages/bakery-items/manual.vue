@@ -109,7 +109,7 @@
 
                 <!-- Type -->
                 <td class="px-4 py-4 whitespace-nowrap">
-                  <span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">
+                  <span class="px-2 py-1 text-xs bg-primary-100 text-primary-900 rounded-full">
                     {{ item.type || 'N/A' }}
                   </span>
                 </td>
@@ -163,7 +163,7 @@
                       <span
                         v-for="method in item.storage_methods"
                         :key="method"
-                        class="inline-block px-2 py-1 text-xs bg-purple-100 text-purple-800 rounded mr-1 mb-1"
+                        class="inline-block px-2 py-1 text-xs bg-primary-100 text-primary-900 rounded mr-1 mb-1"
                       >
                         {{ method }}
                       </span>
@@ -179,7 +179,7 @@
                       <span
                         v-for="method in item.display_methods"
                         :key="method"
-                        class="inline-block px-2 py-1 text-xs bg-orange-100 text-orange-800 rounded mr-1 mb-1"
+                        class="inline-block px-2 py-1 text-xs bg-primary-100 text-primary-900 rounded mr-1 mb-1"
                       >
                         {{ method }}
                       </span>
@@ -231,14 +231,14 @@
                   <div class="flex space-x-2">
                     <NuxtLink
                       :to="`/bakery-items/edit/${item.id}`"
-                      class="text-blue-600 hover:text-blue-800"
+                      class="text-primary-800 hover:text-primary-900"
                       title="Edit"
                     >
                       <i class="mdi mdi-pencil w-4 h-4"></i>
                     </NuxtLink>
                     <button
                       @click="deleteItem(item)"
-                      class="text-red-600 hover:text-red-800"
+                      class="font-medium text-danger hover:text-red-800"
                       title="Delete"
                       :disabled="loading"
                     >
@@ -271,7 +271,7 @@
 
       <!-- Loading State -->
       <div v-if="loading" class="flex justify-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-800"></div>
       </div>
     </div>
 

@@ -1,146 +1,111 @@
 <template>
-  <div class="p-8">
-    <h1 class="text-3xl font-bold text-blue-600">Admin Dashboard</h1>
-    <p class="mt-4 text-gray-700">Welcome to the bakery admin panel!</p>
-
-    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      <!-- <div class="bg-white p-6 rounded-lg shadow border">
-        <div class="flex items-center">
-          <div class="p-2 bg-blue-100 rounded-full">
-            <i class="mdi mdi-store w-6 h-6 text-blue-600"></i>
-          </div>
-          <div class="ml-4">
-            <h3 class="text-lg font-semibold text-gray-800">Bakeries</h3>
-            <p class="text-2xl font-bold text-blue-600">
-              {{ bakeryStore.bakeries.length }}
-            </p>
-          </div>
-        </div>
-        <NuxtLink
-          to="/bakeries"
-          class="text-sm text-blue-600 hover:underline mt-2 inline-block"
-          >Manage</NuxtLink
-        >
-      </div> -->
-
-      <div class="bg-white p-6 rounded-lg shadow border">
-        <div class="flex items-center">
-          <div class="p-2 bg-green-100 rounded-full">
-            <i class="mdi mdi-package-variant w-6 h-6 text-green-600"></i>
-          </div>
-          <div class="ml-4">
-            <h3 class="text-lg font-semibold text-gray-800">Items</h3>
-            <p class="text-2xl font-bold text-green-600">
-              {{ bakeryStore.bakeryItems.length }}
-            </p>
-          </div>
-        </div>
-        <NuxtLink
-          to="/bakery-items"
-          class="text-sm text-green-600 hover:underline mt-2 inline-block"
-          >Manage</NuxtLink
-        >
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <p class="text-sm font-medium text-primary-800">{{ greeting }}</p>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">What's on bakery-house.org right now.</p>
       </div>
-
-      <div class="bg-white p-6 rounded-lg shadow border">
-        <div class="flex items-center">
-          <div class="p-2 bg-purple-100 rounded-full">
-            <i class="mdi mdi-office-building w-6 h-6 text-purple-600"></i>
-          </div>
-          <div class="ml-4">
-            <h3 class="text-lg font-semibold text-gray-800">Branches</h3>
-            <p class="text-2xl font-bold text-purple-600">
-              {{ bakeryStore.branches.length }}
-            </p>
-          </div>
-        </div>
-        <NuxtLink
-          v-if="isSuperAdmin"
-          to="/branches"
-          class="text-sm text-purple-600 hover:underline mt-2 inline-block"
-          >Manage</NuxtLink
-        >
-      </div>
-
-      <div class="bg-white p-6 rounded-lg shadow border">
-        <div class="flex items-center">
-          <div class="p-2 bg-orange-100 rounded-full">
-            <i class="mdi mdi-tag w-6 h-6 text-orange-600"></i>
-          </div>
-          <div class="ml-4">
-            <h3 class="text-lg font-semibold text-gray-800">Types</h3>
-            <p class="text-2xl font-bold text-orange-600">
-              {{ bakeryStore.bakeryTypes.length }}
-            </p>
-          </div>
-        </div>
-        <NuxtLink
-          to="/bakery-types"
-          class="text-sm text-orange-600 hover:underline mt-2 inline-block"
-          >Manage</NuxtLink
-        >
-      </div>
+      <NuxtLink to="/news/create" class="btn-primary">
+        <i class="mdi mdi-plus text-lg" aria-hidden="true"></i>
+        New news post
+      </NuxtLink>
     </div>
 
-    <div class="mt-8">
-      <h2 class="text-xl font-semibold text-gray-800 mb-4">Quick Actions</h2>
-      <div class="flex flex-wrap gap-4">
-        <!-- <NuxtLink
-          to="/bakeries/create"
-          class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors flex items-center gap-2"
+    <!-- Stats -->
+    <section aria-labelledby="stats-title">
+      <h2 id="stats-title" class="sr-only">Overview</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <component
+          :is="stat.to ? NuxtLinkComp : 'div'"
+          v-for="stat in stats"
+          :key="stat.label"
+          :to="stat.to || undefined"
+          :class="[stat.to ? 'card-interactive group' : 'card', 'flex items-center gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600']"
         >
-          <i class="mdi mdi-plus"></i>
-          <p>Add Bakery</p>
-        </NuxtLink> -->
+          <span class="icon-chip" aria-hidden="true"><i :class="['mdi', stat.icon]"></i></span>
+          <span class="min-w-0">
+            <span class="block text-sm font-medium text-gray-600">{{ stat.label }}</span>
+            <span class="num block text-3xl font-bold text-gray-900">
+              <span v-if="loading" class="inline-block h-8 w-12 animate-pulse rounded bg-gray-200 align-middle" aria-label="Loading"></span>
+              <template v-else>{{ stat.value }}</template>
+            </span>
+          </span>
+          <i v-if="stat.to" class="mdi mdi-chevron-right ml-auto text-2xl text-gray-400 transition-colors group-hover:text-primary-800" aria-hidden="true"></i>
+        </component>
+      </div>
+    </section>
+
+    <!-- Quick actions -->
+    <section class="mt-10" aria-labelledby="actions-title">
+      <h2 id="actions-title" class="section-title mb-4">Quick actions</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <NuxtLink
-          to="/bakery-items/create"
-          class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition-colors flex items-center gap-2"
+          v-for="action in actions"
+          :key="action.to"
+          :to="action.to"
+          class="card-interactive flex items-start gap-3 p-5 hover:border-primary-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
         >
-          <i class="mdi mdi-plus"></i>
-          <p>Add Item</p>
-        </NuxtLink>
-        <NuxtLink
-          v-if="isSuperAdmin"
-          to="/branches/create"
-          class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition-colors flex items-center gap-2"
-        >
-          <i class="mdi mdi-plus"></i>
-          <p>Add Branch</p>
-        </NuxtLink>
-        <NuxtLink
-          to="/bakery-types"
-          class="bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700 transition-colors flex items-center gap-2"
-        >
-          <i class="mdi mdi-plus"></i>
-          <p>Add Type</p>
+          <i :class="['mdi', action.icon, 'text-2xl text-primary-800']" aria-hidden="true"></i>
+          <span>
+            <span class="block font-semibold text-gray-900">{{ action.label }}</span>
+            <span class="block text-sm text-gray-600">{{ action.hint }}</span>
+          </span>
         </NuxtLink>
       </div>
-    </div>
+    </section>
+
+    <p v-if="loadError" class="alert-error mt-6" role="alert">
+      <i class="mdi mdi-alert-circle-outline text-lg" aria-hidden="true"></i>
+      <span>Some numbers could not be loaded. Refresh the page to try again.</span>
+    </p>
   </div>
 </template>
 
 <script setup>
+const NuxtLinkComp = resolveComponent("NuxtLink");
 const bakeryStore = useBakeryStore();
-const { isSuperAdmin } = useAdminAuth();
+const { user, isSuperAdmin, can } = useAdminAuth();
+const loading = ref(true);
+const loadError = ref(false);
 
-// Load all data on component mount
-onMounted(async () => {
-  try {
-    await Promise.all([
-      // bakeries is super-admin-only data (see firestore.rules)
-      isSuperAdmin.value ? bakeryStore.fetchBakeries() : Promise.resolve(),
-      bakeryStore.fetchBakeryItems(),
-      bakeryStore.fetchBranches(),
-      bakeryStore.fetchBakeryTypes(),
-    ]);
-  } catch (error) {
-    console.error("Failed to load dashboard data:", error);
-  }
+const greeting = computed(() => {
+  const h = new Date().getHours();
+  const part = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+  return user.value?.email ? `${part}, ${user.value.email.split("@")[0]}` : part;
 });
 
-// Meta tags
+const stats = computed(() => [
+  { label: "News posts", value: bakeryStore.news.length, icon: "mdi-newspaper-variant-outline", to: "/news" },
+  { label: "Bakery items", value: bakeryStore.bakeryItems.length, icon: "mdi-food-croissant", to: "/bakery-items" },
+  { label: "Bakery types", value: bakeryStore.bakeryTypes.length, icon: "mdi-tag-outline", to: "/bakery-types" },
+  { label: "Branches", value: bakeryStore.branches.length, icon: "mdi-storefront-outline", to: can("/branches") ? "/branches" : null },
+]);
+
+const actions = computed(() =>
+  [
+    { label: "Write news", hint: "Post an announcement", icon: "mdi-pencil-outline", to: "/news/create" },
+    { label: "Add bakery item", hint: "New product with photo", icon: "mdi-plus-circle-outline", to: "/bakery-items/create" },
+    { label: "Manage types", hint: "Cakes, breads and more", icon: "mdi-tag-multiple-outline", to: "/bakery-types" },
+    { label: "Add branch", hint: "New shop location", icon: "mdi-map-marker-plus-outline", to: "/branches/create" },
+  ].filter((a) => can(a.to))
+);
+
+onMounted(async () => {
+  const results = await Promise.allSettled([
+    bakeryStore.fetchNews(),
+    bakeryStore.fetchBakeryItems(),
+    bakeryStore.fetchBranches(),
+    bakeryStore.fetchBakeryTypes(),
+    // bakeries is super-admin-only data (see firestore.rules)
+    isSuperAdmin.value ? bakeryStore.fetchBakeries() : Promise.resolve(),
+  ]);
+  loadError.value = results.some((r) => r.status === "rejected") || !!bakeryStore.error;
+  loading.value = false;
+});
+
 useSeoMeta({
-  title: "Dashboard - Admin Panel",
-  description: "Bakery admin dashboard with overview statistics",
+  title: "Dashboard - BakeryHouse Admin",
+  description: "BakeryHouse admin dashboard with overview statistics",
 });
 </script>

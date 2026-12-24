@@ -1,7 +1,7 @@
 import { initializeApp } from 'firebase/app'
-import { getAuth } from 'firebase/auth'
-import { getFirestore } from 'firebase/firestore'
-import { getStorage } from 'firebase/storage'
+import { getAuth, connectAuthEmulator } from 'firebase/auth'
+import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore'
+import { getStorage, connectStorageEmulator } from 'firebase/storage'
 
 let clientFirebaseInitialized = false
 let clientDb = null
@@ -34,6 +34,15 @@ export const useClientFirebase = () => {
       clientAuth = getAuth(app)
       clientDb = getFirestore(app)
       clientStorage = getStorage(app)
+
+      // Local testing only: `VITE_USE_FIREBASE_EMULATORS=1 npx nuxt dev` talks to the
+      // Firebase emulators on localhost instead of the live project. import.meta.dev
+      // is false in `nuxt generate`, so this block is removed from the deployed site.
+      if (import.meta.dev && import.meta.env.VITE_USE_FIREBASE_EMULATORS === '1') {
+        connectAuthEmulator(clientAuth, 'http://127.0.0.1:9099', { disableWarnings: true })
+        connectFirestoreEmulator(clientDb, '127.0.0.1', 8181)
+        connectStorageEmulator(clientStorage, '127.0.0.1', 9199)
+      }
 
       clientFirebaseInitialized = true
 

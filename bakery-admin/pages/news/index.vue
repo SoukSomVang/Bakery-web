@@ -1,16 +1,16 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="min-h-full">
+    <div class="page">
       <!-- Header -->
       <div class="mb-8">
         <div class="flex justify-between items-center">
           <div>
-            <h1 class="text-3xl font-bold text-gray-900">News Management</h1>
+            <h1 class="page-title">News Management</h1>
             <p class="mt-2 text-gray-600">Manage news articles and announcements</p>
           </div>
           <NuxtLink
             to="/news/create"
-            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 flex items-center gap-2"
+            class="btn-primary"
           >
             <i class="mdi mdi-plus w-5 h-5"></i>
             Add News Article
@@ -25,7 +25,7 @@
 
       <!-- Loading State -->
       <div v-if="bakeryStore.loading" class="flex justify-center items-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-800"></div>
       </div>
 
       <!-- News List -->
@@ -36,7 +36,7 @@
           <p class="text-gray-500 mb-4">Get started by creating your first news article.</p>
           <NuxtLink
             to="/news/create"
-            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md font-medium transition-colors duration-200"
+            class="btn-primary"
           >
             Create News Article
           </NuxtLink>
@@ -74,9 +74,9 @@
                       />
                       <div
                         v-else
-                        class="h-16 w-16 rounded-lg bg-blue-100 flex items-center justify-center"
+                        class="h-16 w-16 rounded-lg bg-primary-100 flex items-center justify-center"
                       >
-                        <i class="mdi mdi-newspaper text-2xl text-blue-600"></i>
+                        <i class="mdi mdi-newspaper text-2xl text-primary-800"></i>
                       </div>
                     </div>
                     <div class="ml-4">
@@ -98,7 +98,7 @@
                 <div class="col-span-2">
                   <span
                     v-if="newsItem.category"
-                    class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800"
+                    class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-primary-100 text-primary-900"
                   >
                     {{ newsItem.category }}
                   </span>
@@ -112,7 +112,7 @@
                       'inline-flex px-2 py-1 text-xs font-semibold rounded-full',
                       newsItem.isPublished
                         ? 'bg-green-100 text-green-800'
-                        : 'bg-yellow-100 text-yellow-800'
+                        : 'bg-amber-100 text-amber-800'
                     ]"
                   >
                     {{ newsItem.isPublished ? 'Published' : 'Draft' }}
@@ -124,13 +124,13 @@
                   <div class="flex justify-end space-x-2">
                     <NuxtLink
                       :to="`/news/edit/${newsItem.id}`"
-                      class="bg-yellow-100 text-yellow-800 hover:bg-yellow-200 px-3 py-1 rounded-md text-sm font-medium transition-colors duration-200"
+                      class="btn-secondary btn-sm"
                     >
                       Edit
                     </NuxtLink>
                     <button
                       @click="confirmDelete(newsItem)"
-                      class="bg-red-100 text-red-800 hover:bg-red-200 px-3 py-1 rounded-md text-sm font-medium transition-colors duration-200"
+                      class="btn-danger btn-sm"
                     >
                       Delete
                     </button>
@@ -160,13 +160,13 @@
             <div class="flex justify-center space-x-4">
               <button
                 @click="showDeleteModal = false"
-                class="px-4 py-2 bg-gray-300 text-gray-800 text-base font-medium rounded-md shadow-sm hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                class="btn-secondary"
               >
                 Cancel
               </button>
               <button
                 @click="deleteNews"
-                class="px-4 py-2 bg-red-600 text-white text-base font-medium rounded-md shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-800"
+                class="btn-danger-solid"
               >
                 Delete
               </button>

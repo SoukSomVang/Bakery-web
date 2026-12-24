@@ -5,7 +5,7 @@
       subtitle="Track inventory and storage data"
     />
     
-    <div class="p-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="max-w-2xl mx-auto">
         <form @submit.prevent="submitForm" class="space-y-6">
           <!-- Basic Information -->

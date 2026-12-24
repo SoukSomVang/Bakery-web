@@ -8,7 +8,7 @@
         <div class="flex items-center space-x-4">
           <!-- Spinner -->
           <div class="flex-shrink-0">
-            <i class="mdi mdi-loading animate-spin h-8 w-8 text-blue-600"></i>
+            <i class="mdi mdi-loading animate-spin h-8 w-8 text-primary-800"></i>
           </div>
           
           <!-- Loading Text -->
@@ -22,7 +22,7 @@
         <div v-if="showProgress" class="mt-4">
           <div class="bg-gray-200 rounded-full h-2">
             <div 
-              class="bg-blue-600 h-2 rounded-full transition-all duration-300"
+              class="bg-primary-800 h-2 rounded-full transition-all duration-300"
               :style="{ width: `${progress}%` }"
             ></div>
           </div>

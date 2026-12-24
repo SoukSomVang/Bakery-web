@@ -79,7 +79,7 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <h3 class="font-semibold text-gray-900 truncate">{{ item.name }}</h3>
-              <span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">
+              <span class="px-2 py-1 text-xs bg-primary-100 text-primary-900 rounded-full">
                 {{ item.type }}
               </span>
             </div>
@@ -96,13 +96,13 @@
               <div class="flex space-x-2">
                 <NuxtLink
                   :to="`/bakery-items/edit/${item.id}`"
-                  class="text-blue-600 hover:text-blue-800"
+                  class="text-primary-800 hover:text-primary-900"
                 >
                   <i class="mdi mdi-pencil w-4 h-4"></i>
                 </NuxtLink>
                 <button
                   @click="deleteItem(item)"
-                  class="text-red-600 hover:text-red-800"
+                  class="font-medium text-danger hover:text-red-800"
                   :disabled="loading"
                 >
                   <i class="mdi mdi-delete w-4 h-4"></i>
@@ -131,7 +131,7 @@
 
       <!-- Loading State -->
       <div v-if="loading" class="flex justify-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-800"></div>
       </div>
     </div>
 

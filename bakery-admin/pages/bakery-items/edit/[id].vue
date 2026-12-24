@@ -110,7 +110,7 @@
                         'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&h=300&fit=crop'
                       )
                     "
-                    class="text-xs text-blue-600 hover:text-blue-800 text-left"
+                    class="text-xs text-primary-800 hover:text-primary-900 text-left"
                   >
                     🥐 Croissant (Unsplash)
                   </button>
@@ -121,14 +121,14 @@
                         'https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=400&h=300&fit=crop'
                       )
                     "
-                    class="text-xs text-blue-600 hover:text-blue-800 text-left"
+                    class="text-xs text-primary-800 hover:text-primary-900 text-left"
                   >
                     🍞 Bread (Unsplash)
                   </button>
                   <button
                     type="button"
                     @click="setExampleImage('https://picsum.photos/400/300')"
-                    class="text-xs text-blue-600 hover:text-blue-800 text-left"
+                    class="text-xs text-primary-800 hover:text-primary-900 text-left"
                   >
                     🎲 Random Image
                   </button>
@@ -139,7 +139,7 @@
                         'https://via.placeholder.com/400x300/FFB6C1/000000?text=Bakery+Item'
                       )
                     "
-                    class="text-xs text-blue-600 hover:text-blue-800 text-left"
+                    class="text-xs text-primary-800 hover:text-primary-900 text-left"
                   >
                     📷 Placeholder
                   </button>
@@ -158,7 +158,7 @@
                   <button
                     @click="removeImage"
                     type="button"
-                    class="absolute -top-2 -right-2 bg-red-800 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600"
+                    class="absolute -top-2 -right-2 bg-danger text-white rounded-full w-7 h-7 flex items-center justify-center text-sm shadow hover:bg-red-700"
                   >
                     ×
                   </button>
@@ -234,7 +234,7 @@
                 </div>
 
                 <!-- Reheating Instructions (shown only if can_reheat is true) -->
-                <div v-if="form.can_reheat" class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-blue-50 rounded-lg">
+                <div v-if="form.can_reheat" class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-primary-50 rounded-lg">
                   <div>
                     <label class="form-label">Reheat Temperature (°C)</label>
                     <input
@@ -311,7 +311,7 @@
       <!-- Loading State -->
       <div v-else-if="loading" class="flex justify-center py-12">
         <div
-          class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"
+          class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-800"
         ></div>
       </div>
     </div>
