@@ -19,9 +19,41 @@
       </div>
 
       <!-- Error Message -->
-      <div v-if="bakeryStore.error" class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-        {{ bakeryStore.error }}
+      <div v-if="bakeryStore.error" class="alert-error mb-4" role="alert">
+        <i class="mdi mdi-alert-circle-outline text-lg" aria-hidden="true"></i>
+        <span>{{ bakeryStore.error }}</span>
       </div>
+
+      <AdminListToolbar
+        v-if="bakeryStore.news.length"
+        v-model:search="search"
+        v-model:sort="sort"
+        :sort-options="sortOptions"
+        :result-count="results.length"
+        :total="bakeryStore.news.length"
+        :active-count="activeCount"
+        item-label="news posts"
+        placeholder="Title, summary, category or tag…"
+        @reset="reset"
+      >
+        <template #filters>
+          <div class="md:w-40">
+            <label for="news-status" class="form-label">Status</label>
+            <select id="news-status" v-model="filters.status" class="form-select">
+              <option value="">All</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+          <div v-if="categories.length" class="md:w-44">
+            <label for="news-category" class="form-label">Category</label>
+            <select id="news-category" v-model="filters.category" class="form-select">
+              <option value="">All</option>
+              <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>
+            </select>
+          </div>
+        </template>
+      </AdminListToolbar>
 
       <!-- Loading State -->
       <div v-if="bakeryStore.loading" class="flex justify-center items-center py-12">
@@ -42,7 +74,14 @@
           </NuxtLink>
         </div>
 
-        <div v-else class="bg-white rounded-lg shadow">
+        <div v-else-if="results.length === 0" class="card text-center py-12">
+          <span class="icon-chip mb-3" aria-hidden="true"><i class="mdi mdi-magnify"></i></span>
+          <h3 class="section-title">No posts match</h3>
+          <p class="text-gray-600 mt-1 mb-4">Try another keyword or clear the filters.</p>
+          <button type="button" class="btn-secondary" @click="reset">Clear search &amp; filters</button>
+        </div>
+
+        <div v-else class="bg-white rounded-xl border border-cream-300 shadow-sm overflow-hidden">
           <!-- Table Header -->
           <div class="bg-gray-50 px-6 py-3 border-b border-gray-200">
             <div class="grid grid-cols-12 gap-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -57,7 +96,7 @@
           <!-- Table Body -->
           <div class="divide-y divide-gray-200">
             <div
-              v-for="newsItem in bakeryStore.news"
+              v-for="newsItem in results"
               :key="newsItem.id"
               class="px-6 py-4 hover:bg-gray-50 transition-colors duration-150"
             >
@@ -180,8 +219,33 @@
 
 <script setup>
 import { useBakeryStore } from '~/stores/bakery'
+import { byDate, byText } from '~/composables/useListControls'
 
 const bakeryStore = useBakeryStore()
+
+// Keyword search, filters and sort (composables/useListControls.js)
+const { search, sort, filters, results, activeCount, reset } = useListControls(() => bakeryStore.news, {
+  searchFields: ['title', 'titleEn', 'summary', 'summaryEn', 'category', 'author', (n) => (n.tags || []).join(' ')],
+  filters: {
+    status: (n, v) => (v === 'published') === !!n.isPublished,
+    category: (n, v) => (n.category || '') === v
+  },
+  sorts: {
+    newest: byDate('createdAt', 'desc'),
+    oldest: byDate('createdAt', 'asc'),
+    updated: byDate('updatedAt', 'desc'),
+    title: byText('title')
+  },
+  defaultSort: 'newest'
+})
+const sortOptions = [
+  { value: 'newest', label: 'Newest first' },
+  { value: 'oldest', label: 'Oldest first' },
+  { value: 'updated', label: 'Recently updated' },
+  { value: 'title', label: 'Title A–Z' }
+]
+const categories = computed(() => [...new Set(bakeryStore.news.map((n) => n.category).filter(Boolean))].sort())
+
 const showDeleteModal = ref(false)
 const newsToDelete = ref(null)
 

@@ -8,25 +8,25 @@
     />
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <!-- Filter and Actions -->
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <div class="flex items-center space-x-4">
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Search types..."
-            class="form-input max-w-xs"
-          />
-          <button @click="clearSearch" class="btn-secondary">Clear</button>
-        </div>
-
-        <div>
-          <button @click="showAddModal = true" class="btn-primary">
-            <i class="mdi mdi-plus w-4 h-4 mr-2"></i>
-            Add New Type
-          </button>
-        </div>
+      <!-- Actions -->
+      <div class="flex justify-end mb-4">
+        <button type="button" @click="showAddModal = true" class="btn-primary">
+          <i class="mdi mdi-plus text-lg" aria-hidden="true"></i>
+          Add new type
+        </button>
       </div>
+
+      <AdminListToolbar
+        v-model:search="searchQuery"
+        v-model:sort="sort"
+        :sort-options="sortOptions"
+        :result-count="filteredTypes.length"
+        :total="bakeryTypes.length"
+        :active-count="activeCount"
+        item-label="types"
+        placeholder="Type name…"
+        @reset="clearSearch"
+      />
 
       <!-- Error Message -->
       <div v-if="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
@@ -140,11 +140,22 @@
 </template>
 
 <script setup>
+import { byDate, byText } from '~/composables/useListControls'
 const bakeryStore = useBakeryStore()
 const { bakeryTypes, loading, error } = storeToRefs(bakeryStore)
 
 // State
-const searchQuery = ref('')
+const { search: searchQuery, sort, results: filteredTypes, activeCount, reset } = useListControls(bakeryTypes, {
+  searchFields: ['name'],
+  sorts: { nameAsc: byText('name', 'asc'), nameDesc: byText('name', 'desc'), newest: byDate('createdAt', 'desc'), oldest: byDate('createdAt', 'asc') },
+  defaultSort: 'nameAsc'
+})
+const sortOptions = [
+  { value: 'nameAsc', label: 'Name A–Z' },
+  { value: 'nameDesc', label: 'Name Z–A' },
+  { value: 'newest', label: 'Newest first' },
+  { value: 'oldest', label: 'Oldest first' }
+]
 const showAddModal = ref(false)
 const showEditModal = ref(false)
 const showDeleteModal = ref(false)
@@ -161,14 +172,6 @@ const typeForm = ref({
 })
 
 // Computed
-const filteredTypes = computed(() => {
-  if (!searchQuery.value) return bakeryTypes.value
-
-  const query = searchQuery.value.toLowerCase()
-  return bakeryTypes.value.filter(type =>
-    type.name.toLowerCase().includes(query)
-  )
-})
 
 const paginatedTypes = computed(() => {
   const start = (currentPage.value - 1) * itemsPerPage.value
@@ -178,7 +181,7 @@ const paginatedTypes = computed(() => {
 
 // Methods
 const clearSearch = () => {
-  searchQuery.value = ''
+  reset()
   currentPage.value = 1
 }
 
@@ -218,6 +221,10 @@ const changeItemsPerPage = (newItemsPerPage) => {
 }
 
 // Watch for search changes and reset pagination
+watch(sort, () => {
+  currentPage.value = 1
+})
+
 watch(searchQuery, () => {
   currentPage.value = 1
 })

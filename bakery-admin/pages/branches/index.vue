@@ -9,22 +9,35 @@
     
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <!-- Actions -->
-      <div class="flex justify-between items-center mb-6">
-        <div class="flex items-center space-x-4">
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Search branches..."
-            class="form-input max-w-xs"
-          />
-          <button @click="clearSearch" class="btn-secondary">Clear</button>
-        </div>
-        
+      <div class="flex justify-end mb-4">
         <NuxtLink to="/branches/create" class="btn-primary">
-          <i class="mdi mdi-plus w-4 h-4 mr-2"></i>
-          Add New Branch
+          <i class="mdi mdi-plus text-lg" aria-hidden="true"></i>
+          Add new branch
         </NuxtLink>
       </div>
+
+      <AdminListToolbar
+        v-model:search="searchQuery"
+        v-model:sort="sort"
+        :sort-options="sortOptions"
+        :result-count="filteredBranches.length"
+        :total="branches.length"
+        :active-count="activeCount"
+        item-label="branches"
+        placeholder="Name, address, city or manager…"
+        @reset="clearSearch"
+      >
+        <template #filters>
+          <div class="md:w-44">
+            <label for="branch-map" class="form-label">Map link</label>
+            <select id="branch-map" v-model="filters.map" class="form-select">
+              <option value="">Any</option>
+              <option value="yes">Has map link</option>
+              <option value="no">No map link</option>
+            </select>
+          </div>
+        </template>
+      </AdminListToolbar>
 
       <!-- Error Message -->
       <div v-if="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
@@ -150,11 +163,23 @@
 </template>
 
 <script setup>
+import { byDate, byText } from '~/composables/useListControls'
 const bakeryStore = useBakeryStore()
 const { branches, loading, error } = storeToRefs(bakeryStore)
 
 // State
-const searchQuery = ref('')
+const { search: searchQuery, sort, filters, results: filteredBranches, activeCount, reset } = useListControls(branches, {
+  searchFields: ['name', 'code', 'address', 'city', 'managerName', 'phone'],
+  filters: { map: (b, v) => (v === 'yes') === !!(b.locationUrl || '').trim() },
+  sorts: { nameAsc: byText('name', 'asc'), nameDesc: byText('name', 'desc'), newest: byDate('createdAt', 'desc'), updated: byDate('updatedAt', 'desc') },
+  defaultSort: 'nameAsc'
+})
+const sortOptions = [
+  { value: 'nameAsc', label: 'Name A–Z' },
+  { value: 'nameDesc', label: 'Name Z–A' },
+  { value: 'newest', label: 'Newest first' },
+  { value: 'updated', label: 'Recently updated' }
+]
 const showDeleteModal = ref(false)
 const branchToDelete = ref(null)
 
@@ -164,17 +189,6 @@ const itemsPerPage = ref(10)
 const itemsPerPageOptions = [10, 20, 50]
 
 // Computed
-const filteredBranches = computed(() => {
-  if (!searchQuery.value) return branches.value
-
-  const query = searchQuery.value.toLowerCase()
-  return branches.value.filter(branch =>
-    branch.name.toLowerCase().includes(query) ||
-    branch.address?.toLowerCase().includes(query) ||
-    branch.city?.toLowerCase().includes(query) ||
-    branch.managerName?.toLowerCase().includes(query)
-  )
-})
 
 const paginatedBranches = computed(() => {
   const start = (currentPage.value - 1) * itemsPerPage.value
@@ -184,7 +198,7 @@ const paginatedBranches = computed(() => {
 
 // Methods
 const clearSearch = () => {
-  searchQuery.value = ''
+  reset()
   currentPage.value = 1
 }
 
@@ -224,6 +238,10 @@ const changeItemsPerPage = (newItemsPerPage) => {
 }
 
 // Watch for search changes and reset pagination
+watch([() => filters.map, sort], () => {
+  currentPage.value = 1
+})
+
 watch(searchQuery, () => {
   currentPage.value = 1
 })
