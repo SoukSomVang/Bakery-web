@@ -16,16 +16,17 @@ defineProps({
 </script>
 
 <style>
-/* Not scoped and wrapped in :where() so Tailwind size/colour classes always win. */
+/* Not scoped, and layout props wrapped in :where() (zero specificity) so
+   Tailwind classes such as text-*, absolute, block or w-* always win. */
 :where(.app-icon) {
-  font-size: 1.25rem;
-}
-.app-icon {
   position: relative;
   display: inline-block;
   flex-shrink: 0;
   width: 1em;
   height: 1em;
+  font-size: 1.25rem;
+}
+.app-icon {
   overflow: visible;
   font-family: 'Material Symbols Rounded';
   font-weight: normal;
