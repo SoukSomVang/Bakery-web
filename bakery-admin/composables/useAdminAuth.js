@@ -11,7 +11,7 @@ export const ROLES = {
 
 // Which roles may open which pages. The rules enforce the same split on the
 // data itself; this only hides what a role cannot use.
-const EDITOR_PATHS = ['/', '/news', '/bakery-items', '/bakery-types']
+const EDITOR_PATHS = ['/', '/news', '/bakery-items', '/bakery-types', '/customers']
 
 export const canAccessPath = (role, path) => {
   if (role === 'super_admin') return true

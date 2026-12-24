@@ -130,6 +130,7 @@ const nav = [
   { to: '/news', label: 'News', icon: 'mdi-newspaper-variant-outline' },
   { to: '/bakery-items', label: 'Bakery Items', icon: 'mdi-food-croissant' },
   { to: '/bakery-types', label: 'Bakery Types', icon: 'mdi-tag-outline' },
+  { to: '/customers', label: 'Our Customers', icon: 'mdi-handshake-outline' },
   { to: '/branches', label: 'Branches', icon: 'mdi-storefront-outline' }
 ]
 const visibleNav = computed(() => nav.filter((item) => item.exact || can(item.to)))

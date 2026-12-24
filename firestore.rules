@@ -40,6 +40,8 @@ service cloud.firestore {
     match /products/{id}    { allow read: if true; allow write: if isEditor(); }
     match /categories/{id}  { allow read: if true; allow write: if isEditor(); }
     match /branches/{id}    { allow read: if true; allow write: if isSuperAdmin(); }
+    // "Our customers" partner logos shown on Home, About and Whole Bread.
+    match /customers/{id}   { allow read: if true; allow write: if isEditor(); }
 
     // Internal data: super admin only.
     match /storageData/{id} { allow read, write: if isSuperAdmin(); }

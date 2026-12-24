@@ -20,7 +20,7 @@
         <span class="icon-chip shrink-0" aria-hidden="true"><i class="mdi mdi-pencil-outline"></i></span>
         <div>
           <h2 class="section-title">Editor</h2>
-          <p class="text-sm text-gray-600 mt-1">News, bakery items and bakery types. Cannot change branches or users.</p>
+          <p class="text-sm text-gray-600 mt-1">News, bakery items, bakery types and customers. Cannot change branches or users.</p>
         </div>
       </div>
     </div>
