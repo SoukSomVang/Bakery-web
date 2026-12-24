@@ -53,9 +53,9 @@
     </section>
 
     <!-- Features Section -->
-    <section class="w-full bg-gray-50 py-16 scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out">
+    <section class="w-full bg-gray-50 py-12 sm:py-16 scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out">
       <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
+        <div class="text-center mb-8 sm:mb-12">
           <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
             {{ t('home.whyChoose') }}
           </h2>
@@ -67,64 +67,64 @@
           <div class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-4">
             <!-- Feature 1 -->
             <div
-              class="bg-red-800 text-white p-5 sm:p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              class="bg-red-800 text-white grid grid-cols-[auto_1fr] items-center gap-x-3 p-4 sm:block sm:p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <div
-                class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4"
+                class="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-lg flex items-center justify-center sm:mb-4"
               >
-                <span class="text-2xl font-bold">1</span>
+                <span class="text-xl sm:text-2xl font-bold">1</span>
               </div>
-              <h3 class="text-lg font-bold mb-3">{{ t('home.premiumIngredients') }}</h3>
-              <p class="text-sm opacity-90 leading-relaxed">
+              <h3 class="text-lg font-bold sm:mb-3">{{ t('home.premiumIngredients') }}</h3>
+              <p class="col-span-2 mt-2 sm:mt-0 text-sm opacity-90 leading-relaxed">
                 {{ t('home.premiumDesc') }}
               </p>
             </div>
 
             <!-- Feature 2 -->
             <div
-              class="bg-white p-5 sm:p-6 shadow-lg rounded-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              class="bg-white grid grid-cols-[auto_1fr] items-center gap-x-3 p-4 sm:block sm:p-6 shadow-lg rounded-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <div
-                class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4"
+                class="w-10 h-10 sm:w-12 sm:h-12 bg-red-100 rounded-lg flex items-center justify-center sm:mb-4"
               >
                 <span class="text-2xl font-bold text-red-800">2</span>
               </div>
               <h3 class="text-lg font-bold mb-3 text-gray-800">
                 {{ t('home.continuousInnovation') }}
               </h3>
-              <p class="text-sm text-gray-600 leading-relaxed">
+              <p class="col-span-2 mt-2 sm:mt-0 text-sm text-gray-600 leading-relaxed">
                 {{ t('home.innovationDesc') }}
               </p>
             </div>
 
             <!-- Feature 3 -->
             <div
-              class="bg-white p-5 sm:p-6 shadow-lg rounded-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              class="bg-white grid grid-cols-[auto_1fr] items-center gap-x-3 p-4 sm:block sm:p-6 shadow-lg rounded-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <div
-                class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4"
+                class="w-10 h-10 sm:w-12 sm:h-12 bg-red-100 rounded-lg flex items-center justify-center sm:mb-4"
               >
                 <span class="text-2xl font-bold text-red-800">3</span>
               </div>
               <h3 class="text-lg font-bold mb-3 text-gray-800">
                 {{ t('home.advancedTechnology') }}
               </h3>
-              <p class="text-sm text-gray-600 leading-relaxed">
+              <p class="col-span-2 mt-2 sm:mt-0 text-sm text-gray-600 leading-relaxed">
                 {{ t('home.technologyDesc') }}
               </p>
             </div>
 
             <!-- Feature 4 -->
             <div
-              class="bg-red-800 text-white p-5 sm:p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              class="bg-red-800 text-white grid grid-cols-[auto_1fr] items-center gap-x-3 p-4 sm:block sm:p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <div
-                class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4"
+                class="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 rounded-lg flex items-center justify-center sm:mb-4"
               >
-                <span class="text-2xl font-bold">4</span>
+                <span class="text-xl sm:text-2xl font-bold">4</span>
               </div>
-              <h3 class="text-lg font-bold mb-3">{{ t('home.safetyFreshness') }}</h3>
-              <p class="text-sm opacity-90 leading-relaxed">
+              <h3 class="text-lg font-bold sm:mb-3">{{ t('home.safetyFreshness') }}</h3>
+              <p class="col-span-2 mt-2 sm:mt-0 text-sm opacity-90 leading-relaxed">
                 {{ t('home.safetyDesc') }}
               </p>
             </div>
@@ -133,7 +133,7 @@
             <img
               :src="propImage"
               alt="Bakery production process"
-              class="w-[90%] h-[70%] object-cover rounded-lg shadow-xl"
+              class="w-full h-56 sm:h-72 lg:w-[90%] lg:h-[70%] object-cover rounded-lg shadow-xl"
             />
           </div>
         </div>
@@ -212,7 +212,7 @@
         </div>
 
         <!-- Brand Cards -->
-        <div class="grid sm:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
+        <div class="grid grid-cols-2 gap-3 sm:gap-6 md:gap-8 max-w-4xl mx-auto">
           <!-- Kafepa Card -->
           <a
             :href="brands[0].link"
@@ -220,19 +220,19 @@
             rel="noopener noreferrer"
             class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
           >
-            <div class="w-full h-48 sm:h-64 bg-gray-50">
+            <div class="w-full h-28 sm:h-64 bg-gray-50">
               <img
                 :src="brands[0].image"
                 :alt="brands[0].name"
                 class="w-full h-full object-cover"
               />
             </div>
-            <div class="p-5 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
+            <div class="p-3 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
+              <h3 class="text-base sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-1 sm:mb-2">
                 {{ brands[0].name }}
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
-                <span class="text-sm font-medium">Visit {{ brands[0].name }}</span>
+                <span class="text-xs sm:text-sm font-medium">Visit {{ brands[0].name }}</span>
                 <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
@@ -245,19 +245,19 @@
             rel="noopener noreferrer"
             class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
           >
-            <div class="w-full h-48 sm:h-64 bg-gray-50">
+            <div class="w-full h-28 sm:h-64 bg-gray-50">
               <img
                 :src="brands[1].image"
                 :alt="brands[1].name"
                 class="w-full h-full object-cover"
               />
             </div>
-            <div class="p-5 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
+            <div class="p-3 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
+              <h3 class="text-base sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-1 sm:mb-2">
                 {{ brands[1].name }}
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
-                <span class="text-sm font-medium">Visit {{ brands[1].name }}</span>
+                <span class="text-xs sm:text-sm font-medium">Visit {{ brands[1].name }}</span>
                 <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
@@ -301,15 +301,15 @@
         <!-- News Cards Grid (up to 3 newest) -->
         <div
           v-else
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 max-w-6xl mx-auto"
         >
           <div
             v-for="item in latestNews"
             :key="item.id"
-            class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2 cursor-pointer flex flex-col"
+            class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2 cursor-pointer flex flex-row sm:flex-col"
             @click="$router.push(`/news/${item.id}`)"
           >
-            <div class="relative h-56 overflow-hidden bg-gray-100">
+            <div class="relative w-28 shrink-0 self-stretch overflow-hidden bg-gray-100 sm:w-auto sm:h-56">
               <img
                 v-if="item.imageUrl || (item.images && item.images[0])"
                 :src="item.imageUrl || item.images[0]"
@@ -325,28 +325,28 @@
               </div>
               <span
                 v-if="item.category"
-                class="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold"
+                class="absolute top-4 right-4 hidden sm:inline-block bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold"
               >
                 {{ item.category }}
               </span>
             </div>
-            <div class="p-6 flex-1 flex flex-col">
-              <div class="flex items-center text-sm text-gray-500 mb-3">
+            <div class="p-3 sm:p-6 flex-1 flex flex-col min-w-0">
+              <div class="flex items-center text-xs sm:text-sm text-gray-500 mb-1 sm:mb-3">
                 <AppIcon name="calendar_today" class="text-base mr-2" />
                 <time>{{ formatNewsDate(item.publishedAt || item.createdAt) }}</time>
               </div>
-              <h3 class="text-xl font-bold text-gray-800 mb-3 line-clamp-2">
+              <h3 class="text-base sm:text-xl font-bold text-gray-800 mb-1 sm:mb-3 line-clamp-2">
                 {{ getNewsTitle(item) }}
               </h3>
               <p
                 v-if="getNewsSummary(item)"
-                class="text-gray-600 mb-4 leading-relaxed line-clamp-3 flex-1"
+                class="text-sm sm:text-base text-gray-600 mb-2 sm:mb-4 leading-relaxed line-clamp-2 sm:line-clamp-3 flex-1"
               >
                 {{ getNewsSummary(item) }}
               </p>
-              <div class="flex items-center text-red-600 font-semibold hover:text-red-700 transition-colors mt-auto">
+              <div class="flex items-center text-sm sm:text-base text-red-600 font-semibold hover:text-red-700 transition-colors mt-auto">
                 <span>{{ t('news.readMore') }}</span>
-                <AppIcon name="chevron_right" class="text-xl ml-2" />
+                <AppIcon name="chevron_right" class="text-lg sm:text-xl ml-1 sm:ml-2" />
               </div>
             </div>
           </div>

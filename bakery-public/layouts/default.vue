@@ -301,13 +301,13 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
+    <footer class="bg-gray-900 text-white py-10 sm:py-12">
       <div class="container mx-auto px-4">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 lg:gap-8">
           <!-- Explore -->
           <div>
-            <h3 class="text-lg font-semibold mb-4">{{ t('footer.explore') }}</h3>
-            <ul class="space-y-2">
+            <h3 class="text-base sm:text-lg font-semibold mb-2 sm:mb-4">{{ t('footer.explore') }}</h3>
+            <ul class="space-y-0.5 sm:space-y-2">
               <li>
                 <NuxtLink to="/" class="inline-block py-1 text-red-400 hover:text-red-300"
                   >{{ t('nav.home') }}</NuxtLink
@@ -328,8 +328,8 @@
 
           <!-- Products -->
           <div>
-            <h3 class="text-lg font-semibold mb-4">{{ t('footer.products') }}</h3>
-            <ul class="space-y-2">
+            <h3 class="text-base sm:text-lg font-semibold mb-2 sm:mb-4">{{ t('footer.products') }}</h3>
+            <ul class="space-y-0.5 sm:space-y-2">
               <li>
                 <NuxtLink to="/products" class="inline-block py-1 text-red-400 hover:text-red-300"
                   >{{ t('footer.allBakeries') }}</NuxtLink
@@ -347,8 +347,8 @@
 
           <!-- Services -->
           <!-- <div>
-            <h3 class="text-lg font-semibold mb-4">Services</h3>
-            <ul class="space-y-2">
+            <h3 class="text-base sm:text-lg font-semibold mb-2 sm:mb-4">Services</h3>
+            <ul class="space-y-0.5 sm:space-y-2">
               <li>
                 <NuxtLink to="/catering" class="inline-block py-1 text-red-400 hover:text-red-300"
                   >Catering</NuxtLink
@@ -380,8 +380,8 @@
 
           <!-- Contact -->
           <div class="col-span-2 sm:col-span-1">
-            <h3 class="text-lg font-semibold mb-4">{{ t('footer.getInTouch') }}</h3>
-            <ul class="space-y-2">
+            <h3 class="text-base sm:text-lg font-semibold mb-2 sm:mb-4">{{ t('footer.getInTouch') }}</h3>
+            <ul class="space-y-0.5 sm:space-y-2">
               <li>
                 <a
                   href="mailto:bakeryhouse@gmail.com"
@@ -423,7 +423,7 @@
 
           <!-- Company Info -->
           <div class="col-span-2 sm:col-span-1">
-            <h3 class="text-lg font-semibold mb-4">{{ t('aboutUs.bakeryHouse') }}</h3>
+            <h3 class="text-base sm:text-lg font-semibold mb-2 sm:mb-4">{{ t('aboutUs.bakeryHouse') }}</h3>
             <address class="text-gray-300 not-italic">
               {{ t('aboutUs.bakeryHouse') }}<br />
               Nongnieng Road, Ban Nongnieng<br />
@@ -434,12 +434,12 @@
         </div>
 
         <!-- About Us -->
-        <div class="mt-12 pt-8 border-t border-gray-700">
-          <h3 class="text-lg font-semibold mb-4">{{ t('footer.aboutUsTitle') }}</h3>
+        <div class="mt-8 pt-6 sm:mt-12 sm:pt-8 border-t border-gray-700">
+          <h3 class="text-base sm:text-lg font-semibold mb-2 sm:mb-4">{{ t('footer.aboutUsTitle') }}</h3>
           <p class="text-gray-300 max-w-2xl leading-relaxed">
             {{ t('footer.aboutUsDesc') }}
           </p>
-          <p class="text-gray-300 mt-4">
+          <p class="hidden sm:block text-gray-300 mt-4">
             {{ t('footer.aboutUsDesc2') }}
           </p>
         </div>

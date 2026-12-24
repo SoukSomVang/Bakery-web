@@ -121,7 +121,7 @@
         </div>
 
         <!-- Brand Cards -->
-        <div class="grid sm:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
+        <div class="grid grid-cols-2 gap-3 sm:gap-6 md:gap-8 max-w-4xl mx-auto">
           <!-- Kafepa Card -->
           <a
             :href="brands[0].link"
@@ -129,19 +129,19 @@
             rel="noopener noreferrer"
             class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
           >
-            <div class="w-full h-48 sm:h-64 bg-gray-50">
+            <div class="w-full h-28 sm:h-64 bg-gray-50">
               <img
                 :src="brands[0].image"
                 :alt="brands[0].name"
                 class="w-full h-full object-cover"
               />
             </div>
-            <div class="p-5 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
+            <div class="p-3 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
+              <h3 class="text-base sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-1 sm:mb-2">
                 {{ brands[0].name }}
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
-                <span class="text-sm font-medium">{{ t('common.visit') }} {{ brands[0].name }}</span>
+                <span class="text-xs sm:text-sm font-medium">{{ t('common.visit') }} {{ brands[0].name }}</span>
                 <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
@@ -154,19 +154,19 @@
             rel="noopener noreferrer"
             class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
           >
-            <div class="w-full h-48 sm:h-64 bg-gray-50">
+            <div class="w-full h-28 sm:h-64 bg-gray-50">
               <img
                 :src="brands[1].image"
                 :alt="brands[1].name"
                 class="w-full h-full object-cover"
               />
             </div>
-            <div class="p-5 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-xl sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-2">
+            <div class="p-3 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
+              <h3 class="text-base sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-1 sm:mb-2">
                 {{ brands[1].name }}
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
-                <span class="text-sm font-medium">{{ t('common.visit') }} {{brands[1].name}}</span>
+                <span class="text-xs sm:text-sm font-medium">{{ t('common.visit') }} {{brands[1].name}}</span>
                 <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
               </div>
             </div>

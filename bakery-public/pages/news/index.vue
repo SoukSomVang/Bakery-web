@@ -55,14 +55,14 @@
 
       <!-- News Grid -->
       <div v-else>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           <article
             v-for="item in visibleNews"
             :key="item.id"
-            class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1 cursor-pointer flex flex-col"
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1 cursor-pointer flex flex-row sm:flex-col"
             @click="$router.push(`/news/${item.id}`)"
           >
-            <div class="relative h-48 overflow-hidden bg-gray-100">
+            <div class="relative w-28 shrink-0 self-stretch overflow-hidden bg-gray-100 sm:w-auto sm:h-48">
               <img
                 v-if="item.imageUrl || (item.images && item.images[0])"
                 :src="item.imageUrl || item.images[0]"
@@ -78,31 +78,31 @@
               </div>
               <span
                 v-if="item.category"
-                class="absolute top-3 right-3 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold"
+                class="absolute top-3 right-3 hidden sm:inline-block bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold"
               >
                 {{ item.category }}
               </span>
             </div>
 
-            <div class="p-6 flex-1 flex flex-col">
-              <div class="flex items-center text-sm text-gray-500 mb-3">
+            <div class="p-3 sm:p-6 flex-1 flex flex-col min-w-0">
+              <div class="flex items-center text-xs sm:text-sm text-gray-500 mb-1 sm:mb-3">
                 <AppIcon name="calendar_today" class="text-base mr-2" />
                 <time>{{ formatDate(item.publishedAt || item.createdAt) }}</time>
               </div>
 
-              <h2 class="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+              <h2 class="text-base sm:text-xl font-bold text-gray-900 mb-1 sm:mb-3 line-clamp-2">
                 {{ getTitle(item) }}
               </h2>
 
               <p
                 v-if="getSummary(item)"
-                class="text-gray-600 leading-relaxed mb-4 line-clamp-3 flex-1"
+                class="text-sm sm:text-base text-gray-600 leading-relaxed mb-2 sm:mb-4 line-clamp-2 sm:line-clamp-3 flex-1"
               >
                 {{ getSummary(item) }}
               </p>
 
               <div
-                class="inline-flex items-center text-red-600 font-semibold hover:text-red-700 transition-colors mt-auto"
+                class="inline-flex items-center text-sm sm:text-base text-red-600 font-semibold hover:text-red-700 transition-colors mt-auto"
               >
                 <span>{{ t('news.readMore') }}</span>
                 <AppIcon name="chevron_right" class="text-base ml-2" />
