@@ -3,6 +3,9 @@ service firebase.storage {
   match /b/{bucket}/o {
     // Same roles as firestore.rules: the owner, or anyone with role
     // super_admin/editor in Firestore adminUsers/{email}, may upload images.
+    // DEPLOY: firestore.get()/exists() here need a one-time grant letting Storage
+    // read Firestore. Accept the prompt when deploying (console or CLI), then
+    // test an upload as an editor; otherwise every non-owner upload is denied.
     function canUpload() {
       return request.auth != null && request.auth.token.email != null
         && (request.auth.token.email.lower() == 'bakeryhousebk@gmail.com'
