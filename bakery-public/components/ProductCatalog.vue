@@ -227,9 +227,9 @@
           </dl>
 
           <div v-if="storageOf(selected).length" class="mt-5">
-            <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('manual.storageTitle') }}</p>
-            <ul class="mt-2 flex flex-wrap gap-2">
-              <li v-for="s in storageOf(selected)" :key="s.key" class="flex items-center gap-1.5 rounded-full bg-gray-100 py-1 pl-2 pr-3 text-sm text-gray-800" style="--icon-bg: #f3f4f6"><AppIcon :name="s.icon" :slash="s.slash" class="text-red-800" />{{ s.label }}</li>
+            <p class="text-xs font-bold uppercase tracking-wide text-gray-500">{{ t('manual.storageTitle') }}</p>
+            <ul class="mt-2.5 flex flex-wrap gap-2">
+              <li v-for="s in storageOf(selected)" :key="s.key" class="inline-flex min-h-[2rem] max-w-full items-center gap-1.5 rounded-2xl bg-gray-100 py-1 pl-2 pr-3 text-[13px] font-medium leading-tight text-gray-800" style="--icon-bg: #f3f4f6"><AppIcon :name="s.icon" :slash="s.slash" class="text-red-800" />{{ s.label }}</li>
             </ul>
           </div>
 

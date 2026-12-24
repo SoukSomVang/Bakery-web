@@ -125,11 +125,11 @@
 
               <dl class="flex-1 divide-y divide-gray-100 text-sm">
                 <!-- Reheat -->
-                <div class="flex flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-start sm:gap-4">
-                  <dt class="flex shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-500 sm:w-28 sm:pt-1.5">
+                <div class="px-5 py-4">
+                  <dt class="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-500">
                     <span class="h-1.5 w-1.5 rounded-full bg-red-800" aria-hidden="true"></span>{{ t('manual.reheatTitle') }}
                   </dt>
-                  <dd class="flex flex-1 flex-wrap items-center gap-2">
+                  <dd class="flex flex-wrap gap-2">
                     <span class="chip" :class="reheat(item).ok ? 'chip-ok' : ''"><AppIcon :name="reheat(item).icon" :slash="reheat(item).slash" />{{ reheat(item).label }}</span>
                     <template v-if="reheat(item).ok">
                       <span v-if="reheat(item).temperature" class="chip">{{ reheat(item).temperature }}</span>
@@ -139,33 +139,33 @@
                 </div>
 
                 <!-- Storage after closing -->
-                <div class="flex flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-start sm:gap-4">
-                  <dt class="flex shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-500 sm:w-28 sm:pt-1.5">
+                <div class="px-5 py-4">
+                  <dt class="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-500">
                     <span class="h-1.5 w-1.5 rounded-full bg-red-800" aria-hidden="true"></span>{{ t('manual.storageTitle') }}
                   </dt>
-                  <dd class="flex flex-1 flex-wrap gap-2">
+                  <dd class="flex flex-wrap gap-2">
                     <span v-for="s in storageOf(item)" :key="s.key" class="chip"><AppIcon :name="s.icon" :slash="s.slash" />{{ s.label }}</span>
                     <span v-if="!storageOf(item).length" class="text-gray-400">—</span>
                   </dd>
                 </div>
 
                 <!-- Display -->
-                <div class="flex flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-start sm:gap-4">
-                  <dt class="flex shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-500 sm:w-28 sm:pt-1.5">
+                <div class="px-5 py-4">
+                  <dt class="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-500">
                     <span class="h-1.5 w-1.5 rounded-full bg-red-800" aria-hidden="true"></span>{{ t('manual.displayTitle') }}
                   </dt>
-                  <dd class="flex flex-1 flex-wrap gap-2">
+                  <dd class="flex flex-wrap gap-2">
                     <span v-for="d in displayOf(item)" :key="d.key" class="chip"><AppIcon :name="d.icon" :slash="d.slash" />{{ d.label }}</span>
                     <span v-if="!displayOf(item).length" class="text-gray-400">—</span>
                   </dd>
                 </div>
 
                 <!-- Precautions -->
-                <div class="flex flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-start sm:gap-4">
-                  <dt class="flex shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-500 sm:w-28 sm:pt-1.5">
+                <div class="px-5 py-4">
+                  <dt class="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-gray-500">
                     <span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>{{ t('manual.precautionsTitle') }}
                   </dt>
-                  <dd class="flex flex-1 flex-wrap gap-2">
+                  <dd class="flex flex-wrap gap-2">
                     <span v-for="p in precautionsOf(item)" :key="p.key" class="chip chip-warn"><AppIcon :name="p.icon" :slash="p.slash" />{{ p.label }}</span>
                   </dd>
                 </div>
@@ -305,12 +305,17 @@ useHead({
   --icon-bg: #f3f4f6;
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  border-radius: 9999px;
+  gap: 0.4rem;
+  max-width: 100%;
+  min-height: 2rem;
+  /* Soft pill: fully round on one line, a tidy rounded box if a long label
+     ever has to wrap on a very narrow phone. */
+  border-radius: 1rem;
   background: #f3f4f6;
-  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.5rem;
   font-size: 0.8125rem;
-  line-height: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
   color: #1f2937;
 }
 .chip :deep(.app-icon) {
