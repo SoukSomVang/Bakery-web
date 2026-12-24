@@ -4,6 +4,10 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   ssr: false,
   devtools: { enabled: false },
+  app: {
+    // Smooth page changes (styles in assets/css/main.css, same as the public site).
+    pageTransition: { name: 'page', mode: 'out-in' }
+  },
   modules: [
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt'

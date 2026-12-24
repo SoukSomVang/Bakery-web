@@ -22,6 +22,8 @@ module.exports = {
         // `primary` keeps the name the public site already uses; DEFAULT = brand red-800.
         primary: { ...brand, DEFAULT: brand[800] },
         brand,
+        // Warm neutrals ("flour & cream"), same as --cream-* in tokens.css
+        cream: { 50: '#fdfbf7', 100: '#faf6f0', 200: '#f3ece1', 300: '#e8dccb', 400: '#d6c4ab' },
         danger: { DEFAULT: '#dc2626', soft: '#fef2f2' },
         success: { DEFAULT: '#15803d', soft: '#f0fdf4' },
         warning: { DEFAULT: '#b45309', soft: '#fffbeb' }

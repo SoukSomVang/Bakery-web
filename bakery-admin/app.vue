@@ -1,10 +1,10 @@
 <template>
   <NuxtPage v-if="$route.path === '/login'" />
-  <div v-else class="min-h-dvh bg-gray-50 lg:flex">
+  <div v-else class="min-h-dvh bg-cream-100 lg:flex">
     <a href="#main" class="skip-link">Skip to content</a>
 
     <!-- Mobile top bar -->
-    <header class="lg:hidden sticky top-0 z-sticky flex items-center justify-between bg-white border-b border-gray-200 px-4 py-2 shadow-sm">
+    <header class="lg:hidden sticky top-0 z-sticky flex items-center justify-between bg-white/95 backdrop-blur border-b border-cream-300 px-4 py-2">
       <NuxtLink to="/" class="flex items-center gap-2" aria-label="Dashboard">
         <img :src="logo" alt="BakeryHouse" class="h-10 w-10" width="40" height="40" />
         <span class="font-semibold text-gray-900">Admin</span>
@@ -34,11 +34,11 @@
     <!-- Sidebar -->
     <aside
       id="admin-sidebar"
-      class="fixed inset-y-0 left-0 z-modal w-72 bg-white border-r border-gray-200 flex flex-col transition-transform duration-slow lg:sticky lg:top-0 lg:h-dvh lg:w-64 lg:translate-x-0 lg:z-auto"
+      class="fixed inset-y-0 left-0 z-modal w-72 bg-white border-r border-cream-300 flex flex-col transition-transform duration-slow lg:sticky lg:top-0 lg:h-dvh lg:w-64 lg:translate-x-0 lg:z-auto"
       :class="menuOpen ? 'translate-x-0 shadow-xl' : '-translate-x-full'"
       aria-label="Admin navigation"
     >
-      <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-cream-200">
         <NuxtLink to="/" class="flex items-center gap-3">
           <img :src="logo" alt="" class="h-12 w-12" width="48" height="48" />
           <div class="leading-tight">
@@ -80,8 +80,21 @@
       </nav>
 
       <!-- Signed-in user, kept apart from the navigation -->
-      <div class="border-t border-gray-200 p-4">
-        <div v-if="user" class="flex items-center gap-3 mb-3">
+      <div class="border-t border-cream-200 p-4 space-y-3">
+        <a
+          href="https://bakery-house.org"
+          target="_blank"
+          rel="noopener"
+          class="flex items-center justify-between rounded-lg bg-cream-100 px-3 py-2.5 text-sm font-medium text-gray-800 transition-colors hover:bg-cream-200"
+        >
+          <span class="flex items-center gap-2">
+            <i class="mdi mdi-storefront-outline text-lg text-primary-800" aria-hidden="true"></i>
+            View website
+          </span>
+          <i class="mdi mdi-open-in-new text-base text-gray-500" aria-hidden="true"></i>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <div v-if="user" class="flex items-center gap-3">
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-800 text-white font-semibold uppercase" aria-hidden="true">
             {{ user.email?.[0] }}
           </div>

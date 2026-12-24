@@ -15,10 +15,11 @@ Used by: `bakery-admin` (`tailwind.config.js` preset + `assets/css/main.css` imp
 
 ## 1. Principles
 
-1. **Warm, simple, trustworthy.** White surfaces, one deep bakery red, generous space. The food photos are the colour; the UI stays quiet.
-2. **One red, used with intent.** Deep red (`--color-primary`, `#991b1b`) marks *the* action, the current place and the brand. Never decorate with it.
-3. **Same component for the same job.** A primary action looks the same on the website and in the admin.
-4. **Readable for everyone.** Lao and English text, 4.5:1 contrast, keyboard friendly, works on a phone.
+1. **Warm, simple, trustworthy.** White surfaces on a warm cream ground, one deep bakery red, generous space. The food photos are the colour; the UI stays quiet. Style reference: "Nature Distilled" (artisan, handmade warmth) from UI/UX Pro Max, kept inside the brand palette — no extra hues.
+2. **Made by people, for people.** Greet by name, show who changed what and when ("Updated 2 hours ago by Noy"), write labels like a colleague would. Avoid generic dashboard filler.
+3. **One red, used with intent.** Deep red (`--color-primary`, `#991b1b`) marks *the* action, the current place and the brand. Never decorate with it.
+4. **Same component for the same job.** A primary action looks the same on the website and in the admin.
+5. **Readable for everyone.** Lao and English text, 4.5:1 contrast, keyboard friendly, works on a phone.
 
 ## 2. Colour
 
@@ -28,7 +29,9 @@ Used by: `bakery-admin` (`tailwind.config.js` preset + `assets/css/main.css` imp
 | `--color-primary-hover` | `#7f1d1d` brand-900 | Hover/pressed of primary |
 | `--color-primary-soft` | `#fef2f2` brand-50 | Active nav background, soft badges, icon chips |
 | `--color-accent` | `#dc2626` brand-600 | Small highlights, focus outline, browser theme colour |
-| `--color-bg` | `#f9fafb` | Page background (admin), alternating sections (public) |
+| `--color-bg` | `#f9fafb` | Public page background, alternating sections |
+| `--color-bg-warm` | `#faf6f0` cream-100 | Admin page background ("flour & cream"); public may use it for warm feature sections |
+| `--color-border-warm` | `#e8dccb` cream-300 | Admin card, table and sidebar borders |
 | `--color-surface` | `#ffffff` | Cards, nav bar, sidebar, modals |
 | `--color-border` / `-strong` | `#e5e7eb` / `#d1d5db` | Card borders / input borders |
 | `--color-text-strong` | `#111827` | Headings |
@@ -77,7 +80,9 @@ Rules:
 
 - Durations: 150ms (colour, small), 200ms (default), 300ms (cards lifting, drawers).
 - Only `transform`, `opacity`, colour and shadow animate. Cards may lift (`-translate-y-1`) on hover on the public site.
-- `prefers-reduced-motion: reduce` sets every duration to 0 (in `tokens.css` and the admin base styles).
+- Page changes: the old page fades out in 160ms, the new one rises 12px and fades in over 320ms (`cubic-bezier(0.22, 1, 0.36, 1)`), with Nuxt `pageTransition` named `page` (public: `assets/css/transitions.css`; admin: `assets/css/main.css`).
+- Public sections and grid cards reveal once on scroll (18px rise, 520ms, cards staggered 70ms within a row, max 4 steps) via `bakery-public/plugins/reveal.client.js`. Only 1–2 kinds of element animate per view.
+- `prefers-reduced-motion: reduce` sets every duration to 0 and shows everything at once (in `tokens.css`, the admin base styles and `transitions.css`).
 
 ## 8. Accessibility checklist
 

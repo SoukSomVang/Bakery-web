@@ -25,7 +25,16 @@
   --color-on-primary: #ffffff;
   --color-accent: var(--brand-600);         /* small highlights, theme-color */
 
-  --color-bg: #f9fafb;                      /* page background (gray-50) */
+  /* Warm neutrals ("flour & cream") — admin background and panels, public warm sections */
+  --cream-50: #fdfbf7;
+  --cream-100: #faf6f0;
+  --cream-200: #f3ece1;
+  --cream-300: #e8dccb;
+  --cream-400: #d6c4ab;
+
+  --color-bg: #f9fafb;                      /* public page background (gray-50) */
+  --color-bg-warm: var(--cream-100);        /* admin page background */
+  --color-border-warm: var(--cream-300);    /* admin card / sidebar borders */
   --color-surface: #ffffff;                 /* cards, nav, modals */
   --color-surface-muted: #f3f4f6;           /* table header, hover rows (gray-100) */
   --color-border: #e5e7eb;                  /* gray-200 */

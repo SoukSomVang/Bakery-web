@@ -9,7 +9,7 @@
 @layer base {
   html { font-family: var(--font-sans); }
   body {
-    background-color: var(--color-bg);
+    background-color: var(--color-bg-warm);
     color: var(--color-text);
     line-height: var(--leading-body);
     -webkit-font-smoothing: antialiased;
@@ -30,16 +30,16 @@
   }
   .btn-sm { @apply min-h-[36px] px-3 py-1.5; }
   .btn-primary { @apply btn bg-primary-800 text-white shadow-sm hover:bg-primary-900; }
-  .btn-secondary { @apply btn bg-white text-gray-800 border border-gray-300 hover:bg-gray-50 hover:border-gray-400; }
+  .btn-secondary { @apply btn bg-white text-gray-800 border border-cream-400 hover:bg-cream-50 hover:border-gray-400; }
   .btn-outline { @apply btn border-2 border-primary-800 text-primary-800 hover:bg-primary-800 hover:text-white; }
-  .btn-ghost { @apply btn text-gray-700 hover:bg-gray-100 hover:text-gray-900; }
+  .btn-ghost { @apply btn text-gray-700 hover:bg-cream-200 hover:text-gray-900; }
   .btn-danger { @apply btn bg-white text-danger border border-red-300 hover:bg-danger-soft hover:border-danger; }
   .btn-danger-solid { @apply btn bg-danger text-white shadow-sm hover:bg-red-700; }
   .btn-success { @apply btn bg-success text-white shadow-sm hover:bg-green-800; }
 
   /* Surfaces */
-  .card { @apply bg-white rounded-lg border border-gray-200 shadow-sm p-6; }
-  .card-interactive { @apply card transition-shadow duration-base hover:shadow-lg; }
+  .card { @apply bg-white rounded-xl border border-cream-300 shadow-[0_1px_2px_rgb(120_80_40/0.06),0_4px_12px_-6px_rgb(120_80_40/0.10)] p-6; }
+  .card-interactive { @apply card transition-[box-shadow,transform,border-color] duration-base hover:-translate-y-0.5 hover:border-cream-400 hover:shadow-[0_10px_24px_-12px_rgb(120_80_40/0.28)]; }
 
   /* Page header */
   .page { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8; }
@@ -76,20 +76,29 @@
   .alert { @apply flex items-start gap-3 rounded-lg border px-4 py-3 text-sm; }
   .alert-error { @apply alert bg-danger-soft border-red-200 text-red-800; }
   .alert-success { @apply alert bg-success-soft border-green-200 text-green-800; }
-  .alert-info { @apply alert bg-gray-50 border-gray-200 text-gray-700; }
+  .alert-info { @apply alert bg-cream-50 border-cream-300 text-gray-700; }
 
   /* Tables */
-  .table-wrap { @apply bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden; }
+  .table-wrap { @apply bg-white rounded-xl border border-cream-300 shadow-sm overflow-hidden; }
   .table { @apply min-w-full text-sm; }
-  .table thead { @apply bg-gray-50 text-left; }
+  .table thead { @apply bg-cream-50 text-left; }
   .table th { @apply px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-600; }
   .table td { @apply px-4 py-3 text-gray-800 align-middle; }
-  .table tbody tr { @apply border-t border-gray-200 transition-colors duration-fast hover:bg-gray-50; }
+  .table tbody tr { @apply border-t border-cream-200 transition-colors duration-fast hover:bg-cream-50; }
   .num { font-variant-numeric: tabular-nums; }
 
   /* Icon chip (stat cards, empty states) */
   .icon-chip { @apply inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary-50 text-primary-800 text-xl; }
 
+  /* Section eyebrow (small warm label above headings) */
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.12em] text-primary-800; }
+
   /* Skip link */
   .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-modal focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg focus:text-primary-800; }
 }
+
+/* Page change: same motion as the public site (design-system/MASTER.md §7). */
+.page-enter-active { transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+.page-leave-active { transition: opacity 120ms ease-in; }
+.page-enter-from { opacity: 0; transform: translateY(8px); }
+.page-leave-to { opacity: 0; }
