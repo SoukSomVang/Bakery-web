@@ -76,7 +76,17 @@
     "pagination": {
       "showing": "ສະແດງ {start}-{end} ຈາກ {total} ລາຍການ",
       "itemsPerPage": "ລາຍການຕໍ່ໜ້າ:"
-    }
+    },
+    "intro": "ວິທີເກັບຮັກສາ, ອຸ່ນ ແລະ ຈັດວາງສິນຄ້າແຕ່ລະລາຍການ. ໃຊ້ຢູ່ໜ້າຮ້ານ ແລະ ຕອນປິດຮ້ານ.",
+    "print": "ພິມ",
+    "days": "ມື້",
+    "minutes": "ນາທີ",
+    "sortShelf": "ອາຍຸການເກັບສັ້ນສຸດ",
+    "shelfLifeLabel": "ອາຍຸການເກັບ",
+    "reheatTitle": "ການອຸ່ນ",
+    "storageTitle": "ຫຼັງປິດຮ້ານ",
+    "displayTitle": "ການຈັດວາງ",
+    "precautionsTitle": "ຂໍ້ຄວນລະວັງ"
   },
   "products": {
     "cakes": "ເຄັກ",
@@ -193,5 +203,25 @@
     "wholeGrains": "ເມັດພືດ:",
     "ourPartners": "ລູກຄ້າຂອງພວກເຮົາ",
     "visit": "ເຂົ້າຊົມ"
+  },
+  "catalog": {
+    "search": "ຄົ້ນຫາ",
+    "sortBy": "ຮຽງຕາມ",
+    "sortNewest": "ໃໝ່ລ່າສຸດ",
+    "sortOldest": "ເກົ່າສຸດ",
+    "sortAz": "ຊື່ A–Z",
+    "sortZa": "ຊື່ Z–A",
+    "newBadge": "ໃໝ່",
+    "keepsDays": "ເກັບໄດ້ {n} ມື້",
+    "canReheat": "ອຸ່ນໄດ້",
+    "keepCool": "ເກັບໄວ້ບ່ອນເຢັນ",
+    "order": "ສັ່ງ",
+    "orderWhatsapp": "ສັ່ງຜ່ານ WhatsApp",
+    "orderMessage": "ສະບາຍດີ BakeryHouse, ຂ້ອຍຢາກສັ່ງ: {name}",
+    "showMore": "ເບິ່ງເພີ່ມເຕີມ",
+    "showingCount": "ສະແດງ {shown} ຈາກ {total}",
+    "clear": "ລ້າງການຄົ້ນຫາ",
+    "bakeryEyebrow": "ອົບໃໝ່ທຸກເຊົ້າ",
+    "cakeEyebrow": "ສຳລັບທຸກໂອກາດພິເສດ"
   }
 }

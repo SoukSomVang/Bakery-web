@@ -76,7 +76,17 @@
     "pagination": {
       "showing": "Showing {start}-{end} of {total} items",
       "itemsPerPage": "Items per page:"
-    }
+    },
+    "intro": "How to store, reheat and display every product. Use it at the counter and when closing the shop.",
+    "print": "Print",
+    "days": "days",
+    "minutes": "min",
+    "sortShelf": "Shortest shelf life",
+    "shelfLifeLabel": "Shelf life",
+    "reheatTitle": "Reheat",
+    "storageTitle": "After closing",
+    "displayTitle": "Display",
+    "precautionsTitle": "Take care"
   },
   "products": {
     "cakes": "Cakes",
@@ -193,5 +203,25 @@
     "wholeGrains": "Whole Grains:",
     "ourPartners": "Our Customers",
     "visit": "Visit"
+  },
+  "catalog": {
+    "search": "Search",
+    "sortBy": "Sort by",
+    "sortNewest": "Newest first",
+    "sortOldest": "Oldest first",
+    "sortAz": "Name A–Z",
+    "sortZa": "Name Z–A",
+    "newBadge": "New",
+    "keepsDays": "Keeps {n} days",
+    "canReheat": "Can reheat",
+    "keepCool": "Keep cool",
+    "order": "Order",
+    "orderWhatsapp": "Order on WhatsApp",
+    "orderMessage": "Hello BakeryHouse, I'd like to order: {name}",
+    "showMore": "Show more",
+    "showingCount": "Showing {shown} of {total}",
+    "clear": "Clear search",
+    "bakeryEyebrow": "Fresh every morning",
+    "cakeEyebrow": "Made for celebrations"
   }
 }
