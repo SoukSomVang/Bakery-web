@@ -77,6 +77,19 @@ Pages that use `<AdminHeader>` get the same header; put their body in `max-w-7xl
 - **Public**: white sticky top bar, logo left, links `text-gray-700 hover:text-red-800`, active link `text-red-800 font-semibold`; mobile menu below `lg`.
 - **Admin**: white sidebar (`w-64`) with the logo, grouped links (Content / Settings). Item: 44px, icon + label, hover `bg-primary-50 text-primary-800`; active adds a 4px deep-red bar on the left and `aria-current="page"`. The signed-in user (avatar initial, email, role badge) and **Log out** sit at the bottom, apart from the links. Below `lg` the sidebar becomes a drawer opened from a top bar, with a backdrop and a close button.
 
+## Lists: search, filter, sort
+
+- **Admin** — `<AdminListToolbar>` + `useListControls()` (`bakery-admin/components/AdminListToolbar.vue`, `composables/useListControls.js`). Search box on its own row (every word must match, any order, accents ignored), page filters in the `#filters` slot (`md:w-40/44` selects with visible labels), "Sort by" select, live result count ("Showing 3 of 26 bakery items") and **Clear search & filters** when anything is active. Default sort: newest first for content (news, items), A–Z for reference lists (types, branches). Sort helpers: `byDate`, `byText`, `byNumber` (missing values last).
+- **Public** — `<ProductCatalog type="bakery|cake">` (`bakery-public/components/ProductCatalog.vue`): search + sort (newest first by default, oldest, A–Z, Z–A), result count, product cards and **Show more** (12 at a time) instead of numbered pages.
+
+## Product card (public)
+
+`rounded-2xl` white card, 1px gray ring, `shadow-sm` → lifts and `shadow-xl` on hover. Image `aspect-[4/3]`, `object-cover`, zooms 105% on hover, lazy-loaded with a local fallback. **New** badge (deep red pill) for items created in the last 30 days. Name (2 lines max, turns red on hover), description (2 lines). Fact chips (`bg-red-50 text-red-800`): "Keeps 7 days", "Can reheat", "Keep cool" from the item's care data. CTA: outlined deep-red **Order on WhatsApp** (prefilled message with the product name; "Order" on phones). 2 columns on phones, 3 on tablets, 4 on desktop.
+
+## Manual (care guide) card
+
+One card per product: thumbnail, type eyebrow, name and a shelf-life tile (big number + "days" in `bg-red-50`). Rows **Reheat · After closing · Display · Take care**, each a list of icon chips (green = can reheat, amber = precautions, gray = methods). Labels stack above chips on phones. Type chips (pressed = filled red), search, sort (newest, A–Z, shortest shelf life), **Print** prints the full filtered list without header, footer or toolbar.
+
 ## Empty, loading, error
 
 - Empty: `icon-chip` or a large outline icon, one line saying what is missing, and the primary action ("Add news post").

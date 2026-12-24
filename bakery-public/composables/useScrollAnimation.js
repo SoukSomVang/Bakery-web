@@ -15,8 +15,10 @@ export const useScrollAnimation = () => {
     if (!import.meta.client) return null
 
     const {
-      threshold = 0.1,
-      rootMargin = '0px 0px -50px 0px'
+      // Start as soon as a section edges into view: tall sections on phones
+      // never reach 10% visibility early enough and left blank gaps.
+      threshold = 0,
+      rootMargin = '0px 0px -8% 0px'
     } = options
 
     observer.value = new IntersectionObserver(
@@ -140,10 +142,20 @@ export const useScrollAnimation = () => {
         return
       }
 
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
       sections.forEach((section) => {
-        // Check if section is already visible in viewport
+        // Reduced motion: show everything at once, no animation.
+        if (reduceMotion) {
+          section.classList.remove('opacity-0', 'translate-y-10', 'transition-all', 'duration-700')
+          section.classList.add('opacity-100', 'translate-y-0')
+          return
+        }
+
+        // Check if section is already visible in viewport, or was scrolled
+        // past (e.g. Back button restored the position).
         const rect = section.getBoundingClientRect()
-        const isVisible = rect.top < window.innerHeight && rect.bottom > 0
+        const isVisible = rect.top < window.innerHeight
 
         if (isVisible) {
           // Immediately show sections that are already in viewport

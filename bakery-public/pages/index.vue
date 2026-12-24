@@ -3,11 +3,11 @@
     <!-- Hero Section -->
     <!-- Hero Section -->
     <section
-      class="relative flex flex-col md:flex-row h-auto md:h-[90vh] overflow-hidden"
+      class="relative flex flex-col md:flex-row h-auto md:h-[72vh] lg:h-[90vh] md:max-h-[900px] md:min-h-[560px] overflow-hidden"
     >
       <!-- Left Side - Background Image (2/3 on desktop, full width on mobile) -->
       <div
-        class="w-full md:w-2/3 bg-cover bg-center relative h-[50vh] md:h-auto"
+        class="w-full md:w-2/3 bg-cover bg-center relative h-[62svh] min-h-[440px] md:min-h-0 md:h-auto"
         :style="{ backgroundImage: `url(${backgroundImg})` }"
       >
         <div class="absolute inset-0 bg-black/30"></div>
@@ -142,18 +142,18 @@
 
     <!-- Products Section -->
     <section
-      class="py-16 bg-cover bg-[center_bottom_43%] h-[70vh] sm:h-[80vh] md:h-[90vh] scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out"
+      class="py-12 sm:py-16 bg-cover bg-[center_bottom_43%] h-[56svh] min-h-[360px] sm:h-[64vh] lg:h-[90vh] lg:max-h-[900px] scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out"
       :style="{ backgroundImage: `url('${productSectionImage}')` }"
     >
       <div
         class="w-full px-6 sm:px-12 md:px-20 lg:pe-40 flex items-center justify-center md:justify-end"
       >
-        <button
-          class="text-xl sm:text-3xl text-white font-semibold bg-red-800 mb-8 md:mb-12 px-8 sm:px-10 md:px-12 py-3 sm:py-4 rounded-full cursor-pointer transition-all duration-300 hover:bg-red-900"
-          @click="$router.push('/products')"
+        <NuxtLink
+          to="/products"
+          class="inline-flex min-h-[48px] items-center text-xl sm:text-3xl text-white font-semibold bg-red-800 mb-8 md:mb-12 px-8 sm:px-10 md:px-12 py-3 sm:py-4 rounded-full shadow-lg transition-all duration-300 hover:bg-red-900 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-800"
         >
           {{ t('home.allBakery') }}
-        </button>
+        </NuxtLink>
       </div>
     </section>
 
@@ -162,7 +162,7 @@
       <div class="container mx-auto px-4">
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           <div class="order-2 lg:order-1">
-            <div class="max-w-lg">
+            <div class="max-w-lg mx-auto text-center lg:mx-0 lg:text-left">
               <span
                 class="text-red-600 font-semibold text-sm uppercase tracking-wider mb-6 block"
                 >{{ t('home.wholeBreadSection.featuredProduct') }}</span
@@ -175,7 +175,7 @@
               <p class="text-gray-600 text-lg mb-8 leading-relaxed">
                 {{ t('home.wholeBreadSection.description') }}
               </p>
-              <div class="flex flex-col sm:flex-row gap-4">
+              <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <button
                   @click="$router.push('/whole-bread')"
                   class="bg-red-800 hover:bg-red-900 text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
@@ -186,7 +186,7 @@
             </div>
           </div>
           <div class="order-1 lg:order-2 flex justify-center">
-            <div class="relative max-w-sm w-full">
+            <div class="relative max-w-[18rem] sm:max-w-xs lg:max-w-sm w-full">
               <div
                 class="absolute inset-0 bg-gradient-to-r from-red-100 to-orange-100 rounded-2xl transform rotate-3 sm:rotate-6"
               ></div>

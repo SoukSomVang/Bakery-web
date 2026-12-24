@@ -5,7 +5,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   if (!('IntersectionObserver' in window)) return
 
-  const SELECTOR = 'main section:not(:first-of-type), main .grid > *'
+  const SELECTOR = 'main section:not(:first-of-type):not(.scroll-section), main .grid > *'
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -23,6 +23,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     document.querySelectorAll(SELECTOR).forEach((el) => {
       if (el.dataset.revealed) return
       el.dataset.revealed = '1'
+      // Home-page sections run their own scroll animation (.scroll-section).
+      if (el.closest('.scroll-section')) return
       // Stagger cards in the same row a little (max 4 steps).
       const parent = el.parentElement
       if (parent?.classList.contains('grid')) {
@@ -41,6 +43,13 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (el.getBoundingClientRect().top < window.innerHeight) {
         el.classList.add('is-visible')
         io.unobserve(el)
+      }
+    })
+    // Same safety net for the home page's own .scroll-section animation.
+    document.querySelectorAll('.scroll-section.opacity-0').forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.remove('opacity-0', 'translate-y-10')
+        el.classList.add('opacity-100', 'translate-y-0')
       }
     })
   }
