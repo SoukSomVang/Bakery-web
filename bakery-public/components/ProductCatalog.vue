@@ -6,7 +6,33 @@
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-red-800">{{ eyebrow }}</p>
         <h2 :id="`${type}-catalog-title`" class="mt-2 text-3xl md:text-5xl font-bold italic text-gray-900">{{ title }}</h2>
         <span class="mx-auto mt-4 block h-1 w-16 rounded-full bg-red-800" aria-hidden="true"></span>
+        <p class="mx-auto mt-4 max-w-xl text-sm text-gray-500 sm:text-base">{{ t('catalog.showcaseNote') }}</p>
       </header>
+
+      <!-- Spotlight: newest product, shown large (hidden while searching) -->
+      <article
+        v-if="spotlight"
+        class="group relative mb-10 grid overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(127,29,29,0.06),0_12px_32px_-16px_rgba(127,29,29,0.25)] ring-1 ring-red-900/5 md:grid-cols-2"
+      >
+        <div class="relative aspect-[4/3] overflow-hidden bg-red-50 md:aspect-auto md:min-h-[340px]">
+          <img :src="imageOf(spotlight)" :alt="spotlight.name" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" @error="onImageError" />
+          <span class="absolute left-4 top-4 rounded-full bg-red-800 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md">{{ t('catalog.spotlight') }}</span>
+        </div>
+        <div class="flex flex-col justify-center p-6 sm:p-10">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-red-800">{{ eyebrow }}</p>
+          <h3 class="mt-2 text-2xl font-bold italic leading-tight text-gray-900 sm:text-4xl">{{ spotlight.name }}</h3>
+          <p v-if="spotlight.description" class="mt-3 line-clamp-4 leading-relaxed text-gray-600">{{ spotlight.description }}</p>
+          <ul v-if="highlights(spotlight).length" class="mt-5 flex flex-wrap gap-2">
+            <li v-for="h in highlights(spotlight)" :key="h.key" class="flex items-center gap-1.5 rounded-full bg-red-50 py-1.5 pl-2.5 pr-3.5 text-sm font-medium text-red-900">
+              <AppIcon :name="h.icon" class="text-lg text-red-800" />{{ h.label }}
+            </li>
+          </ul>
+          <button type="button" class="mt-6 inline-flex min-h-[48px] items-center gap-2 self-start rounded-full bg-red-800 px-6 font-semibold text-white shadow-md transition hover:bg-red-900" @click="openDetails(spotlight)">
+            {{ t('catalog.details') }}
+            <AppIcon name="arrow_forward" class="text-lg" />
+          </button>
+        </div>
+      </article>
 
       <!-- Toolbar -->
       <div
@@ -74,7 +100,7 @@
       <!-- Products -->
       <template v-else>
         <p class="mb-5 text-sm text-gray-500" aria-live="polite">
-          {{ t('catalog.showingCount', { shown: visible.length, total: results.length }) }}
+          {{ t('catalog.showingCount', { shown: visible.length + (spotlight ? 1 : 0), total: results.length }) }}
         </p>
         <ul class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
           <li v-for="product in visible" :key="product.id">
@@ -121,17 +147,35 @@
           </li>
         </ul>
 
-        <div v-if="visible.length < results.length" class="mt-12 text-center">
+        <div v-if="visible.length < gridItems.length" class="mt-12 text-center">
           <button
             type="button"
             class="inline-flex min-h-[48px] items-center gap-2 rounded-full border-2 border-red-800 px-8 font-semibold text-red-800 transition hover:bg-red-800 hover:text-white"
             @click="pageSize += 12"
           >
             {{ t('catalog.showMore') }}
-            <span class="rounded-full bg-red-800/10 px-2 py-0.5 text-xs">{{ results.length - visible.length }}</span>
+            <span class="rounded-full bg-red-800/10 px-2 py-0.5 text-xs">{{ gridItems.length - visible.length }}</span>
           </button>
         </div>
       </template>
+
+      <!-- Display only: where to taste them, not how to buy online -->
+      <aside v-if="!loading && !error && products.length" class="mt-14 overflow-hidden rounded-3xl bg-gradient-to-br from-red-900 via-red-800 to-red-900 p-6 text-white shadow-lg sm:p-10">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-xl">
+            <h3 class="text-2xl font-bold italic sm:text-3xl">{{ t('catalog.visitTitle') }}</h3>
+            <p class="mt-2 text-red-100">{{ t('catalog.visitText') }}</p>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <NuxtLink to="/contact-us" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-6 font-semibold text-red-800 shadow-md transition hover:bg-red-50">
+              <AppIcon name="location_on" class="text-lg" />{{ t('catalog.findShop') }}
+            </NuxtLink>
+            <NuxtLink to="/manual" class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-white/70 px-6 font-semibold text-white transition hover:bg-white/10">
+              {{ t('catalog.fullCareGuide') }}<AppIcon name="arrow_forward" class="text-lg" />
+            </NuxtLink>
+          </div>
+        </div>
+      </aside>
     </div>
 
     <!-- Quick view -->
@@ -257,7 +301,13 @@ const results = computed(() => {
   )
 })
 
-const visible = computed(() => results.value.slice(0, pageSize.value))
+// Newest product is featured on top when nobody is searching and the list is long enough.
+const spotlight = computed(() => {
+  if (searchQuery.value.trim() || sortKey.value !== 'newest' || products.value.length < 5) return null
+  return results.value[0] || null
+})
+const gridItems = computed(() => (spotlight.value ? results.value.slice(1) : results.value))
+const visible = computed(() => gridItems.value.slice(0, pageSize.value))
 watch([searchQuery, sortKey], () => { pageSize.value = 12 })
 
 const imageOf = (p) =>

@@ -201,70 +201,8 @@
       </div>
     </section>
 
-    <!-- Brands Section -->
-    <section class="py-16 bg-gray-50 scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out">
-      <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">{{ t('home.ourCustomers') }}</h2>
-          <!-- <p class="text-lg text-gray-600">
-            Bringing quality products to your table
-          </p> -->
-        </div>
-
-        <!-- Brand Cards -->
-        <div class="grid grid-cols-2 gap-3 sm:gap-6 md:gap-8 max-w-4xl mx-auto">
-          <!-- Kafepa Card -->
-          <a
-            :href="brands[0].link"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
-          >
-            <div class="w-full h-28 sm:h-64 bg-gray-50">
-              <img
-                :src="brands[0].image"
-                :alt="brands[0].name"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <div class="p-3 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-base sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-1 sm:mb-2">
-                {{ brands[0].name }}
-              </h3>
-              <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
-                <span class="text-xs sm:text-sm font-medium">Visit {{ brands[0].name }}</span>
-                <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
-              </div>
-            </div>
-          </a>
-
-          <!-- Treekoff Card -->
-          <a
-            :href="brands[1].link"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
-          >
-            <div class="w-full h-28 sm:h-64 bg-gray-50">
-              <img
-                :src="brands[1].image"
-                :alt="brands[1].name"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <div class="p-3 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-base sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-1 sm:mb-2">
-                {{ brands[1].name }}
-              </h3>
-              <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
-                <span class="text-xs sm:text-sm font-medium">Visit {{ brands[1].name }}</span>
-                <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
+    <!-- Our customers (edited in the admin) -->
+    <CustomersSection />
 
     <!-- News Section -->
     <section
@@ -298,18 +236,21 @@
           </div>
         </div>
 
-        <!-- News Cards Grid (up to 3 newest) -->
-        <div
+        <!-- News carousel (newest first) -->
+        <AppCarousel
           v-else
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 max-w-6xl mx-auto"
+          :items="latestNews"
+          :label="t('news.title')"
+          :prev-label="t('news.previous')"
+          :next-label="t('news.next')"
+          class="max-w-6xl mx-auto"
         >
-          <div
-            v-for="item in latestNews"
-            :key="item.id"
-            class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2 cursor-pointer flex flex-row sm:flex-col"
-            @click="$router.push(`/news/${item.id}`)"
-          >
-            <div class="relative w-28 shrink-0 self-stretch overflow-hidden bg-gray-100 sm:w-auto sm:h-56">
+          <template #default="{ item }">
+            <NuxtLink
+              :to="`/news/${item.id}`"
+              class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-1 flex h-full flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-red-800"
+            >
+            <div class="relative h-44 overflow-hidden bg-gray-100 sm:h-52">
               <img
                 v-if="item.imageUrl || (item.images && item.images[0])"
                 :src="item.imageUrl || item.images[0]"
@@ -325,12 +266,12 @@
               </div>
               <span
                 v-if="item.category"
-                class="absolute top-4 right-4 hidden sm:inline-block bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold"
+                class="absolute top-3 right-3 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold"
               >
                 {{ item.category }}
               </span>
             </div>
-            <div class="p-3 sm:p-6 flex-1 flex flex-col min-w-0">
+            <div class="p-4 sm:p-6 flex-1 flex flex-col min-w-0">
               <div class="flex items-center text-xs sm:text-sm text-gray-500 mb-1 sm:mb-3">
                 <AppIcon name="calendar_today" class="text-base mr-2" />
                 <time>{{ formatNewsDate(item.publishedAt || item.createdAt) }}</time>
@@ -349,8 +290,9 @@
                 <AppIcon name="chevron_right" class="text-lg sm:text-xl ml-1 sm:ml-2" />
               </div>
             </div>
-          </div>
-        </div>
+          </NuxtLink>
+          </template>
+        </AppCarousel>
 
         <!-- All News Link -->
         <div v-if="!newsLoading && latestNews.length > 0" class="text-center mt-10">
@@ -375,8 +317,6 @@ import { useRouter } from "vue-router";
 import backgroundImg from "@/assets/images/background.jpeg";
 import propImage from "@/assets/images/prop-image2.jpg";
 import productSectionImage from "@/assets/images/prop-image.jpeg";
-import KafepaLogo from "@/assets/images/logo/kafepa_logo.jpg";
-import TreekoffLogo from "@/assets/images/logo/treekoff_logo.png";
 import wholeBreadImage from "@/assets/images/whole-bread.png";
 
 const router = useRouter();
@@ -397,19 +337,6 @@ if (import.meta.client) {
   getLatestNews = async () => [];
 }
 
-// Brand data
-const brands = ref([
-  {
-    name: "Kafepa'",
-    link: "https://www.facebook.com/share/17eGRPxhBW/?mibextid=wwXIfr",
-    image: KafepaLogo
-  },
-  {
-    name: "Treekoff",
-    link: "https://treekoff.coffee/",
-    image: TreekoffLogo
-  }
-]);
 
 // Product data from Firestore
 const bakeryProducts = ref([]);
@@ -465,7 +392,7 @@ onMounted(async () => {
 
     // Latest news (3 newest published)
     try {
-      latestNews.value = await getLatestNews(3);
+      latestNews.value = await getLatestNews(8);
       console.log("✅ HOME: Latest news loaded:", latestNews.value.length);
     } catch (error) {
       console.error("Failed to load news:", error);

@@ -42,9 +42,6 @@
               <div class="p-3 sm:p-4 flex flex-col flex-grow">
                 <h3 class="text-base sm:text-lg font-bold text-gray-800 mb-1 sm:mb-2 leading-snug">{{ bread.name }}</h3>
                 <p v-if="bread.description" class="text-gray-600 text-xs sm:text-sm mb-2 line-clamp-3">{{ bread.description }}</p>
-                <div class="text-red-600 font-semibold mt-auto">
-                  {{ typeof bread.price === 'number' ? bread.price.toLocaleString() : bread.price }} KIP
-                </div>
               </div>
             </div>
           </div>

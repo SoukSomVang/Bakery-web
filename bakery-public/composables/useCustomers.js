@@ -1,0 +1,37 @@
+// "Our customers" partner logos, edited in the admin (Firestore `customers`).
+// Shows active entries sorted by `order`. Falls back to the built-in partners
+// when nothing is saved yet or Firestore can't be reached, so the section is
+// never empty.
+import { collection, getDocs } from 'firebase/firestore'
+import KafepaLogo from '~/assets/images/logo/kafepa_logo.jpg'
+import TreekoffLogo from '~/assets/images/logo/treekoff_logo.png'
+
+const DEFAULT_CUSTOMERS = [
+  { id: 'kafepa', name: "Kafepa'", logoUrl: KafepaLogo, link: 'https://www.facebook.com/share/17eGRPxhBW/?mibextid=wwXIfr', order: 1 },
+  { id: 'treekoff', name: 'Treekoff', logoUrl: TreekoffLogo, link: 'https://treekoff.coffee/', order: 2 }
+]
+
+export const useCustomers = () => {
+  const customers = useState('customers', () => DEFAULT_CUSTOMERS)
+  const loaded = useState('customersLoaded', () => false)
+
+  const load = async () => {
+    if (!import.meta.client || loaded.value) return
+    loaded.value = true
+    try {
+      const { db } = useClientFirebase()
+      if (!db) return
+      const snap = await getDocs(collection(db, 'customers'))
+      const list = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .filter((c) => c.isActive !== false && c.name && c.logoUrl)
+        .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || String(a.name).localeCompare(String(b.name)))
+      if (list.length) customers.value = list
+    } catch (err) {
+      // Keep the built-in partners (e.g. rules not published yet, offline).
+      console.warn('Customers: using built-in list', err?.code || err)
+    }
+  }
+
+  return { customers, load }
+}

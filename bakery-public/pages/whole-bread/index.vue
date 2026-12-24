@@ -112,90 +112,16 @@
       </div>
     </section>
 
-    <!-- Our Partners Section -->
-    <section class="py-12 md:py-16 bg-gray-50 scroll-section opacity-0 translate-y-10 transition-all duration-700">
-      <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">{{ t('wholeBread.ourPartners') }}</h2>
-        </div>
-
-        <!-- Partner Cards -->
-        <div class="grid grid-cols-2 gap-3 sm:gap-6 md:gap-8 max-w-4xl mx-auto">
-          <!-- Kafepa Card -->
-          <a
-            :href="brands[0].link"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
-          >
-            <div class="w-full h-28 sm:h-64 bg-gray-50">
-              <img
-                :src="brands[0].image"
-                :alt="brands[0].name"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <div class="p-3 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-base sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-1 sm:mb-2">
-                {{ brands[0].name }}
-              </h3>
-              <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
-                <span class="text-xs sm:text-sm font-medium">{{ t('wholeBread.visit') }} {{ brands[0].name }}</span>
-                <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
-              </div>
-            </div>
-          </a>
-
-          <!-- Treekoff Card -->
-          <a
-            :href="brands[1].link"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl transform hover:-translate-y-2"
-          >
-            <div class="w-full h-28 sm:h-64 bg-gray-50">
-              <img
-                :src="brands[1].image"
-                :alt="brands[1].name"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <div class="p-3 sm:p-6 text-center bg-gradient-to-br from-white to-gray-50">
-              <h3 class="text-base sm:text-2xl font-bold text-gray-800 group-hover:text-red-800 transition-colors mb-1 sm:mb-2">
-                {{ brands[1].name }}
-              </h3>
-              <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
-                <span class="text-xs sm:text-sm font-medium">{{ t('wholeBread.visit') }} {{ brands[1].name }}</span>
-                <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
+    <!-- Our customers (edited in the admin) -->
+    <CustomersSection :title="t('wholeBread.ourPartners')" />
   </div>
 </template>
 
 <script setup>
-import KafepaLogo from "@/assets/images/logo/kafepa_logo.jpg";
-import TreekoffLogo from "@/assets/images/logo/treekoff_logo.png";
 import wholeBreadImage from "@/assets/images/whole-bread.png";
 
 const { t } = useTranslation();
 
-// Brand data
-const brands = ref([
-  {
-    name: "Kafepa'",
-    link: "https://www.facebook.com/share/17eGRPxhBW/?mibextid=wwXIfr",
-    image: KafepaLogo
-  },
-  {
-    name: "Treekoff",
-    link: "https://treekoff.coffee/",
-    image: TreekoffLogo
-  }
-]);
 
 // Scroll animations
 const { observeAllSections } = useScrollAnimation()
