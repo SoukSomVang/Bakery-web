@@ -16,9 +16,7 @@
       >
         <label :for="`${type}-search`" class="sr-only">{{ t('catalog.search') }}</label>
         <div class="relative flex-1">
-          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-red-800/60" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" />
-          </svg>
+          <AppIcon name="search" class="pointer-events-none absolute left-3.5 top-1/2 text-xl -translate-y-1/2 text-red-800/60" />
           <input
             :id="`${type}-search`"
             v-model="searchQuery"
@@ -102,7 +100,7 @@
                   class="absolute left-3 top-3 rounded-full bg-red-800 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md"
                 >{{ t('catalog.newBadge') }}</span>
                 <span class="pointer-events-none absolute bottom-3 right-3 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white text-red-800 opacity-0 shadow-md transition duration-300 group-hover:translate-y-0 group-hover:opacity-100" aria-hidden="true">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 5v14M5 12h14" /></svg>
+                  <AppIcon name="add" class="text-base" />
                 </span>
               </div>
 
@@ -114,7 +112,7 @@
 
                 <ul v-if="highlights(product).length" class="mt-auto flex flex-wrap gap-x-3 gap-y-1.5 border-t border-gray-100 pt-3 sm:pt-4">
                   <li v-for="h in highlights(product)" :key="h.key" class="flex items-center gap-1.5 text-[11px] font-medium text-gray-600 sm:text-xs">
-                    <img :src="h.icon" alt="" class="h-4 w-4 opacity-80" />
+                    <AppIcon :name="h.icon" :slash="h.slash" class="text-base text-red-800" />
                     {{ h.label }}
                   </li>
                 </ul>
@@ -156,7 +154,7 @@
               <h3 id="quickview-title" class="mt-1 text-2xl font-bold italic leading-tight text-gray-900">{{ selected.name }}</h3>
             </div>
             <button type="button" class="-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-900" :aria-label="t('catalog.close')" @click="closeDetails">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12" /></svg>
+              <AppIcon name="close" class="text-xl" />
             </button>
           </div>
           <p v-if="selected.description" class="mt-3 leading-relaxed text-gray-600">{{ selected.description }}</p>
@@ -169,7 +167,7 @@
             <div class="rounded-2xl p-4" :class="reheat(selected).ok ? 'bg-green-50' : 'bg-gray-50'">
               <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('manual.reheatTitle') }}</dt>
               <dd class="mt-1 flex items-center gap-2 font-semibold" :class="reheat(selected).ok ? 'text-green-800' : 'text-gray-700'">
-                <img :src="reheat(selected).icon" alt="" class="h-6 w-6" />
+                <AppIcon :name="reheat(selected).icon" :slash="reheat(selected).slash" class="text-2xl" :style="{ '--icon-bg': reheat(selected).ok ? '#f0fdf4' : '#f9fafb' }" />
                 <span>{{ reheat(selected).label }}<span v-if="reheat(selected).ok" class="block text-xs font-medium">{{ [reheat(selected).temperature, reheat(selected).time].filter(Boolean).join(' · ') }}</span></span>
               </dd>
             </div>
@@ -178,7 +176,7 @@
           <div v-if="storageOf(selected).length" class="mt-5">
             <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ t('manual.storageTitle') }}</p>
             <ul class="mt-2 flex flex-wrap gap-2">
-              <li v-for="s in storageOf(selected)" :key="s.key" class="flex items-center gap-1.5 rounded-full bg-gray-100 py-1 pl-1.5 pr-3 text-sm text-gray-800"><img :src="s.icon" alt="" class="h-5 w-5" />{{ s.label }}</li>
+              <li v-for="s in storageOf(selected)" :key="s.key" class="flex items-center gap-1.5 rounded-full bg-gray-100 py-1 pl-2 pr-3 text-sm text-gray-800" style="--icon-bg: #f3f4f6"><AppIcon :name="s.icon" :slash="s.slash" class="text-red-800" />{{ s.label }}</li>
             </ul>
           </div>
 
@@ -188,7 +186,7 @@
             @click="closeDetails"
           >
             {{ t('catalog.fullCareGuide') }}
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            <AppIcon name="arrow_forward" class="text-base" />
           </NuxtLink>
         </div>
       </div>

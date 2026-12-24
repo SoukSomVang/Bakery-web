@@ -141,9 +141,7 @@
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
                 <span class="text-sm font-medium">{{ t('common.visit') }} {{ brands[0].name }}</span>
-                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+                <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </a>
@@ -168,9 +166,7 @@
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
                 <span class="text-sm font-medium">{{ t('common.visit') }} {{brands[1].name}}</span>
-                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+                <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </a>

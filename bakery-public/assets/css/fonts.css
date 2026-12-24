@@ -1,6 +1,11 @@
 /* Noto Sans Lao Font - Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
+/* Care icons (manual, product cards): Material Symbols Rounded, filled.
+   Only the glyphs listed in icon_names are downloaded (names must stay
+   alphabetical). Add a name here before using a new icon in AppIcon.vue. */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,1,0&icon_names=ac_unit,add,air,arrow_downward,arrow_forward,arrow_upward,back_hand,bakery_dining,cake,calendar_today,call,chat,check,chevron_left,chevron_right,close,device_thermostat,expand_more,first_page,hotel,inventory_2,kitchen,last_page,light_mode,local_cafe,location_on,mail,menu,microwave,newspaper,person,print,restaurant,room_service,schedule,search,timer,water_drop&display=block');
+
 /* Apply Noto Sans Lao as default for Lao text */
 body {
   font-family: 'Noto Sans Lao', sans-serif;

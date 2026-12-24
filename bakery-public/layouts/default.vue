@@ -74,20 +74,7 @@
               }"
             >
               Products
-              <svg
-                class="w-4 h-4 ml-1 transform transition-transform duration-200"
-                :class="{ 'rotate-180': isProductsDropdownOpen }"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M19 9l-7 7-7-7"
-                ></path>
-              </svg>
+              <AppIcon name="expand_more" class="text-base ml-1 transform transition-transform duration-200" :class="{ 'rotate-180': isProductsDropdownOpen }" />
             </button>
 
            
@@ -164,20 +151,7 @@
           :aria-expanded="isMobileMenuOpen"
           aria-label="Menu"
         >
-          <svg
-            class="w-6 h-6 transform transition-transform duration-200"
-            :class="{ 'rotate-90': isMobileMenuOpen }"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16"
-            ></path>
-          </svg>
+          <AppIcon name="menu" class="text-2xl transform transition-transform duration-200" :class="{ 'rotate-90': isMobileMenuOpen }" />
         </button>
       </nav>
 
@@ -316,19 +290,7 @@
               @click="performSearch"
               class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-red-800"
             >
-              <svg
-                class="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                ></path>
-              </svg>
+              <AppIcon name="search" class="text-xl" />
             </button>
           </div>
         </div>
@@ -501,19 +463,7 @@
         class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-11 h-11 sm:w-12 sm:h-12 bg-red-800 text-white rounded-full shadow-lg hover:bg-red-900 transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-red-800 focus:ring-offset-2"
         title="Scroll to top"
       >
-        <svg
-          class="w-6 h-6 mx-auto"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M5 15l7-7 7 7"
-          ></path>
-        </svg>
+        <AppIcon name="arrow_upward" class="text-2xl" />
       </button>
     </Transition>
   </div>

@@ -102,4 +102,12 @@ Photo hero like the other pages (`prop-image.jpeg` + red-950→red-900 gradient,
 
 ## Icons
 
-Material Design Icons (`@mdi/font@7.4.47`, pinned with SRI). Prefer the `-outline` variants in navigation and actions. Sizes: `text-lg` in buttons, `text-xl` in nav, `text-2xl` in tiles. Decorative icons get `aria-hidden="true"`. No emoji as icons.
+**One standard: Google Material Symbols Rounded, filled (FILL 1, weight 400), in brand red or the surrounding text colour.**
+
+- **Public site:** `<AppIcon name="…" />` (`bakery-public/components/AppIcon.vue`). Size with `text-*` (default 20px: `text-base` 16, `text-xl` 20, `text-2xl` 24, `text-[32px]`). Colour with `text-*` (brand red `text-red-800` on light backgrounds, white on red). Every name must be listed in the `icon_names` subset in `bakery-public/assets/css/fonts.css` (alphabetical), which keeps the font a few KB.
+- **Negatives:** `:slash="true"` draws the same diagonal stroke for every "avoid / cannot" (cannot reheat, keep airtight, avoid moisture, avoid sunlight). Set `--icon-bg` to the background colour behind the icon so the stroke has a clean gap.
+- **Care icons** (manual, product cards, quick view) come from `bakery-public/composables/useCareInfo.js`: microwave, timer, kitchen (fridge), ac_unit (cold), inventory_2 (box), air (airtight), cake (cake case), bakery_dining (bakery case), room_service (glass dome), water_drop, light_mode, device_thermostat, back_hand.
+- **UI icons:** chevron_left/right, expand_more, arrow_forward/upward/downward, first_page/last_page, add, close, menu, search, check, print, calendar_today, person, newspaper, call, mail, location_on, chat, schedule, hotel, local_cafe, restaurant.
+- **Not redrawn:** brand logos (WhatsApp, Facebook, TikTok, partner logos) and flags stay as their official images.
+- **Admin:** uses Material Design Icons (`@mdi/font@7.4.47`, same Material design language) via `<i class="mdi mdi-…">`; prefer the `-outline` variants in navigation. Moving the admin to Material Symbols is optional.
+- No hand-pasted `<svg>` icons and no emoji as icons. Decorative icons are `aria-hidden` (AppIcon does this); an icon-only button needs an `aria-label`.

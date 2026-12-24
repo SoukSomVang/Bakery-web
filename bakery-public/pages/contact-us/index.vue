@@ -18,9 +18,7 @@
               <!-- Phone -->
               <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
                 <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
-                  <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-                  </svg>
+                  <AppIcon name="call" class="text-2xl text-red-600" />
                 </div>
                 <div class="min-w-0">
                   <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ t('contact.phone') }}</h3>
@@ -31,10 +29,7 @@
               <!-- Email -->
               <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
                 <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
-                  <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-                  </svg>
+                  <AppIcon name="mail" class="text-2xl text-red-600" />
                 </div>
                 <div class="min-w-0">
                   <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ t('contact.email') }}</h3>
@@ -45,9 +40,7 @@
               <!-- Address -->
               <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
                 <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
-                  <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                  </svg>
+                  <AppIcon name="location_on" class="text-2xl text-red-600" />
                 </div>
                 <div class="min-w-0">
                   <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ t('aboutUs.bakeryHouse') }}</h3>
@@ -60,9 +53,7 @@
               <!-- Social Media -->
               <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
                 <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
-                  <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-3.22l-3.02 3.02a1 1 0 01-1.56-.8V15H5a2 2 0 01-2-2V5zm6 7a1 1 0 100-2 1 1 0 000 2zm-3 0a1 1 0 100-2 1 1 0 000 2zm6 0a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
-                  </svg>
+                  <AppIcon name="chat" class="text-2xl text-red-600" />
                 </div>
                 <div class="min-w-0">
                   <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ t('contact.followUs') }}</h3>
@@ -106,9 +97,7 @@
                 <!-- Address -->
                 <div class="flex items-start space-x-3">
                   <div class="bg-red-100 p-2 rounded-full mt-1">
-                    <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                    </svg>
+                    <AppIcon name="location_on" class="text-base text-red-600" />
                   </div>
                   <div>
                     <h4 class="font-semibold text-gray-800">{{ t('contact.address') }}</h4>
@@ -120,9 +109,7 @@
                 <!-- Business Hours -->
                 <!-- <div class="flex items-start space-x-3">
                   <div class="bg-red-100 p-2 rounded-full mt-1">
-                    <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-                    </svg>
+                    <AppIcon name="schedule" class="text-base text-red-600" />
                   </div>
                   <div>
                     <h4 class="font-semibold text-gray-800">Business Hours</h4>
@@ -139,9 +126,7 @@
               <div class="pt-4">
                 <a :href="LOCATION" target="_blank">
                   <button class="w-full bg-red-900 hover:bg-red-950 text-white px-6 py-3 rounded-md font-semibold transition-colors flex items-center justify-center space-x-2">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                    </svg>
+                    <AppIcon name="location_on" class="text-base" />
                     <span>{{ t('common.getDirections') }}</span>
                   </button>
                 </a>

@@ -11,15 +11,7 @@
         class="w-6 h-6 rounded-full object-cover border border-gray-200 flex-shrink-0"
       />
       <span class="text-sm font-medium text-gray-700">{{ selectedLocale.name }}</span>
-      <svg
-        class="w-4 h-4 text-gray-500 transition-transform ml-auto"
-        :class="{ 'rotate-180': isOpen }"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-      </svg>
+      <AppIcon name="expand_more" class="text-base text-gray-500 transition-transform ml-auto" :class="{ 'rotate-180': isOpen }" />
     </button>
 
     <!-- Dropdown Menu with Teleport -->
@@ -44,18 +36,7 @@
               class="w-6 h-6 rounded-full object-cover border border-gray-200 flex-shrink-0"
             />
             <span class="text-sm font-medium text-gray-700">{{ locale.name }}</span>
-            <svg
-              v-if="currentLocale.value === locale.code"
-              class="w-4 h-4 text-red-800 ml-auto flex-shrink-0"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                clip-rule="evenodd"
-              />
-            </svg>
+            <AppIcon name="check" v-if="currentLocale.value === locale.code" class="text-base text-red-800 ml-auto flex-shrink-0" />
           </button>
         </div>
       </Transition>

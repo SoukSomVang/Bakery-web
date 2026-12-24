@@ -20,33 +20,25 @@
               <div class="space-y-4 mb-8">
                 <div class="flex items-center space-x-3">
                   <div class="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center">
-                    <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                    </svg>
+                    <AppIcon name="check" class="text-base text-red-600" />
                   </div>
                   <span class="text-gray-700">{{ t('wholeBread.feature1') }}</span>
                 </div>
                 <div class="flex items-center space-x-3">
                   <div class="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center">
-                    <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                    </svg>
+                    <AppIcon name="check" class="text-base text-red-600" />
                   </div>
                   <span class="text-gray-700">{{ t('wholeBread.feature2') }}</span>
                 </div>
                 <div class="flex items-center space-x-3">
                   <div class="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center">
-                    <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                    </svg>
+                    <AppIcon name="check" class="text-base text-red-600" />
                   </div>
                   <span class="text-gray-700">{{ t('wholeBread.feature3') }}</span>
                 </div>
                 <div class="flex items-center space-x-3">
                   <div class="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center">
-                    <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                    </svg>
+                    <AppIcon name="check" class="text-base text-red-600" />
                   </div>
                   <span class="text-gray-700">{{ t('wholeBread.feature4') }}</span>
                 </div>
@@ -149,9 +141,7 @@
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
                 <span class="text-sm font-medium">{{ t('wholeBread.visit') }} {{ brands[0].name }}</span>
-                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+                <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </a>
@@ -176,9 +166,7 @@
               </h3>
               <div class="flex items-center justify-center text-red-600 group-hover:text-red-700 transition-colors">
                 <span class="text-sm font-medium">{{ t('wholeBread.visit') }} {{ brands[1].name }}</span>
-                <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+                <AppIcon name="chevron_right" class="text-base ml-2 transform group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </a>

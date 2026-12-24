@@ -39,18 +39,14 @@
         <!-- Meta Information -->
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:text-base text-gray-600">
           <div v-if="newsItem.publishedAt" class="flex items-center">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-            </svg>
+            <AppIcon name="calendar_today" class="text-xl mr-2" />
             <time :datetime="formatDate(newsItem.publishedAt)">
               {{ formatDate(newsItem.publishedAt) }}
             </time>
           </div>
 
           <div v-if="newsItem.author" class="flex items-center">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-            </svg>
+            <AppIcon name="person" class="text-xl mr-2" />
             <span>{{ newsItem.author }}</span>
           </div>
 
@@ -139,9 +135,7 @@
           @click="goBack"
           class="inline-flex items-center text-red-800 hover:text-red-900 font-semibold transition-colors"
         >
-          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
+          <AppIcon name="chevron_left" class="text-xl mr-2" />
           {{ t('news.backToNews') }}
         </button>
       </div>
@@ -164,9 +158,7 @@
             class="text-white hover:text-gray-300 transition-colors"
             :aria-label="t('news.backToNews')"
           >
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
+            <AppIcon name="close" class="text-[32px]" />
           </button>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
@@ -194,9 +186,7 @@
           @click="closeImageModal"
           class="absolute top-2 right-2 sm:-top-12 sm:right-0 p-1 rounded-full bg-black/50 sm:bg-transparent text-white hover:text-gray-300 transition-colors"
         >
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
+          <AppIcon name="close" class="text-[32px]" />
         </button>
         <img
           :src="selectedImage"

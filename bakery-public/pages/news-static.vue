@@ -11,9 +11,7 @@
         <!-- Meta Information -->
         <div class="flex flex-wrap items-center gap-4 text-gray-600">
           <div class="flex items-center">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-            </svg>
+            <AppIcon name="calendar_today" class="text-xl mr-2" />
             <time>January 2025</time>
           </div>
 
@@ -72,9 +70,7 @@ The grand opening is approaching quickly! We can't wait to welcome you to our ne
           @click="$router.push('/')"
           class="inline-flex items-center text-red-800 hover:text-red-900 font-semibold transition-colors"
         >
-          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
+          <AppIcon name="chevron_left" class="text-xl mr-2" />
           Back to Home
         </button>
       </div>

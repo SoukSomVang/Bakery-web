@@ -26,9 +26,7 @@
 
       <!-- No News State -->
       <div v-else-if="!newsItems || newsItems.length === 0" class="text-center py-12">
-        <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-        </svg>
+        <AppIcon name="newspaper" class="text-[64px] mx-auto text-gray-400 mb-4" />
         <p class="text-gray-500 text-lg">{{ t('news.noNews') }}</p>
       </div>
 
@@ -49,9 +47,7 @@
               class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
             />
             <div v-else class="w-full h-full flex items-center justify-center bg-gradient-to-br from-red-100 to-red-200">
-              <svg class="w-16 h-16 text-red-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-              </svg>
+              <AppIcon name="newspaper" class="text-[64px] text-red-300" />
             </div>
 
             <!-- Category Badge -->
@@ -77,17 +73,13 @@
             <!-- Meta Info -->
             <div class="flex items-center justify-between text-sm text-gray-500">
               <div v-if="news.publishedAt" class="flex items-center">
-                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
+                <AppIcon name="calendar_today" class="text-base mr-1" />
                 <span>{{ formatDate(news.publishedAt) }}</span>
               </div>
 
               <div class="flex items-center text-red-600 group-hover:text-red-700 font-medium">
                 <span class="mr-1">{{ t('news.readMore') }}</span>
-                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+                <AppIcon name="chevron_right" class="text-base transform group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </div>

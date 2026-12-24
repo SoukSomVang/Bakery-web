@@ -22,9 +22,7 @@
         <div class="flex flex-col gap-3 md:flex-row md:items-center">
           <label for="manual-search" class="sr-only">{{ t('catalog.search') }}</label>
           <div class="relative flex-1">
-            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-red-800/60" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" />
-            </svg>
+            <AppIcon name="search" class="pointer-events-none absolute left-3.5 top-1/2 text-xl -translate-y-1/2 text-red-800/60" />
             <input
               id="manual-search"
               v-model="searchQuery"
@@ -51,9 +49,7 @@
             class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-red-800 px-5 font-semibold text-white shadow-sm transition hover:bg-red-900"
             @click="printPage"
           >
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z" />
-            </svg>
+            <AppIcon name="print" class="text-xl" />
             {{ t('manual.print') }}
           </button>
         </div>
@@ -134,10 +130,10 @@
                     <span class="h-1.5 w-1.5 rounded-full bg-red-800" aria-hidden="true"></span>{{ t('manual.reheatTitle') }}
                   </dt>
                   <dd class="flex flex-1 flex-wrap items-center gap-2">
-                    <span class="chip" :class="reheat(item).ok ? 'chip-ok' : ''"><img :src="reheat(item).icon" alt="" class="h-5 w-5" />{{ reheat(item).label }}</span>
+                    <span class="chip" :class="reheat(item).ok ? 'chip-ok' : ''"><AppIcon :name="reheat(item).icon" :slash="reheat(item).slash" />{{ reheat(item).label }}</span>
                     <template v-if="reheat(item).ok">
                       <span v-if="reheat(item).temperature" class="chip">{{ reheat(item).temperature }}</span>
-                      <span class="chip"><img :src="careIcons.clock" alt="" class="h-5 w-5" />{{ reheat(item).time }}</span>
+                      <span class="chip"><AppIcon :name="careIcons.time" />{{ reheat(item).time }}</span>
                     </template>
                   </dd>
                 </div>
@@ -148,7 +144,7 @@
                     <span class="h-1.5 w-1.5 rounded-full bg-red-800" aria-hidden="true"></span>{{ t('manual.storageTitle') }}
                   </dt>
                   <dd class="flex flex-1 flex-wrap gap-2">
-                    <span v-for="s in storageOf(item)" :key="s.key" class="chip"><img :src="s.icon" alt="" class="h-5 w-5" />{{ s.label }}</span>
+                    <span v-for="s in storageOf(item)" :key="s.key" class="chip"><AppIcon :name="s.icon" :slash="s.slash" />{{ s.label }}</span>
                     <span v-if="!storageOf(item).length" class="text-gray-400">—</span>
                   </dd>
                 </div>
@@ -159,7 +155,7 @@
                     <span class="h-1.5 w-1.5 rounded-full bg-red-800" aria-hidden="true"></span>{{ t('manual.displayTitle') }}
                   </dt>
                   <dd class="flex flex-1 flex-wrap gap-2">
-                    <span v-for="d in displayOf(item)" :key="d.key" class="chip"><img :src="d.icon" alt="" class="h-5 w-5 rounded" />{{ d.label }}</span>
+                    <span v-for="d in displayOf(item)" :key="d.key" class="chip"><AppIcon :name="d.icon" :slash="d.slash" />{{ d.label }}</span>
                     <span v-if="!displayOf(item).length" class="text-gray-400">—</span>
                   </dd>
                 </div>
@@ -170,7 +166,7 @@
                     <span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>{{ t('manual.precautionsTitle') }}
                   </dt>
                   <dd class="flex flex-1 flex-wrap gap-2">
-                    <span v-for="p in precautionsOf(item)" :key="p.key" class="chip chip-warn"><img :src="p.icon" alt="" class="h-5 w-5" />{{ p.label }}</span>
+                    <span v-for="p in precautionsOf(item)" :key="p.key" class="chip chip-warn"><AppIcon :name="p.icon" :slash="p.slash" />{{ p.label }}</span>
                   </dd>
                 </div>
               </dl>
@@ -306,23 +302,35 @@ useHead({
 
 <style scoped>
 .chip {
+  --icon-bg: #f3f4f6;
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   border-radius: 9999px;
   background: #f3f4f6;
-  padding: 0.25rem 0.75rem 0.25rem 0.375rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
   font-size: 0.8125rem;
   line-height: 1.25rem;
   color: #1f2937;
 }
+.chip :deep(.app-icon) {
+  color: #991b1b;
+}
 .chip-ok {
+  --icon-bg: #f0fdf4;
   background: #f0fdf4;
   color: #15803d;
 }
+.chip-ok :deep(.app-icon) {
+  color: #15803d;
+}
 .chip-warn {
+  --icon-bg: #fffbeb;
   background: #fffbeb;
   color: #92400e;
+}
+.chip-warn :deep(.app-icon) {
+  color: #b45309;
 }
 
 @media print {
