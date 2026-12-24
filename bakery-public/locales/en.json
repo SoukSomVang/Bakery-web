@@ -215,13 +215,13 @@
     "keepsDays": "Keeps {n} days",
     "canReheat": "Can reheat",
     "keepCool": "Keep cool",
-    "order": "Order",
-    "orderWhatsapp": "Order on WhatsApp",
-    "orderMessage": "Hello BakeryHouse, I'd like to order: {name}",
     "showMore": "Show more",
     "showingCount": "Showing {shown} of {total}",
     "clear": "Clear search",
     "bakeryEyebrow": "Fresh every morning",
-    "cakeEyebrow": "Made for celebrations"
+    "cakeEyebrow": "Made for celebrations",
+    "details": "View details",
+    "close": "Close",
+    "fullCareGuide": "Full care guide"
   }
 }

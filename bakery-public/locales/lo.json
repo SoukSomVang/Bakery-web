@@ -215,13 +215,13 @@
     "keepsDays": "ເກັບໄດ້ {n} ມື້",
     "canReheat": "ອຸ່ນໄດ້",
     "keepCool": "ເກັບໄວ້ບ່ອນເຢັນ",
-    "order": "ສັ່ງ",
-    "orderWhatsapp": "ສັ່ງຜ່ານ WhatsApp",
-    "orderMessage": "ສະບາຍດີ BakeryHouse, ຂ້ອຍຢາກສັ່ງ: {name}",
     "showMore": "ເບິ່ງເພີ່ມເຕີມ",
     "showingCount": "ສະແດງ {shown} ຈາກ {total}",
     "clear": "ລ້າງການຄົ້ນຫາ",
     "bakeryEyebrow": "ອົບໃໝ່ທຸກເຊົ້າ",
-    "cakeEyebrow": "ສຳລັບທຸກໂອກາດພິເສດ"
+    "cakeEyebrow": "ສຳລັບທຸກໂອກາດພິເສດ",
+    "details": "ເບິ່ງລາຍລະອຽດ",
+    "close": "ປິດ",
+    "fullCareGuide": "ຄູ່ມືການເກັບຮັກສາ"
   }
 }

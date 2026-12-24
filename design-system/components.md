@@ -84,11 +84,15 @@ Pages that use `<AdminHeader>` get the same header; put their body in `max-w-7xl
 
 ## Product card (public)
 
-`rounded-2xl` white card, 1px gray ring, `shadow-sm` → lifts and `shadow-xl` on hover. Image `aspect-[4/3]`, `object-cover`, zooms 105% on hover, lazy-loaded with a local fallback. **New** badge (deep red pill) for items created in the last 30 days. Name (2 lines max, turns red on hover), description (2 lines). Fact chips (`bg-red-50 text-red-800`): "Keeps 7 days", "Can reheat", "Keep cool" from the item's care data. CTA: outlined deep-red **Order on WhatsApp** (prefilled message with the product name; "Order" on phones). 2 columns on phones, 3 on tablets, 4 on desktop.
+`rounded-3xl` white card with a warm red-tinted shadow (`rgba(127,29,29,…)`), lifts 4px on hover. Square photo (`aspect-square`, zooms 106% over 700ms), **New** pill (deep red, uppercase) for items under 30 days old, a round white "+" that slides in on hover. Name bold (turns red on hover), description 2 lines, then a hairline and up to three care highlights with the manual's icons (clock "Keeps 7 days", oven "Can reheat", fridge "Keep cool"). The whole card is one button that opens the quick view. **No ordering or prices** — the site does not sell online.
+
+**Quick view** — native `<dialog>` (focus trapped, Esc and backdrop close it, rises in 260ms, off for reduced motion): photo left / details right on desktop, stacked on phones; italic name, description, shelf-life tile (red-50) and reheat tile (green-50 when reheatable), storage chips, and a **Full care guide →** link to `/manual?q=<name>`.
+
+Section heading on catalog pages: red uppercase eyebrow, **bold italic** title (`text-3xl md:text-5xl`), 64×4px deep-red rule. "Show more" is an outlined pill (2px red border, fills red on hover).
 
 ## Manual (care guide) card
 
-One card per product: thumbnail, type eyebrow, name and a shelf-life tile (big number + "days" in `bg-red-50`). Rows **Reheat · After closing · Display · Take care**, each a list of icon chips (green = can reheat, amber = precautions, gray = methods). Labels stack above chips on phones. Type chips (pressed = filled red), search, sort (newest, A–Z, shortest shelf life), **Print** prints the full filtered list without header, footer or toolbar.
+Photo hero like the other pages (`prop-image.jpeg` + red-950→red-900 gradient, italic title, white rule); the toolbar card overlaps the hero. One `rounded-3xl` card per product led by a 176px photo banner with a dark bottom gradient, white type pill, red shelf-life tile (number + DAYS) and the product name in italic white. Rows **Reheat · After closing · Display · Take care**, each label with a small red (amber for precautions) dot; values are icon chips (green = can reheat, amber = precautions, gray = methods). Type chips show counts (pressed = filled red). `?q=` pre-fills the search. **Print** prints the full filtered list without header, footer or toolbar. Care labels and icons come from `composables/useCareInfo.js`, shared with the product quick view.
 
 ## Empty, loading, error
 
