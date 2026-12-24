@@ -186,7 +186,7 @@
             </div>
           </div>
           <div class="order-1 lg:order-2 flex justify-center">
-            <div class="relative max-w-[18rem] sm:max-w-xs lg:max-w-sm w-full">
+            <div class="relative max-w-[18rem] sm:max-w-xs w-full">
               <div
                 class="absolute inset-0 bg-gradient-to-r from-red-100 to-orange-100 rounded-2xl transform rotate-3 sm:rotate-6"
               ></div>

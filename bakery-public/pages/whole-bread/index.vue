@@ -87,7 +87,7 @@
 
           <!-- Product Image -->
           <div class="flex justify-center">
-            <div class="relative max-w-sm w-full">
+            <div class="relative max-w-[18rem] sm:max-w-xs w-full">
               <div class="absolute inset-0 bg-gradient-to-r from-red-100 to-orange-100 rounded-2xl transform rotate-3 sm:rotate-6"></div>
               <img
                 :src="wholeBreadImage"
@@ -133,19 +133,19 @@ onMounted(() => {
 
 // SEO
 useHead({
-  title: 'Whole Wheat Multigrain Bread - BakeryHouse | Nutritious & Delicious',
+  title: 'Mild Choice Soft Bread - BakeryHouse | A Better Choice, Every Day',
   meta: [
     {
       name: 'description',
-      content: 'Discover our signature whole wheat multigrain bread - packed with nutrition, made with premium ingredients, and baked fresh daily at BakeryHouse.'
+      content: 'Mild Choice Soft Bread from BakeryHouse: soft sliced bread, high in protein, no preservatives, baked fresh daily in Vientiane.'
     },
     {
       property: 'og:title',
-      content: 'Whole Wheat Multigrain Bread - Fresh & Nutritious'
+      content: 'Mild Choice Soft Bread - BakeryHouse'
     },
     {
       property: 'og:description',
-      content: 'Our signature multigrain bread combines wholesome wheat with ancient grains, seeds, and nuts. Rich in fiber, protein, and baked fresh daily.'
+      content: 'Soft sliced bread, high in protein, no preservatives. Mild Choice: a better choice, every day.'
     }
   ]
 })
