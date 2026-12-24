@@ -178,29 +178,38 @@
       </aside>
     </div>
 
-    <!-- Quick view -->
+    <!-- Quick view: bottom sheet on phones, centred two-column card from md up -->
     <dialog
       ref="dialogEl"
-      class="product-dialog m-auto w-[calc(100%-2rem)] max-w-3xl overflow-hidden rounded-3xl bg-white p-0 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+      class="product-dialog fixed inset-x-0 bottom-0 top-auto m-0 w-full max-w-none overflow-hidden rounded-t-3xl bg-white p-0 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm sm:inset-0 sm:m-auto sm:h-fit sm:w-[calc(100%-2rem)] sm:max-w-3xl sm:rounded-3xl"
       aria-labelledby="quickview-title"
       @click="onDialogClick"
-      @close="selected = null"
+      @close="onDialogClosed"
+      @cancel="onDialogClosed"
     >
-      <div v-if="selected" class="grid md:grid-cols-2">
-        <div class="relative aspect-[4/3] bg-red-50 md:aspect-auto md:h-full">
-          <img :src="imageOf(selected)" :alt="selected.name" class="h-full w-full object-cover" @error="onImageError" />
-          <span v-if="isNew(selected)" class="absolute left-4 top-4 rounded-full bg-red-800 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md">{{ t('catalog.newBadge') }}</span>
+      <div v-if="selected" class="relative flex max-h-[90dvh] flex-col md:grid md:max-h-[80vh] md:grid-cols-2">
+        <!-- Close: top-right of the sheet on phones (over the photo), top-right of the whole popup on larger screens -->
+        <button
+          type="button"
+          class="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-gray-800 shadow-md backdrop-blur transition hover:bg-white hover:text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-800 md:right-4 md:top-4 md:bg-gray-100 md:shadow-none md:hover:bg-red-50"
+          :aria-label="t('catalog.close')"
+          @click="closeDetails"
+        >
+          <AppIcon name="close" class="text-2xl" />
+        </button>
+        <!-- Photo -->
+        <div class="relative h-56 shrink-0 bg-red-50 sm:h-72 md:h-auto md:min-h-[420px]">
+          <img :src="imageOf(selected)" :alt="selected.name" class="absolute inset-0 h-full w-full object-cover" @error="onImageError" />
+          <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/30 to-transparent" aria-hidden="true"></div>
+          <span v-if="isNew(selected)" class="absolute left-3 top-4 rounded-full bg-red-800 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md">{{ t('catalog.newBadge') }}</span>
+          <!-- Grab handle hint on phones -->
+          <span class="absolute left-1/2 top-2 h-1.5 w-10 -translate-x-1/2 rounded-full bg-white/80 sm:hidden" aria-hidden="true"></span>
         </div>
-        <div class="flex max-h-[80vh] flex-col overflow-y-auto p-6 sm:p-8">
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-red-800">{{ eyebrow }}</p>
-              <h3 id="quickview-title" class="mt-1 text-2xl font-bold italic leading-tight text-gray-900">{{ selected.name }}</h3>
-            </div>
-            <button type="button" class="-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-900" :aria-label="t('catalog.close')" @click="closeDetails">
-              <AppIcon name="close" class="text-xl" />
-            </button>
-          </div>
+
+        <!-- Details: the only part that scrolls -->
+        <div class="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-red-800 md:pr-12">{{ eyebrow }}</p>
+          <h3 id="quickview-title" class="mt-1 text-2xl font-bold italic leading-tight text-gray-900 md:pr-12">{{ selected.name }}</h3>
           <p v-if="selected.description" class="mt-3 leading-relaxed text-gray-600">{{ selected.description }}</p>
 
           <dl class="mt-6 grid grid-cols-2 gap-3">
@@ -323,12 +332,52 @@ const isNew = (p) => {
 }
 
 // Quick view uses the native <dialog>: focus is trapped and Esc closes it.
+// The page behind is locked so only the popup scrolls.
+let scrollLocked = false
+let savedScrollY = 0
+// position:fixed on <body> is the lock that also works on iOS Safari, which
+// ignores overflow:hidden for touch scrolling. The scroll position is restored.
+const lockScroll = () => {
+  if (scrollLocked) return
+  savedScrollY = window.scrollY
+  const gap = window.innerWidth - document.documentElement.clientWidth
+  Object.assign(document.body.style, {
+    position: 'fixed',
+    top: `-${savedScrollY}px`,
+    left: '0',
+    right: '0',
+    width: '100%',
+    paddingRight: gap > 0 ? `${gap}px` : ''
+  })
+  scrollLocked = true
+}
+const unlockScroll = () => {
+  if (!scrollLocked) return
+  Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '', paddingRight: '' })
+  const html = document.documentElement
+  const prev = html.style.scrollBehavior
+  html.style.scrollBehavior = 'auto' // jump back instantly, no smooth scroll
+  window.scrollTo(0, savedScrollY)
+  html.style.scrollBehavior = prev
+  scrollLocked = false
+}
 const openDetails = async (product) => {
   selected.value = product
   await nextTick()
+  lockScroll()
   dialogEl.value?.showModal()
 }
-const closeDetails = () => dialogEl.value?.close()
+const onDialogClosed = () => {
+  unlockScroll()
+  selected.value = null
+}
+// Unlock here too: some browsers don't fire "close" when close() is called
+// from a click inside the dialog, which left the page frozen.
+const closeDetails = () => {
+  dialogEl.value?.close()
+  onDialogClosed()
+}
+onBeforeUnmount(unlockScroll)
 const onDialogClick = (e) => {
   if (e.target === dialogEl.value) closeDetails() // click on the backdrop
 }
