@@ -28,20 +28,35 @@ export const useAdminAuth = () => {
   const { auth, db } = useClientFirebase()
 
   // Role from adminUsers/{email}; the owner is always super admin.
+  // Returns { role } on success (role null = not an admin) or { error: true }
+  // when the lookup itself failed (offline, timeout), so a network blip is
+  // never mistaken for "no access".
   const loadRole = async (email) => {
     const key = (email || '').toLowerCase()
-    if (key === OWNER_EMAIL) return 'super_admin'
-    try {
-      const snap = await getDoc(doc(db, 'adminUsers', key))
-      const role = snap.exists() ? snap.data().role : null
-      return ROLES[role] ? role : null
-    } catch {
-      return null
+    if (key === OWNER_EMAIL) return { role: 'super_admin' }
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const snap = await getDoc(doc(db, 'adminUsers', key))
+        const role = snap.exists() ? snap.data().role : null
+        return { role: ROLES[role] ? role : null }
+      } catch (e) {
+        if (e?.code === 'permission-denied') return { role: null }
+        if (attempt === 1) return { error: true }
+      }
     }
   }
 
   const setUser = async (u) => {
-    user.value = u ? { uid: u.uid, email: u.email, role: await loadRole(u.email) } : null
+    if (!u) {
+      user.value = null
+      return
+    }
+    const { role = null, error = false } = await loadRole(u.email)
+    user.value = { uid: u.uid, email: u.email, role, roleError: error }
+  }
+
+  const refreshRole = async () => {
+    if (user.value) await setUser(auth.currentUser)
   }
 
   // Firebase restores the saved session asynchronously; wait for it once so a
@@ -61,6 +76,13 @@ export const useAdminAuth = () => {
   const login = async (email, password) => {
     const cred = await signInWithEmailAndPassword(auth, email, password)
     await setUser(cred.user)
+    if (user.value?.roleError) {
+      await signOut(auth)
+      user.value = null
+      const err = new Error('Role check failed')
+      err.code = 'admin/role-check-failed'
+      throw err
+    }
     if (!user.value?.role) {
       // A valid Firebase account without an admin role gets no access.
       await signOut(auth)
@@ -79,5 +101,5 @@ export const useAdminAuth = () => {
   const isSuperAdmin = computed(() => user.value?.role === 'super_admin')
   const can = (path) => canAccessPath(user.value?.role, path)
 
-  return { user, isSuperAdmin, can, waitForAuth, login, logout }
+  return { user, isSuperAdmin, can, waitForAuth, refreshRole, login, logout }
 }
