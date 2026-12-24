@@ -5,8 +5,11 @@ export default defineNuxtConfig({
   modules: ["@nuxtjs/tailwindcss", "@nuxtjs/sitemap"],
   css: [
     "~/assets/css/fonts.css",
+    "~/assets/css/transitions.css",
   ],
   app: {
+    // Smooth cross-fade between pages (styles in assets/css/transitions.css).
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: {
         lang: 'en-LA', // English in Laos
