@@ -46,9 +46,9 @@
     "legend": {
       "title": "Icon Legend",
       "reheat": {
-        "title": "Can Reheat:",
+        "title": "Reheating:",
         "canReheat": "Can reheat",
-        "cannotReheat": "Cannot reheat",
+        "cannotReheat": "Do not reheat",
         "reheatTime": "Reheat time"
       },
       "storage": {
@@ -77,7 +77,7 @@
       "showing": "Showing {start}-{end} of {total} items",
       "itemsPerPage": "Items per page:"
     },
-    "intro": "How to store, reheat and display every product. Use it at the counter and when closing the shop.",
+    "intro": "How to store, reheat, and display every product. Use this guide at the counter and during closing.",
     "print": "Print",
     "days": "days",
     "minutes": "min",
@@ -86,7 +86,7 @@
     "reheatTitle": "Reheat",
     "storageTitle": "After closing",
     "displayTitle": "Display",
-    "precautionsTitle": "Take care"
+    "precautionsTitle": "Care notes"
   },
   "products": {
     "cakes": "Cakes",
@@ -95,10 +95,10 @@
     "cookies": "Cookies",
     "bakery": "Bakery",
     "allProducts": "All Bakery",
-    "freshBaked": "Fresh baked daily with the finest ingredients",
+    "freshBaked": "Freshly baked daily with the finest ingredients",
     "searchPlaceholder": "Search bakery...",
     "perPage": "Items per page",
-    "ourBakery": "Our bakery",
+    "ourBakery": "Our Bakery",
     "noProductsFound": "No products found matching your search.",
     "adjustSearch": "Try adjusting your search terms or filters.",
     "noProductsAvailable": "No products available at the moment.",
@@ -108,8 +108,8 @@
     "showing": "Showing"
   },
   "cakes": {
-    "title": "Our cakes",
-    "subtitle": "Fresh baked daily with the finest ingredients",
+    "title": "Our Cakes",
+    "subtitle": "Freshly baked daily with the finest ingredients",
     "allCakes": "All Cakes",
     "searchPlaceholder": "Search cakes...",
     "showingCakes": "Showing {start}-{end} of {total} cakes",
@@ -119,24 +119,24 @@
     "checkBackLater": "Check back later for new cake varieties."
   },
   "footer": {
-    "copyright": "© 2024 BakeryHouse. All rights reserved.",
+    "copyright": "© 2026 BakeryHouse. All rights reserved.",
     "followUs": "Follow Us",
     "explore": "Explore",
     "products": "Products",
-    "getInTouch": "Get in touch",
+    "getInTouch": "Get in Touch",
     "allBakeries": "All Bakeries",
     "contactForm": "Contact Form",
-    "aboutUsTitle": "About us",
-    "aboutUsDesc": "We are a team of passionate people whose goal is to improve everyone's life through disruptive products. We build great products to solve your business problems.",
-    "aboutUsDesc2": "Our products are designed for small to medium size companies willing to optimize their performance.",
-    "serviceSince": "Service Since"
+    "aboutUsTitle": "About Us",
+    "aboutUsDesc": "BakeryHouse is a Lao bakery brand committed to crafting fresh, reliable breads, cakes, and pastries for everyday enjoyment.",
+    "aboutUsDesc2": "We also partner with cafés, shops, and businesses across Laos with consistent, quality-focused baking.",
+    "serviceSince": "Serving Since"
   },
   "news": {
     "title": "Latest News & Updates",
-    "subtitle": "Stay updated with our latest announcements and stories",
+    "subtitle": "Stay up to date with our latest announcements and stories",
     "newsSection": "News",
     "home": "Home",
-    "noNews": "No news articles available at the moment",
+    "noNews": "No news articles available at the moment.",
     "readMore": "Read More",
     "backToNews": "Back to News",
     "backToHome": "Back to Home",
@@ -150,36 +150,36 @@
     "next": "Next news"
   },
   "home": {
-    "discoverUs": "Discover us",
+    "discoverUs": "Discover Us",
     "whyChoose": "Why Choose BakeryHouse",
-    "commitment": "Our commitment to excellence is reflected in every aspect of our baking process",
+    "commitment": "Our commitment to excellence is reflected in every step of our baking process.",
     "premiumIngredients": "Premium Ingredients",
-    "premiumDesc": "Using the finest raw materials to create exceptional baked goods that exceed expectations.",
+    "premiumDesc": "Using carefully selected ingredients to craft baked goods that exceed expectations.",
     "continuousInnovation": "Continuous Innovation",
-    "innovationDesc": "Constantly developing new products that fulfill the nutritional needs of our community.",
+    "innovationDesc": "Developing new recipes that fit the evolving tastes and needs of our community.",
     "advancedTechnology": "Advanced Technology",
-    "technologyDesc": "Implementing cutting-edge manufacturing technologies for consistent quality improvement.",
+    "technologyDesc": "Applying modern production equipment for consistent quality from batch to batch.",
     "safetyFreshness": "Safety & Freshness",
-    "safetyDesc": "Maintaining the highest standards of freshness and cleanliness to deliver the best to our customers.",
+    "safetyDesc": "Upholding strict hygiene and freshness standards in every loaf and pastry we serve.",
     "allBakery": "ALL BAKERY",
     "ourCustomers": "Our Customers",
     "wholeBreadSection": {
       "featuredProduct": "Featured Product",
       "title": "Mild Choice Soft Bread",
-      "description": "We wanted to create a bread that feels soft from the very first touch all the way through to every bite — soft crust and soft crumb alike. So we researched new recipes and refined many of them to suit our customers, achieving that perfectly balanced softness in both crust and crumb. The result is Mild Choice Soft Bread.",
-      "viewWholeBread": "View Detail"
+      "description": "We set out to bake a loaf that feels soft from the first touch to the last bite—tender crust and soft crumb in balance. After testing and refining many recipes for our customers, that effort became Mild Choice Soft Bread.",
+      "viewWholeBread": "View Details"
     }
   },
   "aboutUs": {
-    "serviceSince": "Service Since",
+    "serviceSince": "Serving Since",
     "bakeryHouse": "BakeryHouse",
     "contactUs": "Contact Us",
     "ourStory": "Our Story",
-    "storyContent": "BakeryHouse was founded on the basis of commitment and vision to provide Laos with its own Lao bakery brand. With the intention to participate in competition and participate in the bread market both inside and outside Laos, in addition, our company has production plant standards approved by FDA (Food and Drug Administration) to build confidence for all types of consumers, all ages. Furthermore, BakeryHouse also cooperates with GMP organization to upgrade BakeryHouse's bread production plant to an international level."
+    "storyContent": "BakeryHouse was founded with a vision to give Laos a proud, homegrown bakery brand capable of competing both at home and abroad. Our production facility meets FDA-approved standards to inspire confidence across all ages, and we work alongside GMP guidance to elevate our bread manufacturing to international levels."
   },
   "contact": {
     "contactInformation": "Contact Information",
-    "readyToServe": "Ready to satisfy your cravings? Reach out to us through any of the following ways:",
+    "readyToServe": "Ready to satisfy your cravings? Reach out to us in any of the following ways:",
     "phone": "Phone",
     "email": "Email",
     "followUs": "Follow Us",
@@ -191,13 +191,13 @@
   "wholeBread": {
     "featuredProduct": "Featured Product",
     "title": "Mild Choice Soft Bread",
-    "description": "Mild Choice Soft Bread is made with our care, leaving a memorable impression every time our customers enjoy it.",
+    "description": "Baked with care to leave a lasting impression in every bite.",
     "feature1": "Baked Fresh Daily",
     "feature2": "No Preservatives",
     "feature3": "Guaranteed Softness",
     "feature4": "Rich in Fiber & Protein",
     "backgroundTitle": "Our Story",
-    "backgroundText": "We wanted to create a bread that feels soft from the very first touch all the way through to every bite — soft crust and soft crumb alike. So we researched new recipes and refined many of them to suit our customers, achieving that perfectly balanced softness in both crust and crumb. The result is Mild Choice Soft Bread.",
+    "backgroundText": "We set out to bake a loaf that feels soft from the first touch to the last bite—tender crust and soft crumb in balance. After testing and refining many recipes for our customers, that effort became Mild Choice Soft Bread.",
     "nutritionTitle": "Nutrition Facts (per slice)",
     "calories": "Calories:",
     "protein": "Protein:",
@@ -225,9 +225,9 @@
     "details": "View details",
     "close": "Close",
     "fullCareGuide": "Full care guide",
-    "showcaseNote": "A look at what we bake. Products are for display — visit one of our shops to taste them.",
-    "visitTitle": "Come taste them in person",
-    "visitText": "Everything here is baked fresh and served at our shops in Vientiane. Ask our team about today's selection.",
+    "showcaseNote": "A look at our daily lineup. Items shown are for display—visit one of our shops to taste today's batch.",
+    "visitTitle": "Taste them in person",
+    "visitText": "Everything is baked fresh and served at our shops in Vientiane. Ask our team about today's selection.",
     "findShop": "Find our shops"
   },
   "customers": {
