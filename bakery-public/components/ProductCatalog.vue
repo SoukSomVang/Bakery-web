@@ -97,7 +97,7 @@
                 <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
                 <span
                   v-if="isNew(product)"
-                  class="absolute left-3 top-3 rounded-full bg-red-800 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md"
+                  class="absolute left-3 top-3 rounded-full bg-red-800 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md"
                 >{{ t('catalog.newBadge') }}</span>
                 <span class="pointer-events-none absolute bottom-3 right-3 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white text-red-800 opacity-0 shadow-md transition duration-300 group-hover:translate-y-0 group-hover:opacity-100" aria-hidden="true">
                   <AppIcon name="add" class="text-base" />
@@ -111,7 +111,7 @@
                 <p v-if="product.description" class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-gray-500 sm:text-sm">{{ product.description }}</p>
 
                 <ul v-if="highlights(product).length" class="mt-auto flex flex-wrap gap-x-3 gap-y-1.5 border-t border-gray-100 pt-3 sm:pt-4">
-                  <li v-for="h in highlights(product)" :key="h.key" class="flex items-center gap-1.5 text-[11px] font-medium text-gray-600 sm:text-xs">
+                  <li v-for="h in highlights(product)" :key="h.key" class="flex items-center gap-1.5 text-xs font-medium text-gray-600 sm:text-xs">
                     <AppIcon :name="h.icon" :slash="h.slash" class="text-base text-red-800" />
                     {{ h.label }}
                   </li>
@@ -145,7 +145,7 @@
       <div v-if="selected" class="grid md:grid-cols-2">
         <div class="relative aspect-[4/3] bg-red-50 md:aspect-auto md:h-full">
           <img :src="imageOf(selected)" :alt="selected.name" class="h-full w-full object-cover" @error="onImageError" />
-          <span v-if="isNew(selected)" class="absolute left-4 top-4 rounded-full bg-red-800 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md">{{ t('catalog.newBadge') }}</span>
+          <span v-if="isNew(selected)" class="absolute left-4 top-4 rounded-full bg-red-800 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md">{{ t('catalog.newBadge') }}</span>
         </div>
         <div class="flex max-h-[80vh] flex-col overflow-y-auto p-6 sm:p-8">
           <div class="flex items-start justify-between gap-4">

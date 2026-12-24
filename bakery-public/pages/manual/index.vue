@@ -113,12 +113,12 @@
                   @error="handleImageError"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
-                <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-red-800 shadow-sm backdrop-blur">
+                <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-800 shadow-sm backdrop-blur">
                   {{ capitalizeFirst(item.type) }}
                 </span>
                 <div class="absolute right-4 top-4 rounded-2xl bg-red-800 px-3 py-2 text-center text-white shadow-lg" :title="t('manual.shelfLifeLabel')">
                   <div class="text-2xl font-bold leading-none tabular-nums">{{ shelfLife(item) || 7 }}</div>
-                  <div class="mt-0.5 text-[10px] font-semibold uppercase tracking-wide">{{ t('manual.days') }}</div>
+                  <div class="mt-0.5 text-xs font-semibold uppercase tracking-wide">{{ t('manual.days') }}</div>
                 </div>
                 <h2 class="absolute inset-x-4 bottom-3 text-xl font-bold italic leading-snug text-white drop-shadow">{{ item.name }}</h2>
               </div>

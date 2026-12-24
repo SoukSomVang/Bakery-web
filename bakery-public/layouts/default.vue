@@ -135,12 +135,11 @@
           <LanguageSwitcher />
 
           <!-- Contact Us Button -->
-          <NuxtLink to="/contact-us" class="hidden xl:block">
-            <button
-              class="bg-red-800 text-white px-6 py-2 rounded-md hover:bg-red-900 transition-colors whitespace-nowrap"
-            >
-              {{ t('nav.contactUs') }}
-            </button>
+          <NuxtLink
+            to="/contact-us"
+            class="hidden xl:inline-flex items-center min-h-[40px] bg-red-800 text-white px-6 rounded-md hover:bg-red-900 transition-colors whitespace-nowrap"
+          >
+            {{ t('nav.contactUs') }}
           </NuxtLink>
         </div>
 
@@ -219,12 +218,11 @@
 
           <!-- Contact Us Button for Mobile -->
           <div class="py-2 border-t border-gray-200">
-            <NuxtLink to="/contact-us" class="block">
-              <button
-                class="w-full bg-red-800 text-white px-6 py-2 rounded-md hover:bg-red-900 transition-colors"
-              >
-                {{ t('nav.contactUs') }}
-              </button>
+            <NuxtLink
+              to="/contact-us"
+              class="flex w-full min-h-[44px] items-center justify-center bg-red-800 text-white px-6 rounded-md hover:bg-red-900 transition-colors"
+            >
+              {{ t('nav.contactUs') }}
             </NuxtLink>
           </div>
           <!-- <div class="py-2">

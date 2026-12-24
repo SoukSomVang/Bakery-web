@@ -1,1 +1,4 @@
+# Deep links to client-rendered routes get the SPA shell with status 200.
+# Cloudflare ignores "/* /index.html 200" (it loops), so name the routes.
+/news/*  /200.html  200
 /*  /index.html 200

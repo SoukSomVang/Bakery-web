@@ -133,7 +133,7 @@
       <div class="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-gray-200">
         <button
           @click="goBack"
-          class="inline-flex items-center text-red-800 hover:text-red-900 font-semibold transition-colors"
+          class="inline-flex min-h-[44px] items-center text-red-800 hover:text-red-900 font-semibold transition-colors"
         >
           <AppIcon name="chevron_left" class="text-xl mr-2" />
           {{ t('news.backToNews') }}

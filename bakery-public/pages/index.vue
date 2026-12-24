@@ -356,7 +356,7 @@
         <div v-if="!newsLoading && latestNews.length > 0" class="text-center mt-10">
           <NuxtLink
             to="/news"
-            class="inline-flex items-center text-red-700 hover:text-red-900 font-semibold text-lg transition-colors"
+            class="inline-flex min-h-[44px] items-center px-2 text-red-700 hover:text-red-900 font-semibold text-lg transition-colors"
           >
             <span>{{ t('news.allNews') }}</span>
             <AppIcon name="arrow_forward" class="text-xl ml-2" />

@@ -33,7 +33,7 @@
                 </div>
                 <div class="min-w-0">
                   <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ t('contact.email') }}</h3>
-                  <a href="mailto:bakeryhouse@gmail.com" class="text-gray-600 hover:text-red-700 break-all">bakeryhouse@gmail.com</a>
+                  <a href="mailto:bakeryhouse@gmail.com" class="inline-block py-2 text-gray-600 hover:text-red-700 break-all">bakeryhouse@gmail.com</a>
                 </div>
               </div>
 
@@ -124,11 +124,9 @@
 
               <!-- Get Directions Button -->
               <div class="pt-4">
-                <a :href="LOCATION" target="_blank">
-                  <button class="w-full bg-red-900 hover:bg-red-950 text-white px-6 py-3 rounded-md font-semibold transition-colors flex items-center justify-center space-x-2">
-                    <AppIcon name="location_on" class="text-base" />
-                    <span>{{ t('common.getDirections') }}</span>
-                  </button>
+                <a :href="LOCATION" target="_blank" rel="noopener" class="w-full min-h-[48px] bg-red-900 hover:bg-red-950 text-white px-6 py-3 rounded-md font-semibold transition-colors flex items-center justify-center space-x-2">
+                  <AppIcon name="location_on" class="text-base" />
+                  <span>{{ t('common.getDirections') }}</span>
                 </a>
               </div>
             </div>

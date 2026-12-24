@@ -19,8 +19,8 @@
             <!-- Left Content -->
             <div class="space-y-6 order-2 lg:order-1 text-center lg:text-left">
               <div
-                class="border-l-4 border-white lg:pl-8 pl-4 animate-fade-in-up"
-                style="animation-delay: 0.4s"
+                class="lg:border-l-4 border-white lg:pl-8 animate-fade-in-up"
+                style="animation-delay: 0.05s"
               >
                 <h2
                   class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 leading-tight text-white"
@@ -33,8 +33,8 @@
               </div>
 
               <div
-                class="border-l-4 border-white lg:pl-8 pl-4 animate-fade-in-up"
-                style="animation-delay: 0.6s"
+                class="lg:border-l-4 border-white lg:pl-8 animate-fade-in-up"
+                style="animation-delay: 0.15s"
               >
                 <h3
                   class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-200"
@@ -44,20 +44,21 @@
               </div>
 
               <div
-                class="pl-4 lg:pl-8 animate-fade-in-up"
-                style="animation-delay: 0.8s"
+                class="lg:pl-8 animate-fade-in-up"
+                style="animation-delay: 0.25s"
               >
-                <button
-                  class="bg-red-900 hover:bg-red-950 text-white px-6 md:px-10 py-3 md:py-4 rounded-md font-semibold transition-colors w-full sm:w-auto"
+                <NuxtLink
+                  to="/contact-us"
+                  class="inline-flex min-h-[48px] items-center justify-center bg-red-900 hover:bg-red-950 text-white px-6 md:px-10 py-3 md:py-4 rounded-md font-semibold transition-colors w-full sm:w-auto"
                 >
                   {{ t('aboutUs.contactUs') }}
-                </button>
+                </NuxtLink>
               </div>
             </div>
 
             <!-- Right Content - Stylized Logo -->
             <div class="flex justify-center lg:justify-end order-1 lg:order-2">
-              <div class="animate-fade-in-right" style="animation-delay: 0.8s">
+              <div class="animate-fade-in-right" style="animation-delay: 0.1s">
                 <img
                   :src="Logo"
                   alt="logo"
@@ -260,12 +261,20 @@ useHead({
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
+  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   opacity: 0;
 }
 
 .animate-fade-in-right {
-  animation: fadeInRight 0.8s ease-out forwards;
+  animation: fadeInRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-fade-in-right {
+    animation: none;
+    opacity: 1;
+  }
 }
 </style>
