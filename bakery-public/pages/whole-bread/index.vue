@@ -118,7 +118,7 @@
 </template>
 
 <script setup>
-import wholeBreadImage from "@/assets/images/whole-bread.png";
+import wholeBreadImage from "@/assets/images/mild-choice.webp";
 
 const { t } = useTranslation();
 

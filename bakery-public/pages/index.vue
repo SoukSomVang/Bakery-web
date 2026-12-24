@@ -317,7 +317,7 @@ import { useRouter } from "vue-router";
 import backgroundImg from "@/assets/images/background.jpeg";
 import propImage from "@/assets/images/prop-image2.jpg";
 import productSectionImage from "@/assets/images/prop-image.jpeg";
-import wholeBreadImage from "@/assets/images/whole-bread.png";
+import wholeBreadImage from "@/assets/images/mild-choice.webp";
 
 const router = useRouter();
 const { t, currentLocale } = useTranslation();
