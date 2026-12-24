@@ -234,6 +234,8 @@
   "customers": {
     "eyebrow": "Trusted by",
     "previous": "Previous customers",
-    "next": "Next customers"
+    "next": "Next customers",
+    "subtitle": "Cafés and businesses that serve BakeryHouse products",
+    "visitWebsite": "Visit website"
   }
 }

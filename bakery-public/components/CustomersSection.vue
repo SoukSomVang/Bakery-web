@@ -1,18 +1,19 @@
 <template>
+  <!-- Same look as the home "Latest News & Updates" section: heading, card size,
+       full-width image, left-aligned text and a red action link. -->
   <section class="bg-gray-50 py-12 md:py-16" :aria-labelledby="headingId">
-    <div class="mx-auto max-w-[1200px] px-4">
-      <header class="mb-8 text-center md:mb-12">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-red-800">{{ t('customers.eyebrow') }}</p>
-        <h2 :id="headingId" class="mt-2 text-3xl font-bold italic text-gray-900 md:text-4xl">{{ title }}</h2>
-        <span class="mx-auto mt-4 block h-1 w-16 rounded-full bg-red-800" aria-hidden="true"></span>
-      </header>
+    <div class="container mx-auto px-4">
+      <div class="mb-8 text-center md:mb-12">
+        <h2 :id="headingId" class="mb-4 text-3xl font-bold text-gray-800 md:text-4xl">{{ title }}</h2>
+        <p class="text-lg text-gray-600">{{ t('customers.subtitle') }}</p>
+      </div>
 
       <AppCarousel
         :items="customers"
         :label="title"
         :prev-label="t('customers.previous')"
         :next-label="t('customers.next')"
-        item-class="basis-[calc(50%-8px)] sm:basis-[calc(33.333%-16px)] lg:basis-[calc(25%-18px)]"
+        class="mx-auto max-w-6xl"
       >
         <template #default="{ item }">
           <component
@@ -20,23 +21,25 @@
             :href="item.link || undefined"
             :target="item.link ? '_blank' : undefined"
             :rel="item.link ? 'noopener noreferrer' : undefined"
-            class="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(127,29,29,0.06),0_8px_24px_-12px_rgba(127,29,29,0.18)] ring-1 ring-red-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-16px_rgba(127,29,29,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-red-800"
+            class="group flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-red-800"
           >
-            <!-- Same box for every logo: fixed ratio, logo fitted inside (never cropped) -->
-            <div class="relative aspect-[4/3] w-full overflow-hidden border-b border-gray-100 bg-white">
+            <div class="relative h-44 overflow-hidden bg-gray-100 sm:h-52">
               <img
                 :src="item.logoUrl"
                 :alt="item.name"
                 loading="lazy"
-                class="absolute inset-0 h-full w-full object-contain p-4 transition duration-500 group-hover:scale-105 sm:p-6"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
               />
             </div>
-            <!-- Same text block height on every card -->
-            <div class="flex h-[76px] flex-col items-center justify-center px-3 text-center sm:h-[88px] sm:px-5">
-              <h3 class="w-full truncate text-base font-bold text-gray-900 transition-colors group-hover:text-red-800 sm:text-lg" :title="item.name">{{ item.name }}</h3>
-              <span class="mt-1 inline-flex items-center text-xs font-semibold text-red-700 sm:text-sm" :class="{ invisible: !item.link }">
-                {{ t('common.visit') }}
-                <AppIcon name="chevron_right" class="ml-0.5 text-base transition-transform group-hover:translate-x-0.5" />
+            <div class="flex flex-1 flex-col p-4 sm:p-6">
+              <h3 class="mb-1 line-clamp-1 text-lg font-bold text-gray-800 sm:mb-2 sm:text-xl">{{ item.name }}</h3>
+              <p v-if="hostOf(item.link)" class="mb-3 truncate text-sm text-gray-500 sm:mb-4">{{ hostOf(item.link) }}</p>
+              <span
+                v-if="item.link"
+                class="mt-auto inline-flex items-center text-sm font-semibold text-red-600 transition-colors group-hover:text-red-700 sm:text-base"
+              >
+                {{ t('customers.visitWebsite') }}
+                <AppIcon name="chevron_right" class="ml-1 text-lg transition-transform group-hover:translate-x-0.5 sm:ml-2 sm:text-xl" />
               </span>
             </div>
           </component>
@@ -56,5 +59,15 @@ const { t } = useTranslation()
 const { customers, load } = useCustomers()
 const headingId = useId()
 const title = computed(() => props.title || t('home.ourCustomers'))
+
+// "treekoff.coffee" / "facebook.com" under the name, like the date on news cards.
+const hostOf = (url) => {
+  try {
+    return url ? new URL(url).hostname.replace(/^www\./, '') : ''
+  } catch {
+    return ''
+  }
+}
+
 onMounted(load)
 </script>
