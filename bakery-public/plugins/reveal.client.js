@@ -1,58 +1,160 @@
-// Gently reveals page sections and grid cards as they scroll into view.
-// Skipped entirely when the visitor prefers reduced motion. Content loaded
-// later (Firestore lists) is picked up by a MutationObserver.
+// Entrance motion for every page section (styles in assets/css/transitions.css).
+//
+// - Each top-level block of a page cascades its own content in (headings,
+//   text, images, buttons) the first time it comes into view. The first section
+//   on a page plays straight away, so the top of every page animates on open.
+// - Cards in a card grid (3+ items) stagger in row by row as they scroll in.
+// - Content that arrives later (Firestore lists) is picked up by a
+//   MutationObserver and animates in the same way.
+// - Only opacity and the `translate` property change: never `transform`, so
+//   Tailwind positioning (-translate-x-1/2 etc.) and hover effects keep working,
+//   and hidden items keep their space (no layout jump).
+// - Skipped entirely when the visitor prefers reduced motion.
 export default defineNuxtPlugin((nuxtApp) => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   if (!('IntersectionObserver' in window)) return
 
-  const SELECTOR = 'main section:not(:first-of-type):not(.scroll-section), main .grid > *'
+  const ITEM = 'h1, h2, h3, h4, p, img, a, button, form, ul, ol, dl, blockquote, iframe, [data-reveal]'
+  const SKIP = '[role="dialog"], .fixed, [aria-hidden="true"], .sr-only, [data-no-reveal]'
+  const STEP = 70 // ms between items in a cascade
+  const MAX_STEPS = 7
 
-  const io = new IntersectionObserver(
+  const isCardGrid = (el) => el?.classList?.contains('grid') && el.children.length >= 3
+  const inCardGrid = (el) => {
+    for (let n = el; n && !n.dataset.sectionState; n = n.parentElement) {
+      if (isCardGrid(n.parentElement)) return true
+    }
+    return false
+  }
+
+  // Play the entrance, then hand the element back to its own styles so its
+  // hover transitions and opacity classes work exactly as before.
+  const show = (el) => {
+    if (el.classList.contains('is-visible')) return
+    el.classList.add('is-visible')
+    const delay = parseInt(el.style.getPropertyValue('--reveal-delay'), 10) || 0
+    setTimeout(() => {
+      el.classList.remove('reveal', 'is-visible')
+      el.style.removeProperty('--reveal-delay')
+    }, delay + 700)
+  }
+
+  // ----- Sections: cascade their content in -----
+  const sectionItems = (section) => {
+    const picked = []
+    section.querySelectorAll(ITEM).forEach((el) => {
+      if (el.dataset.reveal === 'done') return
+      if (el.closest(SKIP)) return
+      if (inCardGrid(el)) return
+      // Keep only the outermost match (an <a> card, not the <img> inside it).
+      if (picked.some((p) => p.contains(el))) return
+      picked.push(el)
+    })
+    return picked
+  }
+
+  const prepSection = (section) => {
+    const items = sectionItems(section)
+    items.forEach((el, i) => {
+      el.dataset.reveal = 'done'
+      el.style.setProperty('--reveal-delay', `${Math.min(i, MAX_STEPS) * STEP}ms`)
+      el.classList.add('reveal')
+    })
+    return items
+  }
+
+  const sectionIO = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const section = entry.target
+        section.dataset.sectionState = 'shown'
+        section.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+          if (!inCardGrid(el)) show(el)
+        })
+        sectionIO.unobserve(section)
+      }
+    },
+    { rootMargin: '0px 0px -10% 0px', threshold: 0 }
+  )
+
+  // ----- Card grids: stagger each card as it scrolls in -----
+  const cardIO = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          io.unobserve(entry.target)
+          show(entry.target)
+          cardIO.unobserve(entry.target)
         }
       }
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
   )
 
-  const scan = () => {
-    document.querySelectorAll(SELECTOR).forEach((el) => {
-      if (el.dataset.revealed) return
-      el.dataset.revealed = '1'
-      // Home-page sections run their own scroll animation (.scroll-section).
-      if (el.closest('.scroll-section')) return
-      // Stagger cards in the same row a little (max 4 steps).
-      const parent = el.parentElement
-      if (parent?.classList.contains('grid')) {
-        const index = Array.prototype.indexOf.call(parent.children, el)
-        el.style.setProperty('--reveal-delay', `${(index % 4) * 70}ms`)
-      }
-      el.classList.add('reveal')
-      io.observe(el)
+  const prepCards = (root) => {
+    root.querySelectorAll('.grid > *').forEach((card) => {
+      if (card.dataset.reveal === 'done') return
+      if (!isCardGrid(card.parentElement)) return
+      if (card.closest(SKIP)) return
+      card.dataset.reveal = 'done'
+      const index = Array.prototype.indexOf.call(card.parentElement.children, card)
+      card.style.setProperty('--reveal-delay', `${(index % 4) * STEP}ms`)
+      card.classList.add('reveal')
+      cardIO.observe(card)
     })
   }
 
-  // Safety net: after an instant jump (Back button, anchor link) items can be
-  // scrolled past without ever intersecting; reveal anything above the fold.
-  const catchUp = () => {
-    document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight) {
-        el.classList.add('is-visible')
-        io.unobserve(el)
+  // A "section" is each top-level block of the page: the direct children of
+  // the page's root element (a <section>, <article> or plain container).
+  const topSections = (main) => {
+    const out = []
+    for (const root of main.children) {
+      for (const block of root.children) {
+        if (['SCRIPT', 'STYLE', 'TEMPLATE'].includes(block.tagName)) continue
+        if (block.matches(SKIP)) continue
+        out.push(block)
+      }
+    }
+    return out
+  }
+
+  const scan = () => {
+    const main = document.querySelector('main')
+    if (!main) return
+    topSections(main).forEach((section) => {
+      const state = section.dataset.sectionState
+      if (!state) section.dataset.sectionState = 'waiting'
+      const items = prepSection(section)
+      if (!state) {
+        sectionIO.observe(section)
+      } else if (state === 'shown' && items.length) {
+        // New content inside a section that is already on screen.
+        requestAnimationFrame(() => requestAnimationFrame(() => items.forEach(show)))
       }
     })
-    // Same safety net for the home page's own .scroll-section animation.
-    document.querySelectorAll('.scroll-section.opacity-0').forEach((el) => {
+    prepCards(main)
+  }
+
+  // Safety net: after an instant jump (Back button, anchor link) things can be
+  // scrolled past without ever intersecting; show anything above the fold.
+  const catchUp = () => {
+    document.querySelectorAll('main [data-section-state="waiting"]').forEach((s) => {
+      if (s.getBoundingClientRect().top < window.innerHeight) {
+        s.dataset.sectionState = 'shown'
+        s.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+          if (!inCardGrid(el)) show(el)
+        })
+        sectionIO.unobserve(s)
+      }
+    })
+    document.querySelectorAll('main .grid > .reveal:not(.is-visible)').forEach((el) => {
       if (el.getBoundingClientRect().top < window.innerHeight) {
-        el.classList.remove('opacity-0', 'translate-y-10')
-        el.classList.add('opacity-100', 'translate-y-0')
+        show(el)
+        cardIO.unobserve(el)
       }
     })
   }
+
   let ticking = false
   window.addEventListener('scroll', () => {
     if (ticking) return

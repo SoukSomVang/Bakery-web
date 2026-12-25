@@ -7,6 +7,8 @@ export default defineNuxtConfig({
     "~/assets/css/fonts.css",
     "~/assets/css/transitions.css",
   ],
+  // Branded splash while the app's code loads (spa-loading-template.html).
+  spaLoadingTemplate: 'spa-loading-template.html',
   app: {
     // Smooth cross-fade between pages (styles in assets/css/transitions.css).
     pageTransition: { name: 'page', mode: 'out-in' },

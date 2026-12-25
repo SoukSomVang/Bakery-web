@@ -19,8 +19,7 @@
             <!-- Left Content -->
             <div class="space-y-6 order-2 lg:order-1 text-center lg:text-left">
               <div
-                class="lg:border-l-4 border-white lg:pl-8 animate-fade-in-up"
-                style="animation-delay: 0.05s"
+                class="lg:border-l-4 border-white lg:pl-8"
               >
                 <h2
                   class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 leading-tight text-white"
@@ -33,8 +32,7 @@
               </div>
 
               <div
-                class="lg:border-l-4 border-white lg:pl-8 animate-fade-in-up"
-                style="animation-delay: 0.15s"
+                class="lg:border-l-4 border-white lg:pl-8"
               >
                 <h3
                   class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-200"
@@ -44,8 +42,7 @@
               </div>
 
               <div
-                class="lg:pl-8 animate-fade-in-up"
-                style="animation-delay: 0.25s"
+                class="lg:pl-8"
               >
                 <NuxtLink
                   to="/contact-us"
@@ -58,7 +55,7 @@
 
             <!-- Right Content - Stylized Logo -->
             <div class="flex justify-center lg:justify-end order-1 lg:order-2">
-              <div class="animate-fade-in-right" style="animation-delay: 0.1s">
+              <div>
                 <img
                   :src="Logo"
                   alt="logo"
@@ -72,7 +69,7 @@
     </section>
 
     <!-- Our Story Section -->
-    <section class="py-12 md:py-16 bg-white scroll-section opacity-0 translate-y-10 transition-all duration-700">
+    <section class="py-12 md:py-16 bg-white">
       <div class="container mx-auto px-4 md:px-6">
         <div class="grid md:grid-cols-2 gap-10 md:gap-12 items-center">
           <div>
@@ -124,14 +121,7 @@ import CookingImage from "@/assets/images/about-us.jpeg";
 
 const { t } = useTranslation();
 
-// Scroll animations
-const { observeAllSections } = useScrollAnimation()
 
-onMounted(() => {
-  if (import.meta.client) {
-    observeAllSections()
-  }
-})
 
 
 // Meta tags for SEO

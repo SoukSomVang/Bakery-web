@@ -3,7 +3,7 @@
     <!-- News Content -->
     <article class="container mx-auto px-4 py-16">
       <!-- Article Header -->
-      <header class="mb-8 scroll-section opacity-0 translate-y-10 transition-all duration-700">
+      <header class="mb-8">
         <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
           Building Our Dream Bakery: Construction Update
         </h1>
@@ -24,7 +24,7 @@
       </header>
 
       <!-- Featured Images -->
-      <div class="mb-8 scroll-section opacity-0 translate-y-10 transition-all duration-700">
+      <div class="mb-8">
         <!-- Main/Featured Image -->
         <img
           :src="news1"
@@ -48,7 +48,7 @@
       </div>
 
       <!-- Article Content -->
-      <div class="prose prose-lg max-w-none scroll-section opacity-0 translate-y-10 transition-all duration-700">
+      <div class="prose prose-lg max-w-none">
         <div class="rounded-lg mb-8">
           <div class="text-gray-700 leading-relaxed whitespace-pre-wrap">We're excited to share the latest progress on our brand new bakery location! Our construction team has been working tirelessly to bring our vision to life, and we couldn't be more thrilled with how everything is coming together.
 
@@ -83,14 +83,7 @@ import news1 from "@/assets/images/news1.jpeg";
 import news2 from "@/assets/images/news2.jpeg";
 import news3 from "@/assets/images/news3.jpeg";
 
-// Scroll animations
-const { observeAllSections } = useScrollAnimation()
 
-onMounted(() => {
-  if (import.meta.client) {
-    observeAllSections()
-  }
-})
 
 // Meta tags for SEO
 useSeoMeta({

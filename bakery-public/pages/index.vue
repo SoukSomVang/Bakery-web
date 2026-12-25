@@ -21,7 +21,7 @@
         class="absolute top-1/2 left-1/2 lg:left-2/3 transform -translate-x-1/2 -translate-y-1/2 z-10 px-4 w-full flex justify-center"
       >
         <div
-          class="bg-white/70 backdrop-blur-sm py-8 md:py-12 px-6 md:px-12 xl:px-16 shadow-2xl rounded-lg animate-fade-in-up w-[90%] sm:w-[560px] lg:w-[640px] xl:w-[800px] max-w-3xl"
+          class="bg-white/70 backdrop-blur-sm py-8 md:py-12 px-6 md:px-12 xl:px-16 shadow-2xl rounded-lg w-[90%] sm:w-[560px] lg:w-[640px] xl:w-[800px] max-w-3xl"
         >
           <!-- Logo -->
           <div class="flex justify-center mb-6">
@@ -53,7 +53,7 @@
     </section>
 
     <!-- Features Section -->
-    <section class="w-full bg-gray-50 py-12 sm:py-16 scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out">
+    <section class="w-full bg-gray-50 py-12 sm:py-16">
       <div class="container mx-auto px-4">
         <div class="text-center mb-8 sm:mb-12">
           <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
@@ -142,7 +142,7 @@
 
     <!-- Products Section -->
     <section
-      class="py-12 sm:py-16 bg-cover bg-[center_bottom_43%] h-[56svh] min-h-[360px] sm:h-[64vh] lg:h-[90vh] lg:max-h-[900px] scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out"
+      class="py-12 sm:py-16 bg-cover bg-[center_bottom_43%] h-[56svh] min-h-[360px] sm:h-[64vh] lg:h-[90vh] lg:max-h-[900px]"
       :style="{ backgroundImage: `url('${productSectionImage}')` }"
     >
       <div
@@ -158,7 +158,7 @@
     </section>
 
     <!-- Product Showcase -->
-    <section class="py-12 md:py-16 bg-white overflow-hidden scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out">
+    <section class="py-12 md:py-16 bg-white overflow-hidden">
       <div class="container mx-auto px-4">
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           <div class="order-2 lg:order-1">
@@ -207,7 +207,7 @@
     <!-- News Section -->
     <section
       v-if="newsLoading || latestNews.length > 0"
-      class="py-16 bg-white scroll-section opacity-0 translate-y-10 transition-all duration-700 ease-out"
+      class="py-16 bg-white"
     >
       <div class="container mx-auto px-4">
         <!-- Section Header -->
@@ -369,17 +369,10 @@ const formatNewsDate = (date) => {
   });
 };
 
-// Scroll animations
-const { observeAllSections } = useScrollAnimation()
 
 // Load products and news
 onMounted(async () => {
   if (import.meta.client) {
-    // Setup scroll animations first
-    setTimeout(() => {
-      observeAllSections()
-    }, 100)
-
     // Bakery products
     try {
       bakeryProducts.value = await getProductsByBakeryType("bakery");
@@ -447,16 +440,6 @@ useSeoMeta({
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
-/* Smooth scroll animations with hardware acceleration */
-.scroll-section {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  perspective: 1000px;
-  -webkit-perspective: 1000px;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
 
 /* Smooth transitions */
 button {

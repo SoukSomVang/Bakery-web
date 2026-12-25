@@ -1,0 +1,53 @@
+<!-- Shown while the app code loads (Nuxt spaLoadingTemplate); Nuxt removes it once the page is ready. -->
+<div class="bh-loading" role="status" aria-label="Loading BakeryHouse">
+  <img src="/images/logo-loading.webp" alt="" width="160" height="160" />
+  <span class="bh-loading__bar" aria-hidden="true"></span>
+</div>
+<style>
+  .bh-loading {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #fff;
+    z-index: 9999;
+  }
+  .bh-loading img {
+    width: 160px;
+    height: 160px;
+    animation: bh-breathe 1.6s ease-in-out infinite;
+  }
+  .bh-loading__bar {
+    position: relative;
+    width: 120px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #fee2e2;
+  }
+  .bh-loading__bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    border-radius: inherit;
+    background: #991b1b;
+    animation: bh-slide 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes bh-breathe {
+    0%, 100% { opacity: 0.85; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes bh-slide {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bh-loading img,
+    .bh-loading__bar::after { animation: none; }
+    .bh-loading__bar::after { width: 100%; }
+  }
+</style>

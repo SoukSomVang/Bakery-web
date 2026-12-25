@@ -17,18 +17,17 @@
   transform: translateY(-6px);
 }
 
-/* Sections and cards reveal once as they scroll into view (plugins/reveal.client.js). */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Sections cascade in and cards stagger in (plugins/reveal.client.js).
+   Uses the standalone `translate` property, never `transform`, so Tailwind
+   transforms and hover lifts are untouched. The plugin removes these classes
+   once the entrance has played. */
+.reveal.reveal {
+  transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1), translate 560ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-  will-change: auto;
+.reveal:not(.is-visible) {
+  opacity: 0;
+  translate: 0 16px;
 }
 
 html {
@@ -39,13 +38,14 @@ html {
   html { scroll-behavior: auto; }
   .page-enter-active,
   .page-leave-active,
-  .reveal {
+  .reveal.reveal {
     transition: none !important;
   }
   .page-enter-from,
   .page-leave-to,
-  .reveal {
+  .reveal:not(.is-visible) {
     opacity: 1 !important;
     transform: none !important;
+    translate: none !important;
   }
 }

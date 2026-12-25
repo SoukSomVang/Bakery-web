@@ -1,5 +1,7 @@
 <template>
   <div>
+    <!-- Thin red progress bar while a page is loading. -->
+    <NuxtLoadingIndicator color="#991b1b" :height="3" :throttle="150" />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

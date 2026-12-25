@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-gray-50">
     <!-- Product Details Section -->
-    <section class="py-12 md:py-16 bg-white overflow-hidden scroll-section opacity-0 translate-y-10 transition-all duration-700">
+    <section class="py-12 md:py-16 bg-white overflow-hidden">
       <div class="container mx-auto px-4">
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           <div>
@@ -101,7 +101,7 @@
     </section>
 
     <!-- Background / Our Story Section -->
-    <section class="py-12 md:py-16 bg-white scroll-section opacity-0 translate-y-10 transition-all duration-700">
+    <section class="py-12 md:py-16 bg-white">
       <div class="container mx-auto px-4">
         <div class="max-w-3xl mx-auto text-center">
           <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">{{ t('wholeBread.backgroundTitle') }}</h2>
@@ -123,13 +123,7 @@ import wholeBreadImage from "@/assets/images/mild-choice.webp";
 const { t } = useTranslation();
 
 
-// Scroll animations
-const { observeAllSections } = useScrollAnimation()
 
-// Setup scroll animations on mount
-onMounted(() => {
-  observeAllSections()
-})
 
 // SEO
 useHead({
