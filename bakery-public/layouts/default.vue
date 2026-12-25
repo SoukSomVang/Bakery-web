@@ -471,7 +471,7 @@
 </template>
 
 <script setup>
-import Logo from "@/assets/images/logo/png-black-red-logo.png";
+import Logo from "@/assets/images/logo/logo-red-640.webp";
 import WhatsappIcon from "@/assets/images/icons/whatsapp.png";
 import TikTokIcon from "@/assets/images/icons/tik-tok.png";
 import FacebookIcon from "@/assets/images/icons/facebook.png";

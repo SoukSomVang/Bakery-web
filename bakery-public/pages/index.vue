@@ -26,7 +26,9 @@
           <!-- Logo -->
           <div class="flex justify-center mb-6">
             <img
-              src="../assets/images/logo/png-black-red-logo.png"
+              src="../assets/images/logo/logo-red-640.webp"
+              width="160"
+              height="160"
               alt="Bakery House Logo"
               class="w-28 h-28 md:w-40 md:h-40 object-contain"
             />

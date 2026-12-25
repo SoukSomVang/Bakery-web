@@ -96,16 +96,22 @@ export default defineNuxtPlugin((nuxtApp) => {
   )
 
   const prepCards = (root) => {
-    root.querySelectorAll('.grid > *').forEach((card) => {
-      if (card.dataset.reveal === 'done') return
-      if (!isCardGrid(card.parentElement)) return
-      if (card.closest(SKIP)) return
-      card.dataset.reveal = 'done'
+    const fresh = Array.from(root.querySelectorAll('.grid > *')).filter((card) =>
+      card.dataset.reveal !== 'done' && isCardGrid(card.parentElement) && !card.closest(SKIP))
+    if (!fresh.length) return
+    // Read every position first, then write: mixing reads and writes would
+    // make the browser recalculate layout once per card.
+    const tops = new Map()
+    fresh.forEach((card) => {
+      for (const sib of card.parentElement.children) if (!tops.has(sib)) tops.set(sib, sib.offsetTop)
+    })
+    fresh.forEach((card) => {
       // Stagger by position within the visual row: cards side by side ripple
       // in left to right; a one-column phone grid gets no extra wait.
-      const top = card.offsetTop
+      const top = tops.get(card)
       let col = 0
-      for (let prev = card.previousElementSibling; prev && prev.offsetTop === top; prev = prev.previousElementSibling) col++
+      for (let prev = card.previousElementSibling; prev && tops.get(prev) === top; prev = prev.previousElementSibling) col++
+      card.dataset.reveal = 'done'
       card.style.setProperty('--reveal-delay', `${Math.min(col, 3) * STEP}ms`)
       card.classList.add('reveal')
       cardIO.observe(card)

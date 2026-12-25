@@ -3,8 +3,8 @@
 // when nothing is saved yet or Firestore can't be reached, so the section is
 // never empty.
 import { collection, getDocs } from 'firebase/firestore'
-import KafepaLogo from '~/assets/images/logo/kafepa_logo.jpg'
-import TreekoffLogo from '~/assets/images/logo/treekoff_logo.png'
+import KafepaLogo from "~/assets/images/logo/kafepa-800.webp"
+import TreekoffLogo from "~/assets/images/logo/treekoff-800.webp"
 
 const DEFAULT_CUSTOMERS = [
   { id: 'kafepa', name: "Kafepa'", logoUrl: KafepaLogo, link: 'https://www.facebook.com/share/17eGRPxhBW/?mibextid=wwXIfr', order: 1 },

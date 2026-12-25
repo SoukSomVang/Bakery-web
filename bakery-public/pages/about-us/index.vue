@@ -115,7 +115,7 @@
 
 <script setup>
 import backgroundImage from "@/assets/images/background.jpeg";
-import Logo from "@/assets/images/logo/white-logo.png";
+import Logo from "@/assets/images/logo/logo-white-640.webp";
 import CeoImage from "@/assets/images/ceo-image.jpeg";
 import CookingImage from "@/assets/images/about-us.jpeg";
 
