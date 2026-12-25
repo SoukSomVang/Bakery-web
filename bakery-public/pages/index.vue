@@ -132,8 +132,11 @@
           <div class="w-full h-full flex items-center justify-center">
             <img
               :src="propImage"
-              alt="Bakery production process"
-              class="w-full h-56 sm:h-72 lg:w-[90%] lg:h-[70%] object-cover rounded-lg shadow-xl"
+              alt="Almond, cookies-and-cream and chocolate croissants"
+              width="1600"
+              height="1200"
+              loading="lazy"
+              class="w-full aspect-[4/3] max-h-[28rem] lg:aspect-auto lg:max-h-none lg:w-[90%] lg:h-[70%] object-cover rounded-lg shadow-xl"
             />
           </div>
         </div>
@@ -315,7 +318,7 @@
 <script setup>
 import { useRouter } from "vue-router";
 import backgroundImg from "@/assets/images/background.jpeg";
-import propImage from "@/assets/images/prop-image2.jpg";
+import propImage from "@/assets/images/croissant-trio.webp";
 import productSectionImage from "@/assets/images/prop-image.jpeg";
 import wholeBreadImage from "@/assets/images/mild-choice.webp";
 
