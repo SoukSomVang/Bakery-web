@@ -111,42 +111,6 @@
       </div>
     </section>
 
-    <!-- Meet our chef -->
-    <section
-      aria-labelledby="chef-title"
-      class="scroll-section opacity-0 translate-y-10 transition-all duration-700 bg-gradient-to-br from-red-950 via-red-900 to-stone-900 py-12 md:py-16"
-    >
-      <div class="container mx-auto px-4 md:px-6">
-        <div class="grid items-center gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
-          <div class="mx-auto w-full max-w-xs sm:max-w-sm md:max-w-none">
-            <img
-              :src="ChefImage"
-              :alt="t('aboutUs.chefName')"
-              width="960"
-              height="1200"
-              loading="lazy"
-              class="aspect-[4/5] w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/10"
-            />
-          </div>
-          <div class="text-center md:text-left">
-            <h2
-              id="chef-title"
-              class="mb-4 text-sm font-bold text-red-200"
-              :class="isLao ? 'text-base' : 'uppercase tracking-widest'"
-            >
-              {{ t('aboutUs.chefTitle') }}
-            </h2>
-            <p class="mb-3 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-              {{ t('aboutUs.chefName') }}
-            </p>
-            <p class="text-lg font-medium text-red-100 sm:text-xl">
-              {{ t('aboutUs.chefRole') }}
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Our customers (edited in the admin) -->
     <CustomersSection />
   </div>
@@ -157,9 +121,8 @@ import backgroundImage from "@/assets/images/background.jpeg";
 import Logo from "@/assets/images/logo/white-logo.png";
 import CeoImage from "@/assets/images/ceo-image.jpeg";
 import CookingImage from "@/assets/images/about-us.jpeg";
-import ChefImage from "@/assets/images/chef-khamsone.webp";
 
-const { t, isLao } = useTranslation();
+const { t } = useTranslation();
 
 // Scroll animations
 const { observeAllSections } = useScrollAnimation()
