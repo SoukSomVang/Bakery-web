@@ -106,7 +106,7 @@
               <!-- Photo banner -->
               <div class="relative h-44 overflow-hidden bg-red-50 print:h-28">
                 <img
-                  :src="imageOf(item)"
+                  :src="sizedImage(imageOf(item), 'l')"
                   :alt="item.name"
                   loading="lazy"
                   class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"

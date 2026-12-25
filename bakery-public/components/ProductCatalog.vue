@@ -88,7 +88,7 @@
               ></button>
               <div class="relative aspect-square overflow-hidden bg-red-50">
                 <img
-                  :src="imageOf(product)"
+                  :src="sizedImage(imageOf(product), 'l')"
                   :alt="product.name"
                   loading="lazy"
                   decoding="async"
@@ -180,7 +180,7 @@
           @touchend="onSheetTouchEnd"
           @touchcancel="onSheetTouchEnd"
         >
-          <img :src="imageOf(selected)" :alt="selected.name" class="absolute inset-0 h-full w-full object-cover" @error="onImageError" />
+          <img :src="sizedImage(imageOf(selected), 'h')" :alt="selected.name" class="absolute inset-0 h-full w-full object-cover" @error="onImageError" />
           <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/30 to-transparent" aria-hidden="true"></div>
           <span v-if="isNew(selected)" class="absolute left-3 top-4 rounded-full bg-red-800 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md">{{ t('catalog.newBadge') }}</span>
           <!-- Grab handle hint on phones -->

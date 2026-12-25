@@ -63,7 +63,7 @@
         <!-- Single Image -->
         <img
           v-if="!newsItem.images || newsItem.images.length === 1"
-          :src="newsItem.imageUrl || newsItem.images[0]"
+          :src="sizedImage(newsItem.imageUrl || newsItem.images[0], 'h')"
           :alt="displayTitle"
           class="w-full h-auto max-h-[600px] object-cover rounded-lg shadow-xl"
         />
@@ -72,7 +72,7 @@
         <div v-else class="space-y-4">
           <!-- Main/Featured Image -->
           <img
-            :src="newsItem.images[0]"
+            :src="sizedImage(newsItem.images[0], 'h')"
             :alt="displayTitle"
             class="w-full h-auto max-h-[800px] object-cover rounded-lg shadow-xl"
           />
@@ -86,7 +86,7 @@
               @click="index === 1 && hiddenImageCount > 0 ? openGalleryModal() : openImageModal(image)"
             >
               <img
-                :src="image"
+                :src="sizedImage(image, 'l')"
                 :alt="`${displayTitle} - Image ${index + 2}`"
                 class="w-full h-40 sm:h-64 md:h-[350px] object-cover rounded-lg shadow-lg group-hover:shadow-xl transition-shadow"
               />
@@ -165,7 +165,7 @@
           <img
             v-for="(image, index) in newsItem?.images || []"
             :key="index"
-            :src="image"
+            :src="sizedImage(image, 'l')"
             :alt="`Image ${index + 1}`"
             class="w-full h-32 sm:h-48 object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity"
             loading="lazy"
@@ -189,7 +189,7 @@
           <AppIcon name="close" class="text-[32px]" />
         </button>
         <img
-          :src="selectedImage"
+          :src="sizedImage(selectedImage, 'h')"
           alt="Full size"
           class="max-w-full max-h-[90vh] object-contain rounded-lg"
           @click.stop

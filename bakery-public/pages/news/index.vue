@@ -65,7 +65,7 @@
             <div class="relative w-28 shrink-0 self-stretch overflow-hidden bg-gray-100 sm:w-auto sm:h-48">
               <img
                 v-if="item.imageUrl || (item.images && item.images[0])"
-                :src="item.imageUrl || item.images[0]"
+                :src="sizedImage(item.imageUrl || item.images[0], 'l')"
                 :alt="getTitle(item)"
                 class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                 loading="lazy"

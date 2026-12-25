@@ -42,7 +42,7 @@
           <div class="relative h-48 bg-gray-200 overflow-hidden">
             <img
               v-if="news.imageUrl || (news.images && news.images[0])"
-              :src="news.imageUrl || news.images[0]"
+              :src="sizedImage(news.imageUrl || news.images[0], 'l')"
               :alt="currentLocale.value === 'en' && news.titleEn ? news.titleEn : news.title"
               class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
             />
