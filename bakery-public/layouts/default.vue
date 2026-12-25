@@ -164,7 +164,8 @@
         ></div>
       </Transition>
 
-      <!-- Mobile Menu -->
+      <!-- Mobile Menu (slides down; styles in assets/css/transitions.css) -->
+      <Transition name="menu">
       <div
         v-show="isMobileMenuOpen"
         class="lg:hidden absolute top-full left-0 w-full bg-white border-t border-gray-200 shadow-lg"
@@ -269,6 +270,7 @@
           </NuxtLink> -->
         </div>
       </div>
+      </Transition>
 
       <!-- Search Overlay -->
       <div

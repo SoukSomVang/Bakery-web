@@ -160,7 +160,7 @@
       aria-labelledby="quickview-title"
       @click="onDialogClick"
       @close="onDialogClosed"
-      @cancel="onDialogClosed"
+      @cancel="onDialogCancel"
     >
       <div v-if="selected" class="relative flex max-h-[90dvh] flex-col md:grid md:max-h-[80vh] md:grid-cols-2">
         <!-- Close: top-right of the sheet on phones (over the photo), top-right of the whole popup on larger screens -->
@@ -173,7 +173,13 @@
           <AppIcon name="close" class="text-2xl" />
         </button>
         <!-- Photo -->
-        <div class="relative h-56 shrink-0 bg-red-50 sm:h-72 md:h-auto md:min-h-[420px]">
+        <div
+          class="relative h-56 shrink-0 bg-red-50 sm:h-72 md:h-auto md:min-h-[420px]"
+          @touchstart.passive="onSheetTouchStart"
+          @touchmove.passive="onSheetTouchMove"
+          @touchend="onSheetTouchEnd"
+          @touchcancel="onSheetTouchEnd"
+        >
           <img :src="imageOf(selected)" :alt="selected.name" class="absolute inset-0 h-full w-full object-cover" @error="onImageError" />
           <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/30 to-transparent" aria-hidden="true"></div>
           <span v-if="isNew(selected)" class="absolute left-3 top-4 rounded-full bg-red-800 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md">{{ t('catalog.newBadge') }}</span>
@@ -343,9 +349,55 @@ const onDialogClosed = () => {
 }
 // Unlock here too: some browsers don't fire "close" when close() is called
 // from a click inside the dialog, which left the page frozen.
+// The popup plays its exit (slide down on phones, fade on larger screens)
+// before it closes; styles in assets/css/transitions.css.
+let closing = false
 const closeDetails = () => {
-  dialogEl.value?.close()
-  onDialogClosed()
+  const el = dialogEl.value
+  const finish = () => {
+    el?.close()
+    el?.classList.remove('is-closing')
+    if (el) el.style.translate = ''
+    closing = false
+    onDialogClosed()
+  }
+  if (!el?.open) return finish()
+  if (closing) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return finish()
+  closing = true
+  el.classList.add('is-closing')
+  setTimeout(finish, 220)
+}
+// Esc / Android back: animate out instead of vanishing.
+const onDialogCancel = (e) => {
+  e.preventDefault()
+  closeDetails()
+}
+
+// Phones: drag the photo down to close the sheet, like a native app.
+let dragStartY = null
+let dragStartT = 0
+let dragY = 0
+const onSheetTouchStart = (e) => {
+  if (!window.matchMedia('(max-width: 639px)').matches || closing) return
+  dragStartY = e.touches[0].clientY
+  dragStartT = performance.now()
+  dragY = 0
+  dialogEl.value.style.transition = 'none'
+}
+const onSheetTouchMove = (e) => {
+  if (dragStartY === null) return
+  dragY = Math.max(0, e.touches[0].clientY - dragStartY)
+  dialogEl.value.style.translate = `0 ${dragY}px`
+}
+const onSheetTouchEnd = () => {
+  if (dragStartY === null) return
+  const speed = dragY / Math.max(1, performance.now() - dragStartT) // px per ms
+  dragStartY = null
+  const el = dialogEl.value
+  el.style.transition = ''
+  if (dragY > 100 || (dragY > 60 && speed > 0.6)) closeDetails()
+  else el.style.translate = '' // springs back
 }
 onBeforeUnmount(unlockScroll)
 const onDialogClick = (e) => {
@@ -354,26 +406,3 @@ const onDialogClick = (e) => {
 
 onMounted(load)
 </script>
-
-<style scoped>
-.product-dialog[open] {
-  animation: dialog-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.product-dialog[open]::backdrop {
-  animation: backdrop-in 260ms ease-out;
-}
-@keyframes dialog-in {
-  from { opacity: 0; transform: translateY(16px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes backdrop-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .product-dialog[open],
-  .product-dialog[open]::backdrop {
-    animation: none;
-  }
-}
-</style>

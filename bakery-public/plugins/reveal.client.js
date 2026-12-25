@@ -16,8 +16,11 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   const ITEM = 'h1, h2, h3, h4, p, img, a, button, form, ul, ol, dl, blockquote, iframe, [data-reveal]'
   const SKIP = '[role="dialog"], .fixed, [aria-hidden="true"], .sr-only, [data-no-reveal]'
-  const STEP = 70 // ms between items in a cascade
-  const MAX_STEPS = 7
+  // Phones get a quicker cascade so content is never kept waiting.
+  const isPhone = window.matchMedia('(max-width: 767px)').matches
+  const STEP = isPhone ? 50 : 70 // ms between items in a cascade
+  const MAX_STEPS = isPhone ? 5 : 7
+  const DURATION = isPhone ? 420 : 560 // matches --motion-reveal
 
   const isCardGrid = (el) => el?.classList?.contains('grid') && el.children.length >= 3
   const inCardGrid = (el) => {
@@ -36,7 +39,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     setTimeout(() => {
       el.classList.remove('reveal', 'is-visible')
       el.style.removeProperty('--reveal-delay')
-    }, delay + 700)
+    }, delay + DURATION + 80)
   }
 
   // ----- Sections: cascade their content in -----
@@ -75,7 +78,8 @@ export default defineNuxtPlugin((nuxtApp) => {
         sectionIO.unobserve(section)
       }
     },
-    { rootMargin: '0px 0px -10% 0px', threshold: 0 }
+    // Phones start a little earlier so a fast flick never shows blank space.
+    { rootMargin: isPhone ? '0px 0px -2% 0px' : '0px 0px -10% 0px', threshold: 0 }
   )
 
   // ----- Card grids: stagger each card as it scrolls in -----
@@ -88,7 +92,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         }
       }
     },
-    { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+    { rootMargin: isPhone ? '0px' : '0px 0px -6% 0px', threshold: isPhone ? 0.01 : 0.05 }
   )
 
   const prepCards = (root) => {
@@ -97,8 +101,12 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (!isCardGrid(card.parentElement)) return
       if (card.closest(SKIP)) return
       card.dataset.reveal = 'done'
-      const index = Array.prototype.indexOf.call(card.parentElement.children, card)
-      card.style.setProperty('--reveal-delay', `${(index % 4) * STEP}ms`)
+      // Stagger by position within the visual row: cards side by side ripple
+      // in left to right; a one-column phone grid gets no extra wait.
+      const top = card.offsetTop
+      let col = 0
+      for (let prev = card.previousElementSibling; prev && prev.offsetTop === top; prev = prev.previousElementSibling) col++
+      card.style.setProperty('--reveal-delay', `${Math.min(col, 3) * STEP}ms`)
       card.classList.add('reveal')
       cardIO.observe(card)
     })
