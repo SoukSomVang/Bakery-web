@@ -11,6 +11,8 @@ const DEFAULT_CUSTOMERS = [
   { id: 'treekoff', name: 'Treekoff', logoUrl: TreekoffLogo, link: 'https://treekoff.coffee/', order: 2 }
 ]
 
+const isWebUrl = (v) => typeof v === 'string' && /^https?:\/\/\S+$/i.test(v)
+
 export const useCustomers = () => {
   const customers = useState('customers', () => DEFAULT_CUSTOMERS)
   const loaded = useState('customersLoaded', () => false)
@@ -24,7 +26,10 @@ export const useCustomers = () => {
       const snap = await getDocs(collection(db, 'customers'))
       const list = snap.docs
         .map((d) => ({ id: d.id, ...d.data() }))
-        .filter((c) => c.isActive !== false && c.name && c.logoUrl)
+        // Only real web addresses are used as links or images: a saved
+        // "javascript:" link must never become a clickable href.
+        .map((c) => ({ ...c, link: isWebUrl(c.link) ? c.link : '' }))
+        .filter((c) => c.isActive !== false && c.name && isWebUrl(c.logoUrl))
         .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || String(a.name).localeCompare(String(b.name)))
       if (list.length) customers.value = list
     } catch (err) {

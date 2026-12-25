@@ -54,12 +54,13 @@
           <tbody>
             <tr v-for="c in customers" :key="c.id">
               <td>
-                <img v-if="c.logoUrl" :src="c.logoUrl" :alt="c.name" class="h-12 w-16 rounded-lg bg-white object-contain p-1 ring-1 ring-cream-300" />
+                <img v-if="isUrl(c.logoUrl)" :src="c.logoUrl" :alt="c.name" class="h-12 w-16 rounded-lg bg-white object-contain p-1 ring-1 ring-cream-300" />
                 <span v-else class="flex h-12 w-16 items-center justify-center rounded-lg bg-cream-100 text-gray-400"><i class="mdi mdi-image-off-outline text-xl" aria-hidden="true"></i></span>
               </td>
               <td class="font-medium text-gray-900">{{ c.name }}</td>
               <td class="hidden 2xl:table-cell max-w-[16rem] truncate">
-                <a v-if="c.link" :href="c.link" target="_blank" rel="noopener" class="text-primary-800 hover:underline">{{ c.link }}</a>
+                <a v-if="isUrl(c.link)" :href="c.link" target="_blank" rel="noopener noreferrer" class="text-primary-800 hover:underline">{{ c.link }}</a>
+                <span v-else-if="c.link" class="text-red-700">{{ c.link }} (not a web link, not used)</span>
                 <span v-else class="text-gray-400">—</span>
               </td>
               <td class="num">{{ c.order ?? '—' }}</td>

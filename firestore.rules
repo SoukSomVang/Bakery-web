@@ -41,7 +41,22 @@ service cloud.firestore {
     match /categories/{id}  { allow read: if true; allow write: if isEditor(); }
     match /branches/{id}    { allow read: if true; allow write: if isSuperAdmin(); }
     // "Our customers" partner logos shown on Home, About and Whole Bread.
-    match /customers/{id}   { allow read: if true; allow write: if isEditor(); }
+    // The logo and the optional link must be plain web addresses, so a
+    // "javascript:" link can never be stored and run when someone clicks it.
+    function isWebUrl(v) {
+      return v is string && v.matches('(?i)https?://[^\\s]+');
+    }
+    function validCustomer() {
+      let d = request.resource.data;
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 200
+        && isWebUrl(d.logoUrl) && d.logoUrl.size() <= 2000
+        && (!('link' in d) || d.link == '' || (isWebUrl(d.link) && d.link.size() <= 2000));
+    }
+    match /customers/{id} {
+      allow read: if true;
+      allow delete: if isEditor();
+      allow create, update: if isEditor() && validCustomer();
+    }
 
     // Internal data: super admin only.
     match /storageData/{id} { allow read, write: if isSuperAdmin(); }
