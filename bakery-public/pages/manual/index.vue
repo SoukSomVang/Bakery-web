@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen bg-gray-50 print:min-h-0 print:bg-white">
     <!-- Photo hero, same style as the other pages (image + overlay + italic title) -->
     <section
-      class="relative bg-cover bg-center print:bg-none"
+      class="relative bg-cover bg-center print:hidden"
       :style="{ backgroundImage: `url('${heroImage}')` }"
     >
       <div class="absolute inset-0 bg-gradient-to-r from-red-950/90 via-red-900/80 to-red-900/40 print:hidden"></div>
@@ -16,7 +16,7 @@
       </div>
     </section>
 
-    <div class="mx-auto max-w-[1200px] px-4 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 pb-16 print:hidden">
       <!-- Toolbar overlapping the hero -->
       <div class="no-print relative z-10 -mt-14 mb-8 rounded-3xl bg-white p-4 shadow-xl ring-1 ring-red-900/10 sm:-mt-16 sm:p-5" role="search">
         <div class="flex flex-col gap-3 md:flex-row md:items-center">
@@ -186,6 +186,72 @@
         </div>
       </template>
     </div>
+    <!-- Print sheet: one table like the shop's paper manual (logo and date,
+         title, red column headings, one row per product, icon legend, address
+         on every page). Hidden on screen; printed instead of the cards. -->
+    <section v-if="!loading && !error" class="print-sheet" aria-hidden="true">
+      <div class="ps-top">
+        <div class="ps-brand">
+          <img :src="logoRed" alt="" class="ps-logo" />
+          <div><strong>BakeryHouse</strong><br />Holding Company Limited</div>
+        </div>
+        <div class="ps-date">{{ isLao ? 'ວັນທີ' : 'Date' }}: {{ printDate }}</div>
+      </div>
+      <h1 class="ps-title">{{ t('manual.title') }}</h1>
+
+      <table class="ps-table">
+        <thead>
+          <tr>
+            <th class="ps-no">{{ t('manual.table.no') }}</th>
+            <th class="ps-name">{{ t('manual.table.items') }}</th>
+            <th>{{ t('manual.table.image') }}</th>
+            <th>{{ t('manual.table.shelfLife') }}</th>
+            <th>{{ t('manual.table.reheatForCustomer') }}</th>
+            <th>{{ t('manual.table.reheatTime') }}</th>
+            <th>{{ t('manual.table.storageAfterClosing') }}</th>
+            <th>{{ t('manual.table.displayMethod') }}</th>
+            <th>{{ t('manual.table.precautions') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(item, i) in sortedItems" :key="item.id">
+            <td class="ps-no">{{ i + 1 }}</td>
+            <td class="ps-name">{{ item.name }}</td>
+            <td class="ps-img">
+              <img v-if="printThumbs" :src="sizedImage(imageOf(item), 's')" alt="" @error="handleImageError" />
+            </td>
+            <td class="ps-num">{{ shelfLife(item) || 7 }} {{ t('manual.days') }}</td>
+            <td>
+              <span class="ps-icons">
+                <AppIcon :name="reheat(item).icon" :slash="reheat(item).slash" :class="reheat(item).ok ? 'ps-ok' : 'ps-no-go'" />
+                <span v-if="reheat(item).ok && reheat(item).temperature">{{ reheat(item).temperature }}</span>
+              </span>
+            </td>
+            <td>
+              <span v-if="reheat(item).ok" class="ps-icons"><AppIcon :name="careIcons.time" />{{ reheat(item).time }}</span>
+              <span v-else>-</span>
+            </td>
+            <td><span class="ps-icons"><AppIcon v-for="x in storageOf(item)" :key="x.key" :name="x.icon" :slash="x.slash" /></span></td>
+            <td><span class="ps-icons"><AppIcon v-for="x in displayOf(item)" :key="x.key" :name="x.icon" :slash="x.slash" /></span></td>
+            <td><span class="ps-icons ps-warn"><AppIcon v-for="x in precautionsOf(item)" :key="x.key" :name="x.icon" :slash="x.slash" /></span></td>
+          </tr>
+        </tbody>
+        <!-- Keeps rows clear of the address printed at the foot of every page -->
+        <tfoot><tr><td colspan="9" class="ps-spacer"></td></tr></tfoot>
+      </table>
+
+      <div class="ps-legend">
+        <h2>{{ t('manual.legend.title') }}</h2>
+        <ul>
+          <li v-for="l in legend" :key="l.key"><AppIcon :name="l.icon" :slash="l.slash" :class="l.cls" />{{ l.label }}</li>
+        </ul>
+      </div>
+
+      <div class="ps-footer">
+        Address: Nongnieng Village, Xaysettha District, Vientiane Capital, Lao PDR<br />
+        Support: 020 55221214 · https://bakery-house.org
+      </div>
+    </section>
   </div>
 </template>
 
@@ -194,9 +260,10 @@ import { describeError } from "../../../shared-configs/error-utils.js"
 import { toMillis } from "../../../shared-configs/sort-utils.js"
 import heroImage from "~/assets/images/prop-image.jpeg"
 import defaultImage from "~/assets/images/cake-section.jpeg"
+import logoRed from "~/assets/images/logo/logo-red-640.webp"
 import { careIcons } from "~/composables/useCareInfo"
 
-const { t } = useTranslation()
+const { t, isLao } = useTranslation()
 const { shelfLife, reheat, storageOf, displayOf, precautionsOf } = useCareInfo()
 const route = useRoute()
 
@@ -273,20 +340,63 @@ const clearFilter = () => {
   selectedType.value = ""
 }
 
-// Print the whole filtered list, not just the first page.
-const printPage = async () => {
-  const before = pageSize.value
-  pageSize.value = sortedItems.value.length
+// Printing uses the print sheet (every product in the current filter, as a
+// table). Its thumbnails load only when printing, then we wait for them.
+const printThumbs = ref(false)
+const printDate = computed(() => {
+  const d = new Date()
+  const p = (n) => String(n).padStart(2, "0")
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`
+})
+const legend = computed(() => [
+  { key: "reheat", icon: careIcons.reheat, cls: "ps-ok", label: t("manual.legend.reheat.canReheat") },
+  { key: "noreheat", icon: careIcons.reheat, slash: true, cls: "ps-no-go", label: t("manual.legend.reheat.cannotReheat") },
+  { key: "time", icon: careIcons.time, label: t("manual.legend.reheat.reheatTime") },
+  { key: "fridge", icon: careIcons.fridge, label: t("manual.legend.storage.refrigerator") },
+  { key: "cold", icon: careIcons.cold, label: t("manual.legend.storage.coldTemperature") },
+  { key: "box", icon: careIcons.box, label: t("manual.legend.storage.storeInBox") },
+  { key: "air", icon: careIcons.airtight, slash: true, label: t("manual.legend.storage.keepAirtight") },
+  { key: "cakecase", icon: careIcons.cakeCase, label: t("manual.legend.storage.cakeDisplayCase") },
+  { key: "bakerycase", icon: careIcons.bakeryCase, label: t("manual.legend.display.bakeryCase") },
+  { key: "dome", icon: careIcons.dome, label: t("manual.legend.display.glassDome") },
+  { key: "moisture", icon: careIcons.moisture, slash: true, cls: "ps-warn", label: t("manual.legend.precautions.avoidMoisture") },
+  { key: "sun", icon: careIcons.sun, slash: true, cls: "ps-warn", label: t("manual.legend.precautions.avoidSunlight") },
+  { key: "temp", icon: careIcons.temperature, cls: "ps-warn", label: t("manual.legend.precautions.temperatureSensitive") },
+  { key: "care", icon: careIcons.care, cls: "ps-warn", label: t("manual.legend.precautions.handleWithCare") }
+])
+
+const waitForPrintImages = async () => {
   await nextTick()
-  window.print()
-  pageSize.value = before
+  const imgs = [...document.querySelectorAll(".print-sheet img")]
+  const pending = imgs.filter((img) => !img.complete)
+  if (!pending.length) return
+  await Promise.race([
+    Promise.all(pending.map((img) => new Promise((done) => {
+      img.addEventListener("load", done, { once: true })
+      img.addEventListener("error", done, { once: true })
+    }))),
+    new Promise((done) => setTimeout(done, 5000))
+  ])
 }
+
+const printPage = async () => {
+  printThumbs.value = true
+  await waitForPrintImages()
+  window.print()
+}
+
+// Ctrl/Cmd+P without the button: still switch the thumbnails on.
+const onBeforePrint = () => { printThumbs.value = true }
 
 watch([searchQuery, selectedType, sortKey], () => {
   pageSize.value = 12
 })
 
-onMounted(fetchData)
+onMounted(() => {
+  fetchData()
+  window.addEventListener("beforeprint", onBeforePrint)
+})
+onBeforeUnmount(() => window.removeEventListener("beforeprint", onBeforePrint))
 
 useHead({
   title: "Product Manual - BakeryHouse | Complete Product Guide",
@@ -338,16 +448,172 @@ useHead({
   color: #b45309;
 }
 
+.print-sheet {
+  display: none;
+}
+
 @media print {
+  @page {
+    size: portrait;
+    margin: 10mm 8mm;
+  }
   .no-print {
     display: none !important;
   }
-  article {
-    box-shadow: none !important;
-  }
   :global(header),
-  :global(footer) {
+  :global(footer),
+  :global(#__nuxt .fixed) {
     display: none !important;
+  }
+  :global(html),
+  :global(body) {
+    background: #fff !important;
+  }
+  .print-sheet {
+    display: block;
+    color: #111827;
+    font-size: 8.5pt;
+    line-height: 1.3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .ps-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    font-size: 8pt;
+  }
+  .ps-brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.25;
+  }
+  .ps-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .ps-date {
+    font-weight: 700;
+  }
+  .ps-title {
+    margin: 4px 0 8px;
+    text-align: center;
+    font-size: 13pt;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ps-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+  }
+  .ps-table th,
+  .ps-table td {
+    border: 0.75pt solid #111827;
+    padding: 3px 4px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .ps-table thead th {
+    background: #dc2626;
+    color: #fff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .ps-table tbody tr {
+    break-inside: avoid;
+  }
+  .ps-no {
+    width: 24px;
+    font-weight: 700;
+  }
+  .ps-name {
+    width: 18%;
+    font-weight: 700;
+  }
+  .ps-num {
+    white-space: nowrap;
+  }
+  .ps-img {
+    width: 46px;
+    height: 46px;
+    padding: 2px !important;
+  }
+  .ps-img img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin: 0 auto;
+    border-radius: 3px;
+    object-fit: cover;
+  }
+  .ps-icons {
+    --icon-bg: #fff;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 3px 5px;
+    white-space: nowrap;
+  }
+  .ps-warn {
+    flex-wrap: nowrap;
+    gap: 3px;
+  }
+  .ps-icons :deep(.app-icon),
+  .ps-legend :deep(.app-icon) {
+    font-size: 17px;
+    color: #1f2937;
+  }
+  .ps-table :deep(.app-icon.ps-ok),
+  .ps-legend :deep(.app-icon.ps-ok) {
+    color: #15803d;
+  }
+  .ps-table :deep(.app-icon.ps-no-go),
+  .ps-legend :deep(.app-icon.ps-no-go) {
+    color: #b91c1c;
+  }
+  .ps-warn :deep(.app-icon),
+  .ps-legend :deep(.app-icon.ps-warn) {
+    color: #c2410c;
+  }
+  .ps-spacer {
+    height: 12mm;
+    border: none !important;
+  }
+  .ps-legend {
+    margin-top: 6mm;
+    break-inside: avoid;
+  }
+  .ps-legend h2 {
+    margin-bottom: 4px;
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+  .ps-legend ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 24px;
+  }
+  .ps-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .ps-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 6.5pt;
+    line-height: 1.35;
+    color: #374151;
   }
 }
 </style>
