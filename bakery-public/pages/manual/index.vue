@@ -137,7 +137,7 @@
                     <span class="chip" :class="reheat(item).ok ? 'chip-ok' : ''"><AppIcon :name="reheat(item).icon" :slash="reheat(item).slash" />{{ reheat(item).label }}</span>
                     <template v-if="reheat(item).ok">
                       <span v-if="reheat(item).temperature" class="chip">{{ reheat(item).temperature }}</span>
-                      <span class="chip"><AppIcon :name="careIcons.time" />{{ reheat(item).time }}</span>
+                      <span v-if="reheat(item).time" class="chip"><AppIcon :name="careIcons.time" />{{ reheat(item).time }}</span>
                     </template>
                   </dd>
                 </div>

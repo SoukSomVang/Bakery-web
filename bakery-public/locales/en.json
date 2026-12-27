@@ -150,7 +150,12 @@
     "viewAll": "View All",
     "allImages": "All Images",
     "previous": "Previous news",
-    "next": "Next news"
+    "next": "Next news",
+    "notFoundTitle": "Article not found",
+    "notFoundText": "This news article was removed or the link is wrong.",
+    "loadFailedText": "The article could not be loaded. Check your connection and try again.",
+    "close": "Close",
+    "openImage": "Open photo {n}"
   },
   "home": {
     "discoverUs": "Discover Us",
@@ -239,5 +244,12 @@
     "next": "Next customers",
     "subtitle": "Cafés and businesses that serve BakeryHouse products",
     "visitWebsite": "Visit website"
+  },
+  "errorPage": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "genericTitle": "Something went wrong",
+    "genericText": "Please try again in a moment.",
+    "home": "Back to Home"
   }
 }

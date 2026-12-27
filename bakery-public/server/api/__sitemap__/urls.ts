@@ -20,9 +20,9 @@ export default defineSitemapEventHandler(async () => {
       lastmod: new Date(),
     },
     {
-      loc: '/products/breads',
-      changefreq: 'daily',
-      priority: 0.9,
+      loc: '/news',
+      changefreq: 'weekly',
+      priority: 0.8,
       lastmod: new Date(),
     },
     {

@@ -313,8 +313,6 @@
       </div>
     </section>
 
-    <!-- News Section -->
-    <!-- <NewsSection /> -->
   </div>
 </template>
 
@@ -328,25 +326,8 @@ import wholeBreadImage from "@/assets/images/mild-choice.webp";
 const router = useRouter();
 const { t, currentLocale } = useTranslation();
 
-// Use client-only wrapper for Firebase composable
-let getProductsByBakeryType;
-let getLatestNews;
-
-if (import.meta.client) {
-  const { getProductsByBakeryType: fetchProducts } = useProducts();
-  getProductsByBakeryType = fetchProducts;
-  const { getLatestNews: fetchLatestNews } = useNews();
-  getLatestNews = fetchLatestNews;
-} else {
-  // Server-side fallback
-  getProductsByBakeryType = async () => [];
-  getLatestNews = async () => [];
-}
-
-
-// Product data from Firestore
-const bakeryProducts = ref([]);
-const productsLoading = ref(true);
+// Firebase is client-only; the server build gets an empty list.
+const getLatestNews = import.meta.client ? useNews().getLatestNews : async () => [];
 
 // Latest news from Firestore (3 newest)
 const latestNews = ref([]);
@@ -376,32 +357,17 @@ const formatNewsDate = (date) => {
 };
 
 
-// Load products and news
+// Latest news for the carousel (Home shows no product list, so none is loaded).
 onMounted(async () => {
-  if (import.meta.client) {
-    // Products and news load side by side, so a slow product query does not
-    // hold up the news carousel.
-    const loadProducts = async () => {
-      try {
-        bakeryProducts.value = await getProductsByBakeryType("bakery");
-      } catch (error) {
-        console.error("Failed to load products:", error);
-      } finally {
-        productsLoading.value = false;
-      }
-    };
-    const loadNews = async () => {
-      try {
-        latestNews.value = await getLatestNews(8);
-      } catch (error) {
-        console.error("Failed to load news:", error);
-      } finally {
-        newsLoading.value = false;
-      }
-    };
-    await Promise.all([loadProducts(), loadNews()]);
-  } else {
-    productsLoading.value = false;
+  if (!import.meta.client) {
+    newsLoading.value = false;
+    return;
+  }
+  try {
+    latestNews.value = await getLatestNews(8);
+  } catch (error) {
+    console.error("Failed to load news:", error);
+  } finally {
     newsLoading.value = false;
   }
 });

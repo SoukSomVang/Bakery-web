@@ -58,14 +58,14 @@
                 <div class="min-w-0">
                   <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ t('contact.followUs') }}</h3>
                   <div class="flex space-x-2 -ml-2">
-                    <a href="https://wa.me/8562055221214" class="text-red-600 hover:text-red-800 transition-colors p-2 inline-flex" target="_blank" rel="noopener">
-                      <img :src="WhatsappIcon" alt="FaceBook icon" class="w-5 h-5">
+                    <a href="https://wa.me/8562055221214" class="text-red-600 hover:text-red-800 transition-colors p-2 inline-flex" target="_blank" rel="noopener" aria-label="WhatsApp">
+                      <img :src="WhatsappIcon" alt="" class="w-5 h-5">
                     </a>
-                    <a href="https://www.tiktok.com/@bakeryhouse78?_t=ZS-90NpDLS35HD&_r=1" class="text-red-600 hover:text-red-800 transition-colors p-2 inline-flex" target="_blank" rel="noopener">
-                      <img :src="TikTokIcon" alt="FaceBook icon" class="w-5 h-5">
+                    <a href="https://www.tiktok.com/@bakeryhouse78" class="text-red-600 hover:text-red-800 transition-colors p-2 inline-flex" target="_blank" rel="noopener" aria-label="TikTok">
+                      <img :src="TikTokIcon" alt="" class="w-5 h-5">
                     </a>
-                    <a href="#" class="text-red-600 hover:text-red-800 transition-colors p-2 inline-flex" target="_blank" rel="noopener">
-                      <img :src="FacebookIcon" alt="FaceBook icon" class="w-5 h-5">
+                    <a v-if="FACEBOOK_URL" :href="FACEBOOK_URL" class="text-red-600 hover:text-red-800 transition-colors p-2 inline-flex" target="_blank" rel="noopener" aria-label="Facebook">
+                      <img :src="FacebookIcon" alt="" class="w-5 h-5">
                     </a>
                   </div>
                 </div>
@@ -142,6 +142,7 @@ import BackgrounImage from "@/assets/images/contact-us-page.jpeg";
 import WhatsappIcon from "@/assets/images/icons/whatsapp_red_color.png";
 import TikTokIcon from "@/assets/images/icons/tik-tok-red-color.png";
 import FacebookIcon from "@/assets/images/icons/facebook-app-red-color.png";
+import { FACEBOOK_URL } from "~/composables/useSocialLinks";
 
 const { t } = useTranslation();
 const LOCATION = "https://maps.app.goo.gl/wHpTRKX8xvqQYYpd6"
@@ -154,7 +155,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Contact BakeryHouse for custom orders, inquiries, or feedback. Visit our locations or send us a message - we\'d love to hear from you!'
+      content: 'Contact BakeryHouse in Vientiane by phone, email or WhatsApp for orders, questions or feedback.'
     },
     {
       property: 'og:title',
@@ -162,145 +163,10 @@ useHead({
     },
     {
       property: 'og:description',
-      content: 'Get in touch with BakeryHouse for the freshest baked goods, custom orders, and catering services. Multiple locations to serve you better.'
+      content: 'Get in touch with BakeryHouse in Vientiane, Laos, by phone, email or WhatsApp.'
     }
   ]
 })
-
-// Form data
-const form = ref({
-  firstName: '',
-  lastName: '',
-  email: '',
-  phone: '',
-  subject: '',
-  message: ''
-})
-
-const isSubmitting = ref(false)
-const submitMessage = ref(null)
-
-// Branch data
-const branches = ref([
-  {
-    name: 'Treekoff NornqNieng',
-    hours: '6:00 AM - 8:00 PM',
-    phone: '+1 555-555-5556',
-    specialty: 'Artisan breads, Croissants'
-  },
-  {
-    name: 'Treekoff Dongpalan',
-    hours: '6:30 AM - 7:30 PM',
-    phone: '+1 555-555-5557',
-    specialty: 'Pastries, Coffee pairings'
-  },
-  {
-    name: 'Treekoff Wattainoy',
-    hours: '5:30 AM - 9:00 PM',
-    phone: '+1 555-555-5558',
-    specialty: 'Quick service, Cakes'
-  },
-  {
-    name: 'Treekoff Vatchan',
-    hours: '6:00 AM - 8:30 PM',
-    phone: '+1 555-555-5559',
-    specialty: 'Full menu, Custom orders'
-  }
-])
-
-// FAQ data
-const faqs = ref([
-  {
-    question: 'What are your opening hours?',
-    answer: 'Our opening hours vary by location. Most of our bakeries open early at 5:30-6:30 AM and close between 7:30-9:00 PM. Please check the specific hours for each location above.'
-  },
-  {
-    question: 'Do you take custom orders?',
-    answer: 'Yes! We specialize in custom orders for birthdays, weddings, corporate events, and special occasions. Please contact us at least 48 hours in advance for custom cakes and pastries.'
-  },
-  {
-    question: 'Do you offer catering services?',
-    answer: 'Absolutely! We provide catering services for events of all sizes. Our catering menu includes fresh pastries, sandwiches, coffee, and custom dessert platters. Contact us to discuss your needs.'
-  },
-  {
-    question: 'Are your products made fresh daily?',
-    answer: 'Yes, all our products are baked fresh daily using the finest ingredients. We start baking before dawn to ensure everything is fresh when you visit us.'
-  },
-  {
-    question: 'Do you have gluten-free or vegan options?',
-    answer: 'We offer a selection of gluten-free and vegan options. Please ask our staff about available alternatives or contact us in advance for special dietary requirements.'
-  },
-  {
-    question: 'Can I place orders online?',
-    answer: 'Currently, we accept orders via phone and in-person. We\'re working on an online ordering system. For now, please call your preferred location or visit us directly.'
-  }
-])
-
-const openFAQs = ref([])
-
-// Methods
-const handleSubmit = async () => {
-  isSubmitting.value = true
-  submitMessage.value = null
-
-  try {
-    // Simulate API call - replace with actual Firebase/API integration
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
-    // Here you would typically send the data to Firebase or your backend
-    console.log('Form submitted:', form.value)
-    
-    // Reset form
-    form.value = {
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
-    }
-    
-    submitMessage.value = {
-      type: 'success',
-      text: 'Thank you for your message! We\'ll get back to you within 24 hours.'
-    }
-  } catch (error) {
-    console.error('Error submitting form:', error)
-    submitMessage.value = {
-      type: 'error',
-      text: 'There was an error sending your message. Please try again or contact us directly.'
-    }
-  } finally {
-    isSubmitting.value = false
-  }
-}
-
-const toggleFAQ = (index) => {
-  if (openFAQs.value.includes(index)) {
-    openFAQs.value = openFAQs.value.filter(i => i !== index)
-  } else {
-    openFAQs.value.push(index)
-  }
-}
-
-// Firebase integration example (uncomment to use)
-/*
-const { $firestore } = useNuxtApp()
-
-const submitToFirebase = async (formData) => {
-  try {
-    await $firestore.collection('contact-messages').add({
-      ...formData,
-      timestamp: new Date(),
-      status: 'new'
-    })
-    return { success: true }
-  } catch (error) {
-    console.error('Firebase error:', error)
-    return { success: false, error }
-  }
-}
-*/
 </script>
 
 <style scoped>

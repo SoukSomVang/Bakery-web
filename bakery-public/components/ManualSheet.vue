@@ -44,7 +44,7 @@
             </span>
           </td>
           <td>
-            <span v-if="reheat(item).ok" class="ps-icons"><AppIcon :name="careIcons.time" />{{ reheat(item).time }}</span>
+            <span v-if="reheat(item).ok && reheat(item).time" class="ps-icons"><AppIcon :name="careIcons.time" />{{ reheat(item).time }}</span>
             <span v-else>-</span>
           </td>
           <td><span class="ps-icons"><AppIcon v-for="x in storageOf(item)" :key="x.key" :name="x.icon" :slash="x.slash" /></span></td>

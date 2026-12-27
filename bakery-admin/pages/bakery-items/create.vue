@@ -221,7 +221,7 @@
                     <input
                       v-model.number="form.reheat_time_max"
                       type="number"
-                      min="1"
+                      :min="form.reheat_time_min || 1"
                       class="form-input"
                       placeholder="10"
                     />
@@ -357,6 +357,14 @@ const submitForm = async () => {
     }
     if (form.value.display_methods.length === 0) {
       alert('Please select at least one display method')
+      return
+    }
+    // Reheat times: the minimum may not be more than the maximum (the site
+    // showed "10–9 min" for an item saved that way).
+    const tMin = Number(form.value.reheat_time_min) || 0
+    const tMax = Number(form.value.reheat_time_max) || 0
+    if (form.value.can_reheat && tMin && tMax && tMin > tMax) {
+      alert(`Min reheat time (${tMin} min) is more than max time (${tMax} min). Please correct it.`)
       return
     }
 

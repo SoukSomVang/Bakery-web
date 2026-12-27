@@ -13,9 +13,6 @@ export default defineNuxtConfig({
     // Smooth cross-fade between pages (styles in assets/css/transitions.css).
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
-      htmlAttrs: {
-        lang: 'en-LA', // English in Laos
-      },
       title: 'BakeryHouse',
       meta: [
         { charset: 'utf-8' },
@@ -28,14 +25,12 @@ export default defineNuxtConfig({
         { name: 'google-site-verification', content: 'WyodPu_YzHpBhtOlIKnaruttNINUuCQ9hDuv4UvO3j8' },
 
         // Language & Location
-        { 'http-equiv': 'content-language', content: 'en-LA' },
-        { name: 'language', content: 'English' },
         { name: 'geo.region', content: 'LA' }, // Laos country code
         { name: 'geo.placename', content: 'Vientiane' },
         { name: 'geo.position', content: '17.9757;102.6331' }, // Vientiane coordinates
 
         // SEO Meta Tags - Laos Focused
-        { name: 'description', content: 'BakeryHouse - Premium bakery in Vientiane, Laos offering fresh baked goods, custom cakes, pastries, and desserts. Best bakery in Laos for weddings, birthdays, and special occasions. Order online for pickup or delivery in Vientiane.' },
+        { name: 'description', content: 'BakeryHouse - Premium bakery in Vientiane, Laos offering fresh baked goods, custom cakes, pastries, and desserts. Best bakery in Laos for weddings, birthdays, and special occasions.' },
         { name: 'keywords', content: 'bakery laos, vientiane bakery, bakeryhouse, bakeryhouse laos, fresh bread laos, custom cakes vientiane, pastries laos, desserts vientiane, wedding cakes laos, birthday cakes vientiane, best bakery laos, ร้านเบเกอรี่ลาว, ຮ້ານເບເກີຣີ, bread vientiane, cake shop laos' },
         { name: 'author', content: 'BakeryHouse' },
         { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
@@ -45,7 +40,6 @@ export default defineNuxtConfig({
         { property: 'og:title', content: 'BakeryHouse' },
         { property: 'og:description', content: 'Premium bakery in Vientiane, Laos offering fresh baked goods, custom cakes, pastries, and desserts. Best bakery in Laos for weddings, birthdays, and special occasions.' },
         { property: 'og:image', content: 'https://bakery-house.org/icon-192.png' },
-        { property: 'og:url', content: 'https://bakery-house.org' },
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'BakeryHouse' },
         { property: 'og:locale', content: 'en_LA' },
@@ -89,8 +83,6 @@ export default defineNuxtConfig({
         // Web Manifest
         { rel: 'manifest', href: '/manifest.json' },
 
-        // Canonical URL
-        { rel: 'canonical', href: 'https://bakery-house.org' },
       ],
       script: [
         // JSON-LD Schema for Local Business in Laos

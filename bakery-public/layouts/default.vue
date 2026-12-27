@@ -64,69 +64,7 @@
           </NuxtLink>
 
           <!-- Products Dropdown Menu -->
-          <!-- <div class="relative" ref="productsDropdown">
-            <button
-              @click="toggleProductsDropdown"
-              class="nav-link flex items-center"
-              :class="{
-                active:
-                  isProductsDropdownOpen || $route.path.startsWith('/products'),
-              }"
-            >
-              Products
-              <AppIcon name="expand_more" class="text-base ml-1 transform transition-transform duration-200" :class="{ 'rotate-180': isProductsDropdownOpen }" />
-            </button>
 
-           
-            <div
-              v-show="isProductsDropdownOpen"
-              class="absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg border z-10"
-            >
-              <div class="py-1">
-                <NuxtLink
-                  to="/products/breads"
-                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                >
-                  Fresh Breads
-                </NuxtLink>
-
-                <NuxtLink
-                  to="/products/pastries"
-                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                >
-                  Pastries
-                </NuxtLink>
-                <NuxtLink
-                  to="/products/cookies"
-                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                >
-                  Cookies
-                </NuxtLink>
-              </div>
-            </div>
-          </div> -->
-
-          <!-- <NuxtLink
-            to="/gallery"
-            class="nav-link"
-            :class="{ active: $route.path === '/gallery' }"
-          >
-            Gallery
-          </NuxtLink>
-          <NuxtLink
-            to="/branches"
-            class="nav-link"
-            :class="{ active: $route.path === '/branches' }"
-          >
-            Locations
-          </NuxtLink>
-          <NuxtLink
-            to="/catering"
-            class="nav-link"
-            :class="{ active: $route.path === '/catering' }"
-          >
-            Catering
-          </NuxtLink> -->
         </div>
 
         <!-- Action Buttons - Hidden on mobile -->
@@ -226,75 +164,9 @@
               {{ t('nav.contactUs') }}
             </NuxtLink>
           </div>
-          <!-- <div class="py-2">
-            <span class="text-gray-700 font-medium">Products</span>
-            <div class="ml-4 mt-1 space-y-1">
-              <NuxtLink
-                to="/products/breads"
-                class="block py-1 text-sm text-gray-600 hover:text-red-800"
-              >
-                Fresh Breads
-              </NuxtLink>
-
-              <NuxtLink
-                to="/products/pastries"
-                class="block py-1 text-sm text-gray-600 hover:text-red-800"
-              >
-                Pastries
-              </NuxtLink>
-              <NuxtLink
-                to="/products/cookies"
-                class="block py-1 text-sm text-gray-600 hover:text-red-800"
-              >
-                Cookies
-              </NuxtLink>
-            </div>
-          </div>
-          <NuxtLink
-            to="/gallery"
-            class="block py-3 text-gray-700 hover:text-red-800"
-          >
-            Gallery
-          </NuxtLink>
-          <NuxtLink
-            to="/branches"
-            class="block py-3 text-gray-700 hover:text-red-800"
-          >
-            Locations
-          </NuxtLink>
-          <NuxtLink
-            to="/catering"
-            class="block py-3 text-gray-700 hover:text-red-800"
-          >
-            Catering
-          </NuxtLink> -->
         </div>
       </div>
       </Transition>
-
-      <!-- Search Overlay -->
-      <div
-        v-show="isSearchOpen"
-        class="absolute top-full left-0 w-full bg-white border-t border-gray-200 shadow-lg"
-      >
-        <div class="container mx-auto px-4 py-4">
-          <div class="relative">
-            <input
-              type="text"
-              placeholder="Search for bakery items..."
-              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-800 focus:border-transparent"
-              v-model="searchQuery"
-              @keyup.enter="performSearch"
-            />
-            <button
-              @click="performSearch"
-              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-red-800"
-            >
-              <AppIcon name="search" class="text-xl" />
-            </button>
-          </div>
-        </div>
-      </div>
     </header>
 
     <!-- Main Content -->
@@ -348,37 +220,6 @@
           </div>
 
           <!-- Services -->
-          <!-- <div>
-            <h3 class="text-base sm:text-lg font-semibold mb-2 sm:mb-4">Services</h3>
-            <ul class="space-y-0.5 sm:space-y-2">
-              <li>
-                <NuxtLink to="/catering" class="inline-block py-1 text-red-400 hover:text-red-300"
-                  >Catering</NuxtLink
-                >
-              </li>
-              <li>
-                <NuxtLink
-                  to="/products/cookies"
-                  class="inline-block py-1 text-red-400 hover:text-red-300"
-                  >Custom Orders</NuxtLink
-                >
-              </li>
-              <li>
-                <NuxtLink
-                  to="/products/cakes"
-                  class="inline-block py-1 text-red-400 hover:text-red-300"
-                  >Wedding Cakes</NuxtLink
-                >
-              </li>
-              <li>
-                <NuxtLink
-                  to="/contact-us"
-                  class="inline-block py-1 text-red-400 hover:text-red-300"
-                  >Consultation</NuxtLink
-                >
-              </li>
-            </ul>
-          </div> -->
 
           <!-- Contact -->
           <div class="col-span-2 sm:col-span-1">
@@ -406,18 +247,18 @@
               <h4 class="text-sm font-semibold mb-2">{{ t('footer.followUs') }}</h4>
               <div class="flex space-x-1 -ml-2">
                 <!-- WhatsApp -->
-                <a href="https://wa.me/8562055221214" class="text-gray-400 p-2 inline-flex" target="_blank" rel="noopener">
-                  <img :src="WhatsappIcon" alt="whatsapp-icon" class="w-5 h-5">
+                <a href="https://wa.me/8562055221214" class="text-gray-400 p-2 inline-flex" target="_blank" rel="noopener" aria-label="WhatsApp">
+                  <img :src="WhatsappIcon" alt="" class="w-5 h-5">
                 </a>
 
                 <!-- TikTok -->
-                <a href="https://www.tiktok.com/@bakeryhouse78?_t=ZS-90NpDLS35HD&_r=1" class="text-gray-400 p-2 inline-flex" target="_blank" rel="noopener">
-                  <img :src="TikTokIcon" alt="tiktok-icon" class="w-5 h-5">
+                <a href="https://www.tiktok.com/@bakeryhouse78" class="text-gray-400 p-2 inline-flex" target="_blank" rel="noopener" aria-label="TikTok">
+                  <img :src="TikTokIcon" alt="" class="w-5 h-5">
                 </a>
 
-                <!-- Facebook -->
-                <a href="#" class="text-gray-400 p-2 inline-flex" target="_blank" rel="noopener">
-                  <img :src="FacebookIcon" alt="facebook-icon" class="w-5 h-5">
+                <!-- Facebook: shown once FACEBOOK_URL in composables/useSocialLinks.js is set -->
+                <a v-if="FACEBOOK_URL" :href="FACEBOOK_URL" class="text-gray-400 p-2 inline-flex" target="_blank" rel="noopener" aria-label="Facebook">
+                  <img :src="FacebookIcon" alt="" class="w-5 h-5">
                 </a>
               </div>
             </div>
@@ -475,6 +316,7 @@ import Logo from "@/assets/images/logo/logo-red-640.webp";
 import WhatsappIcon from "@/assets/images/icons/whatsapp.png";
 import TikTokIcon from "@/assets/images/icons/tik-tok.png";
 import FacebookIcon from "@/assets/images/icons/facebook.png";
+import { FACEBOOK_URL } from "~/composables/useSocialLinks";
 
 const { t } = useTranslation();
 
@@ -483,11 +325,7 @@ const route = useRoute();
 const router = useRouter();
 
 // Reactive state for navigation
-const isProductsDropdownOpen = ref(false);
 const isMobileMenuOpen = ref(false);
-const isSearchOpen = ref(false);
-const searchQuery = ref("");
-const productsDropdown = ref(null);
 
 // Helper function to check if route is active
 const isRouteActive = (path) => {
@@ -498,36 +336,8 @@ const isRouteActive = (path) => {
 const showScrollTop = ref(false);
 
 // Toggle functions
-const toggleProductsDropdown = () => {
-  isProductsDropdownOpen.value = !isProductsDropdownOpen.value;
-};
-
 const toggleMobileMenu = () => {
   isMobileMenuOpen.value = !isMobileMenuOpen.value;
-};
-
-const toggleSearch = () => {
-  isSearchOpen.value = !isSearchOpen.value;
-  if (isSearchOpen.value && import.meta.client) {
-    nextTick(() => {
-      const searchInput = document.querySelector('input[type="text"]');
-      if (searchInput) searchInput.focus();
-    });
-  }
-};
-
-const toggleUserMenu = () => {
-  // Handle user menu toggle (can be expanded)
-  console.log("User menu clicked");
-};
-
-const performSearch = () => {
-  if (searchQuery.value.trim()) {
-    // Navigate to search results page
-    navigateTo(`/search?q=${encodeURIComponent(searchQuery.value)}`);
-    isSearchOpen.value = false;
-    searchQuery.value = "";
-  }
 };
 
 // Scroll to top function
@@ -547,38 +357,24 @@ const handleScroll = () => {
   }
 };
 
-// Close dropdowns when clicking outside
-const closeDropdowns = (event) => {
-  if (
-    productsDropdown.value &&
-    !productsDropdown.value.contains(event.target)
-  ) {
-    isProductsDropdownOpen.value = false;
-  }
-};
-
 // Handle route changes - watch route to close menus
 watch(
   () => route.path,
   () => {
     // Close mobile menu on route change
     isMobileMenuOpen.value = false;
-    isProductsDropdownOpen.value = false;
-    isSearchOpen.value = false;
   }
 );
 
 // Lifecycle hooks
 onMounted(() => {
   if (import.meta.client) {
-    document.addEventListener("click", closeDropdowns);
     window.addEventListener("scroll", handleScroll);
   }
 });
 
 onUnmounted(() => {
   if (import.meta.client) {
-    document.removeEventListener("click", closeDropdowns);
     window.removeEventListener("scroll", handleScroll);
   }
 });

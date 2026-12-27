@@ -1,182 +1,47 @@
-import {
-  collection,
-  doc,
-  getDocs,
-  getDoc,
-  query,
-  where,
-  orderBy,
-  limit,
-  onSnapshot
-} from 'firebase/firestore'
+import { collection, doc, getDocs, getDoc, query, where } from 'firebase/firestore'
 
 export const useNews = () => {
-  // Check if Firestore is available
-  const checkFirestore = (db) => {
-    if (!db) {
-      console.error('PUBLIC: Firestore is not available from useClientFirebase')
-      throw new Error('PUBLIC: Firestore is not available. Please enable Firestore in Firebase Console.')
-    }
-    console.log('✅ PUBLIC: Firestore is available:', !!db)
-  }
-
-  // Sort newest-first by createdAt (stable across edits). Falls back to publishedAt if missing.
-  const sortByCreatedAtDesc = (list) => {
-    return list.sort((a, b) => {
-      const dateA = a.createdAt?.toDate?.() || a.publishedAt?.toDate?.() || new Date(0)
-      const dateB = b.createdAt?.toDate?.() || b.publishedAt?.toDate?.() || new Date(0)
-      return dateB - dateA
-    })
-  }
-
-  // Get all published news
-  const getNews = async () => {
-    try {
-      const { db } = useClientFirebase()
-      checkFirestore(db)
-
-      // Try query with index first
-      try {
-        const q = query(
-          collection(db, 'news'),
-          where('isPublished', '==', true),
-          orderBy('createdAt', 'desc')
-        )
-        const querySnapshot = await getDocs(q)
-        console.log('✅ PUBLIC: Got all news with createdAt orderBy:', querySnapshot.size)
-        return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-      } catch (indexError) {
-        // If index error, fall back to simpler query
-        if (indexError.code === 'failed-precondition' || indexError.message.includes('index')) {
-          console.warn('⚠️ PUBLIC: Firestore index missing for getNews, using fallback')
-
-          const q = query(
-            collection(db, 'news'),
-            where('isPublished', '==', true)
-          )
-          const querySnapshot = await getDocs(q)
-          const allNews = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-          sortByCreatedAtDesc(allNews)
-
-          console.log('✅ PUBLIC: Got all news with fallback query:', allNews.length)
-          return allNews
-        }
-        throw indexError
-      }
-    } catch (error) {
-      console.error('PUBLIC: Error getting news:', error)
-      throw error
-    }
-  }
-
-  // Get latest news with limit
-  const getLatestNews = async (limitCount = 3) => {
-    try {
-      const { db } = useClientFirebase()
-      checkFirestore(db)
-
-      // Try query with index first
-      try {
-        const q = query(
-          collection(db, 'news'),
-          where('isPublished', '==', true),
-          orderBy('createdAt', 'desc'),
-          limit(limitCount)
-        )
-        const querySnapshot = await getDocs(q)
-        console.log('✅ PUBLIC: Got news with createdAt orderBy:', querySnapshot.size)
-        return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-      } catch (indexError) {
-        // If index error, fall back to simpler query
-        if (indexError.code === 'failed-precondition' || indexError.message.includes('index')) {
-          console.warn('⚠️ PUBLIC: Firestore index missing, using fallback query')
-          console.warn('Create index at:', indexError.message)
-
-          const q = query(
-            collection(db, 'news'),
-            where('isPublished', '==', true)
-          )
-          const querySnapshot = await getDocs(q)
-          const allNews = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-          sortByCreatedAtDesc(allNews)
-
-          console.log('✅ PUBLIC: Got news with fallback query:', allNews.length)
-          return allNews.slice(0, limitCount)
-        }
-        throw indexError
-      }
-    } catch (error) {
-      console.error('PUBLIC: Error getting latest news:', error)
-      throw error
-    }
-  }
-
-  // Get news by ID
-  const getNewsById = async (id) => {
-    try {
-      const { db } = useClientFirebase()
-      checkFirestore(db)
-      const docRef = doc(db, 'news', id)
-      const docSnap = await getDoc(docRef)
-      if (docSnap.exists()) {
-        return { id: docSnap.id, ...docSnap.data() }
-      } else {
-        throw new Error('News not found')
-      }
-    } catch (error) {
-      console.error('PUBLIC: Error getting news:', error)
-      throw error
-    }
-  }
-
-  // Get news by category
-  const getNewsByCategory = async (category) => {
-    try {
-      const { db } = useClientFirebase()
-      checkFirestore(db)
-      const q = query(
-        collection(db, 'news'),
-        where('isPublished', '==', true),
-        where('category', '==', category),
-        orderBy('publishedAt', 'desc')
-      )
-      const querySnapshot = await getDocs(q)
-      return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-    } catch (error) {
-      console.error('PUBLIC: Error getting news by category:', error)
-      throw error
-    }
-  }
-
-  // Real-time listener for news
-  const subscribeToNews = (callback, limitCount = null) => {
+  const getDb = () => {
     const { db } = useClientFirebase()
-    if (!db) return () => {}
+    if (!db) throw new Error('PUBLIC: Firestore is not available.')
+    return db
+  }
 
-    let q = query(
-      collection(db, 'news'),
-      where('isPublished', '==', true),
-      orderBy('publishedAt', 'desc')
-    )
+  // Newest first by createdAt (stable across edits), falling back to publishedAt.
+  const toTime = (n) => n.createdAt?.toDate?.() || n.publishedAt?.toDate?.() || new Date(0)
+  const sortNewestFirst = (list) => list.sort((a, b) => toTime(b) - toTime(a))
 
-    if (limitCount) {
-      q = query(q, limit(limitCount))
+  // All published news. Sorted here rather than with orderBy: the news list is
+  // small, and this needs no composite Firestore index (the indexed query used
+  // to fail first on every visit and then fall back to this one).
+  const getNews = async () => {
+    const snap = await getDocs(query(collection(getDb(), 'news'), where('isPublished', '==', true)))
+    return sortNewestFirst(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
+  }
+
+  const getLatestNews = async (limitCount = 3) => (await getNews()).slice(0, limitCount)
+
+  // One article. A missing or unpublished article (the rules answer
+  // "permission denied" for both) throws an error with code 'news/not-found'.
+  const getNewsById = async (id) => {
+    let snap
+    try {
+      snap = await getDoc(doc(getDb(), 'news', id))
+    } catch (error) {
+      if (error?.code === 'permission-denied') {
+        const notFound = new Error('News not found')
+        notFound.code = 'news/not-found'
+        throw notFound
+      }
+      throw error
     }
-
-    return onSnapshot(q, (querySnapshot) => {
-      const news = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }))
-      callback(news)
-    })
+    if (!snap.exists() || snap.data().isPublished !== true) {
+      const notFound = new Error('News not found')
+      notFound.code = 'news/not-found'
+      throw notFound
+    }
+    return { id: snap.id, ...snap.data() }
   }
 
-  return {
-    getNews,
-    getLatestNews,
-    getNewsById,
-    getNewsByCategory,
-    subscribeToNews
-  }
+  return { getNews, getLatestNews, getNewsById }
 }

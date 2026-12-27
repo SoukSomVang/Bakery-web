@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Monorepo with two independent Nuxt 4 apps that share a Firestore database:
 
 - **`bakery-public/`** — public-facing site (BakeryHouse, Vientiane, Laos). Read-only Firestore access. SSG output, EN/LO i18n. Deployed to `bakery-public.pages.dev` / `bakery-house.org`.
-- **`bakery-admin/`** — internal CRUD dashboard. No auth implemented; relies on Cloudflare Pages obscurity. Deployed to `bakery-admin.pages.dev`.
+- **`bakery-admin/`** — internal CRUD dashboard behind Firebase Auth (email/password, sign-up disabled). Roles: `super_admin` and `editor`, stored in Firestore `adminUsers/{email}`; the owner `bakeryhousebk@gmail.com` is always super admin. `middleware/auth.global.js` + `composables/useAdminAuth.js` guard every page. Deployed to `bakery-admin.pages.dev`.
 - **`shared-configs/`** — Firebase config + shared types. NOT a package — files are imported via relative paths (e.g. `../../shared-configs/firebase-config.js`).
 
 Each app has its own `package.json` and `node_modules`. Root `package.json` only orchestrates and holds the `firebase` dep used by Firestore rule deploys.
@@ -26,7 +26,7 @@ npm run build:all
 npm run deploy:firestore  # firebase deploy --only firestore:rules,firestore:indexes
 ```
 
-There are **no lint, format, or test scripts**. There is no test framework. Type-checking is not wired up; the apps are primarily `.js` with a thin `tsconfig.json` in each.
+There are **no lint or format scripts**. `npm test` (root) runs `node --test tests/*.test.js`. Type-checking is not wired up; the apps are primarily `.js` with a thin `tsconfig.json` in each.
 
 ## Architecture notes
 
@@ -40,9 +40,9 @@ There's also an unused `shared-configs/firebase-config-new.js` pointing at a **d
 
 **Firebase credentials are hardcoded** in `shared-configs/firebase-config.js` and `useClientFirebase.js`. There are no `.env` files. The admin app's `nuxt.config.ts` declares `runtimeConfig` env keys but nothing reads them — the hardcoded config wins.
 
-**Firestore rules are permissive** (`allow read, write: if true` on every admin collection). The `bakeryItems` collection has a `validateBakeryItem` schema check that enforces a specific shape including `storage_methods`, `display_methods`, `can_reheat`/reheat fields, and `temperature_sensitive` — see `firestore.rules` before changing the bakery-item data model.
+**Firestore rules are role-based** (`firestore.rules`): public content (`news` when `isPublished == true`, `bakeryItems`, `bakeryTypes`, `customers`, ...) is world-readable and writable by editors; `storageData`, `bakeries`, `admin` and `adminUsers` are super-admin only; every other collection is closed. `customers` writes must use http(s) URLs. Rules are published from the Firebase console (the CLI accounts have no access to the project). Security notes live in `HANDOVER-security.md` (local only, never commit).
 
-**Collections in use:** `bakeryItems`, `bakeryTypes`, `branches`, `bakeries`, `news`, `storageData`. The `products`, `categories`, `orders`, `users` collections in the rules file are aspirational and unused by current code.
+**Collections in use:** `bakeryItems`, `bakeryTypes`, `branches`, `bakeries`, `news`, `storageData`, `customers`, `adminUsers`. `products` and `categories` exist in the rules but are unused.
 
 ## i18n (public app only)
 
@@ -55,6 +55,6 @@ Push to `main` → `.github/workflows/cloudflare-pages.yml` builds both apps in 
 ## Conventions
 
 - Composables are `.js`, not `.ts`. Don't introduce TS in composables unless converting wholesale.
-- Page routes follow Nuxt file-based routing. Edit pages in `app/pages/` of each app (note: `bakery-admin/pages/` is at the app root, not under `app/`).
+- Page routes follow Nuxt file-based routing. Pages live in each app's `pages/` folder at the app root (`bakery-public/pages/`, `bakery-admin/pages/`); there is no `app/` folder.
 - Pinia is installed in both apps but only `bakery-admin/stores/bakery.js` actually exists.
 - Heavy `console.log` instrumentation in Firebase init paths is intentional debugging output — don't strip it without checking it isn't load-bearing for troubleshooting.

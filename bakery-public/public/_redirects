@@ -1,3 +1,9 @@
+# Old pages that were removed: send visitors and search engines on.
+/news-static      /news      301
+/news-static/     /news      301
+/products/breads  /products  301
+/products/breads/ /products  301
+
 # Deep links to client-rendered routes get the SPA shell with status 200.
 # Cloudflare ignores "/* /index.html 200" (it loops), so name the routes.
 # Target "/200" not "/200.html": Pages redirects .html URLs to the pretty URL.

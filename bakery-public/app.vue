@@ -9,6 +9,18 @@
 </template>
 
 <script setup>
+// Each page names its own address as canonical (not always the home page), and
+// the page language follows the chosen locale so screen readers use the right
+// voice for Lao.
+const route = useRoute()
+const { currentLocale } = useTranslation()
+const canonicalPath = (path) => (path === '/' ? '/' : path.replace(/\/+$/, ''))
+useHead({
+  htmlAttrs: { lang: computed(() => (currentLocale.value === 'lo' ? 'lo' : 'en')) },
+  link: [{ rel: 'canonical', href: computed(() => `https://bakery-house.org${canonicalPath(route.path)}`) }],
+  meta: [{ property: 'og:url', content: computed(() => `https://bakery-house.org${canonicalPath(route.path)}`) }]
+})
+
 // Global error handler for iOS debugging
 if (import.meta.client) {
   // Catch and log all errors

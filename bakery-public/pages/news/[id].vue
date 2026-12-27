@@ -17,14 +17,18 @@
     <!-- Error State -->
     <div v-else-if="error" class="container mx-auto px-4 py-16">
       <div class="bg-red-50 border border-red-200 rounded-lg p-6 sm:p-8 text-center">
-        <h2 class="text-2xl font-bold text-red-800 mb-4">{{ t('news.error') }}</h2>
-        <p class="text-red-600 mb-6">{{ error }}</p>
-        <button
-          @click="navigateTo('/')"
-          class="bg-red-800 hover:bg-red-900 text-white px-6 py-3 rounded-lg transition-colors"
+        <h2 class="text-2xl font-bold text-red-800 mb-4">
+          {{ error === 'not-found' ? t('news.notFoundTitle') : t('news.error') }}
+        </h2>
+        <p class="text-red-700 mb-6">
+          {{ error === 'not-found' ? t('news.notFoundText') : t('news.loadFailedText') }}
+        </p>
+        <NuxtLink
+          to="/news"
+          class="inline-flex min-h-[44px] items-center bg-red-800 hover:bg-red-900 text-white px-6 py-3 rounded-lg transition-colors"
         >
-          {{ t('news.backToHome') }}
-        </button>
+          {{ t('news.backToNews') }}
+        </NuxtLink>
       </div>
     </div>
 
@@ -61,28 +65,44 @@
       <!-- Featured Image -->
       <div v-if="newsItem.imageUrl || (newsItem.images && newsItem.images.length > 0)" class="mb-8">
         <!-- Single Image -->
-        <img
+        <button
           v-if="!newsItem.images || newsItem.images.length === 1"
-          :src="sizedImage(newsItem.imageUrl || newsItem.images[0], 'h')"
-          :alt="displayTitle"
-          class="w-full h-auto max-h-[600px] object-cover rounded-lg shadow-xl"
-        />
+          type="button"
+          class="block w-full rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-red-800 focus-visible:ring-offset-2"
+          :aria-label="t('news.openImage', { n: 1 })"
+          @click="openImageModal(newsItem.imageUrl || newsItem.images[0])"
+        >
+          <img
+            :src="sizedImage(newsItem.imageUrl || newsItem.images[0], 'h')"
+            :alt="displayTitle"
+            class="w-full h-auto max-h-[600px] object-cover rounded-lg shadow-xl"
+          />
+        </button>
 
         <!-- Multiple Images Gallery -->
         <div v-else class="space-y-4">
           <!-- Main/Featured Image -->
-          <img
-            :src="sizedImage(newsItem.images[0], 'h')"
-            :alt="displayTitle"
-            class="w-full h-auto max-h-[800px] object-cover rounded-lg shadow-xl"
-          />
+          <button
+            type="button"
+            class="block w-full rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-red-800 focus-visible:ring-offset-2"
+            :aria-label="t('news.openImage', { n: 1 })"
+            @click="openImageModal(newsItem.images[0])"
+          >
+            <img
+              :src="sizedImage(newsItem.images[0], 'h')"
+              :alt="displayTitle"
+              class="w-full h-auto max-h-[800px] object-cover rounded-lg shadow-xl"
+            />
+          </button>
 
           <!-- Additional Images Grid (shows first 2, +N overlay on the 2nd if more) -->
           <div class="grid grid-cols-2 gap-2 sm:gap-4">
-            <div
+            <button
               v-for="(image, index) in newsItem.images.slice(1, 3)"
               :key="index"
-              class="relative cursor-pointer group"
+              type="button"
+              class="relative block cursor-pointer group rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-red-800 focus-visible:ring-offset-2"
+              :aria-label="index === 1 && hiddenImageCount > 0 ? t('news.viewAll') : t('news.openImage', { n: index + 2 })"
               @click="index === 1 && hiddenImageCount > 0 ? openGalleryModal() : openImageModal(image)"
             >
               <img
@@ -101,7 +121,7 @@
                   {{ t('news.viewAll') }}
                 </span>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -145,6 +165,9 @@
     <div
       v-if="showGalleryModal"
       class="fixed inset-0 bg-black/95 z-40 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="t('news.allImages')"
       @click.self="closeGalleryModal"
     >
       <div class="container mx-auto px-4 py-8">
@@ -154,23 +177,31 @@
             <span class="text-gray-400 font-normal">({{ newsItem?.images?.length || 0 }})</span>
           </h3>
           <button
+            ref="galleryCloseEl"
+            type="button"
             @click="closeGalleryModal"
-            class="text-white hover:text-gray-300 transition-colors"
-            :aria-label="t('news.backToNews')"
+            class="flex h-11 w-11 items-center justify-center rounded-full text-white hover:text-gray-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            :aria-label="t('news.close')"
           >
             <AppIcon name="close" class="text-[32px]" />
           </button>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
-          <img
+          <button
             v-for="(image, index) in newsItem?.images || []"
             :key="index"
-            :src="sizedImage(image, 'l')"
-            :alt="`Image ${index + 1}`"
-            class="w-full h-32 sm:h-48 object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity"
-            loading="lazy"
+            type="button"
+            class="block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            :aria-label="t('news.openImage', { n: index + 1 })"
             @click="openImageModal(image)"
-          />
+          >
+            <img
+              :src="sizedImage(image, 'l')"
+              alt=""
+              class="w-full h-32 sm:h-48 object-cover rounded-lg cursor-pointer hover:opacity-80 transition-opacity"
+              loading="lazy"
+            />
+          </button>
         </div>
       </div>
     </div>
@@ -179,18 +210,24 @@
     <div
       v-if="showImageModal"
       class="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="displayTitle"
       @click="closeImageModal"
     >
       <div class="relative max-w-7xl max-h-full">
         <button
+          ref="imageCloseEl"
+          type="button"
           @click="closeImageModal"
-          class="absolute top-2 right-2 sm:-top-12 sm:right-0 p-1 rounded-full bg-black/50 sm:bg-transparent text-white hover:text-gray-300 transition-colors"
+          class="absolute top-2 right-2 sm:-top-12 sm:right-0 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 sm:bg-transparent text-white hover:text-gray-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          :aria-label="t('news.close')"
         >
           <AppIcon name="close" class="text-[32px]" />
         </button>
         <img
           :src="sizedImage(selectedImage, 'h')"
-          alt="Full size"
+          :alt="displayTitle"
           class="max-w-full max-h-[90vh] object-contain rounded-lg"
           @click.stop
         />
@@ -200,7 +237,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
@@ -229,6 +266,9 @@ const error = ref(null)
 const showImageModal = ref(false)
 const selectedImage = ref(null)
 const showGalleryModal = ref(false)
+const imageCloseEl = ref(null)
+const galleryCloseEl = ref(null)
+let returnFocusEl = null
 
 // Count of additional images beyond the 2 shown in the preview grid (images[1] + images[2]).
 // images[0] is the main featured image, so additional = images.length - 1, preview shows 2 of them.
@@ -238,22 +278,39 @@ const hiddenImageCount = computed(() => {
 })
 
 // Image modal functions
-const openImageModal = (image) => {
+// Viewers: focus moves to their close button, Esc closes the top one, and
+// focus returns to the photo that opened them.
+const openImageModal = async (image) => {
+  if (!showGalleryModal.value) returnFocusEl = document.activeElement
   selectedImage.value = image
   showImageModal.value = true
+  await nextTick()
+  imageCloseEl.value?.focus()
 }
 
 const closeImageModal = () => {
   showImageModal.value = false
   selectedImage.value = null
+  if (showGalleryModal.value) nextTick(() => galleryCloseEl.value?.focus())
+  else returnFocusEl?.focus?.()
 }
 
-const openGalleryModal = () => {
+const openGalleryModal = async () => {
+  returnFocusEl = document.activeElement
   showGalleryModal.value = true
+  await nextTick()
+  galleryCloseEl.value?.focus()
 }
 
 const closeGalleryModal = () => {
   showGalleryModal.value = false
+  returnFocusEl?.focus?.()
+}
+
+const onKeydown = (e) => {
+  if (e.key !== 'Escape') return
+  if (showImageModal.value) closeImageModal()
+  else if (showGalleryModal.value) closeGalleryModal()
 }
 
 // Get news composable (client-side only)
@@ -276,46 +333,34 @@ const formatDate = (date) => {
   })
 }
 
+// Page title and description follow the article and the chosen language.
+useHead({
+  title: computed(() => (newsItem.value ? `${displayTitle.value} - BakeryHouse` : 'News - BakeryHouse'))
+})
+useSeoMeta({
+  description: computed(() => {
+    const n = newsItem.value
+    if (!n) return undefined
+    const summary = isEn.value && n.summaryEn ? n.summaryEn : n.summary
+    return summary || String(displayContent.value || '').substring(0, 160)
+  }),
+  ogTitle: computed(() => displayTitle.value),
+  ogImage: computed(() => newsItem.value?.imageUrl || newsItem.value?.images?.[0] || undefined)
+})
+
 // Load news data
 onMounted(async () => {
+  window.addEventListener('keydown', onKeydown)
   try {
-    const newsId = route.params.id
-    if (!newsId) {
-      throw new Error('News ID is required')
-    }
-
-    if (import.meta.client) {
-      newsItem.value = await getNewsById(newsId)
-
-      if (!newsItem.value) {
-        throw new Error('News not found')
-      }
-
-      // Update meta tags for SEO
-      const title = currentLocale.value === 'en' && newsItem.value.titleEn
-        ? newsItem.value.titleEn
-        : newsItem.value.title
-
-      const description = currentLocale.value === 'en' && newsItem.value.summaryEn
-        ? newsItem.value.summaryEn
-        : newsItem.value.summary || newsItem.value.content?.substring(0, 160)
-
-      useSeoMeta({
-        title: `${title} - BakeryHouse`,
-        ogTitle: title,
-        description: description,
-        ogDescription: description,
-        ogImage: newsItem.value.imageUrl || '/api/placeholder/1200/630',
-        twitterCard: 'summary_large_image',
-      })
-    }
+    newsItem.value = await getNewsById(route.params.id)
   } catch (err) {
     console.error('Failed to load news:', err)
-    error.value = err.message || 'Failed to load news article'
+    error.value = err?.code === 'news/not-found' ? 'not-found' : 'failed'
   } finally {
     loading.value = false
   }
 })
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <style scoped>

@@ -40,6 +40,19 @@ const has = (list, value) => Array.isArray(list) && list.includes(value)
 export const useCareInfo = () => {
   const { t } = useTranslation()
 
+  // "5–7 min" from the item's own times: smaller number first, one number when
+  // only one is set or both match, and nothing when none is set (no made-up
+  // default).
+  const reheatTime = (item) => {
+    const times = [item?.reheat_time_min, item?.reheat_time_max]
+      .map(Number)
+      .filter((n) => Number.isFinite(n) && n > 0)
+      .sort((a, b) => a - b)
+    if (!times.length) return ''
+    const [lo, hi = lo] = times
+    return `${lo === hi ? lo : `${lo}–${hi}`} ${t('manual.minutes')}`
+  }
+
   const shelfLife = (item) => Number(item?.shelf_life_days ?? item?.shelfLife) || null
 
   const reheat = (item) =>
@@ -50,7 +63,7 @@ export const useCareInfo = () => {
           slash: false,
           label: t('manual.legend.reheat.canReheat'),
           temperature: item.reheat_temperature ? `${item.reheat_temperature}°C` : '',
-          time: `${item.reheat_time_min || 5}–${item.reheat_time_max || 7} ${t('manual.minutes')}`
+          time: reheatTime(item)
         }
       : { ok: false, icon: careIcons.reheat, slash: true, label: t('manual.legend.reheat.cannotReheat') }
 

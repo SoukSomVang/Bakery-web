@@ -56,11 +56,11 @@
       <!-- News Grid -->
       <div v-else>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-          <article
+          <NuxtLink
             v-for="item in visibleNews"
             :key="item.id"
-            class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1 cursor-pointer flex flex-row sm:flex-col"
-            @click="$router.push(`/news/${item.id}`)"
+            :to="`/news/${item.id}`"
+            class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1 cursor-pointer flex flex-row sm:flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-red-800 focus-visible:ring-offset-2"
           >
             <div class="relative w-28 shrink-0 self-stretch overflow-hidden bg-gray-100 sm:w-auto sm:h-48">
               <img
@@ -108,7 +108,7 @@
                 <AppIcon name="chevron_right" class="text-base ml-2" />
               </div>
             </div>
-          </article>
+          </NuxtLink>
         </div>
 
         <!-- Load More Button -->
