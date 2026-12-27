@@ -86,7 +86,10 @@
     "reheatTitle": "ການອຸ່ນ",
     "storageTitle": "ຫຼັງປິດຮ້ານ",
     "displayTitle": "ການຈັດວາງ",
-    "precautionsTitle": "ຂໍ້ຄວນລະວັງ"
+    "precautionsTitle": "ຂໍ້ຄວນລະວັງ",
+    "download": "ດາວໂຫຼດ",
+    "downloading": "ກຳລັງກຽມ PDF…",
+    "downloadFailed": "ບໍ່ສາມາດສ້າງ PDF ໄດ້. ກະລຸນາລອງໃໝ່."
   },
   "products": {
     "cakes": "ເຄັກ",

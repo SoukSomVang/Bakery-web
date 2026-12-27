@@ -86,7 +86,10 @@
     "reheatTitle": "Reheat",
     "storageTitle": "After closing",
     "displayTitle": "Display",
-    "precautionsTitle": "Care notes"
+    "precautionsTitle": "Care notes",
+    "download": "Download",
+    "downloading": "Preparing PDF…",
+    "downloadFailed": "Could not create the PDF. Please try again."
   },
   "products": {
     "cakes": "Cakes",
