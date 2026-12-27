@@ -17,7 +17,7 @@
             <div class="space-y-6">
               <!-- Phone -->
               <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
+                <div class="flex flex-shrink-0 items-center justify-center rounded-full bg-red-100 p-3">
                   <AppIcon name="call" class="text-2xl text-red-600" />
                 </div>
                 <div class="min-w-0">
@@ -28,7 +28,7 @@
 
               <!-- Email -->
               <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
+                <div class="flex flex-shrink-0 items-center justify-center rounded-full bg-red-100 p-3">
                   <AppIcon name="mail" class="text-2xl text-red-600" />
                 </div>
                 <div class="min-w-0">
@@ -39,7 +39,7 @@
 
               <!-- Address -->
               <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
+                <div class="flex flex-shrink-0 items-center justify-center rounded-full bg-red-100 p-3">
                   <AppIcon name="location_on" class="text-2xl text-red-600" />
                 </div>
                 <div class="min-w-0">
@@ -52,7 +52,7 @@
 
               <!-- Social Media -->
               <div class="flex items-start space-x-4 p-4 sm:p-6 bg-gray-50 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                <div class="bg-red-100 p-3 rounded-full flex-shrink-0">
+                <div class="flex flex-shrink-0 items-center justify-center rounded-full bg-red-100 p-3">
                   <AppIcon name="chat" class="text-2xl text-red-600" />
                 </div>
                 <div class="min-w-0">
@@ -96,7 +96,7 @@
               <div class="space-y-4">
                 <!-- Address -->
                 <div class="flex items-start space-x-3">
-                  <div class="bg-red-100 p-2 rounded-full mt-1">
+                  <div class="mt-1 flex flex-shrink-0 items-center justify-center rounded-full bg-red-100 p-2">
                     <AppIcon name="location_on" class="text-base text-red-600" />
                   </div>
                   <div>
@@ -108,7 +108,7 @@
 
                 <!-- Business Hours -->
                 <!-- <div class="flex items-start space-x-3">
-                  <div class="bg-red-100 p-2 rounded-full mt-1">
+                  <div class="mt-1 flex flex-shrink-0 items-center justify-center rounded-full bg-red-100 p-2">
                     <AppIcon name="schedule" class="text-base text-red-600" />
                   </div>
                   <div>

@@ -146,7 +146,7 @@
         <!-- Mobile Menu Button -->
         <button
           @click="toggleMobileMenu"
-          class="lg:hidden p-2 -mr-2"
+          class="lg:hidden -mr-2 inline-flex h-11 w-11 items-center justify-center"
           :aria-expanded="isMobileMenuOpen"
           aria-label="Menu"
         >

@@ -230,8 +230,9 @@
             v-for="n in 3"
             :key="n"
             class="bg-white rounded-lg shadow-lg overflow-hidden animate-pulse"
+            :class="{ 'hidden sm:block': n === 2, 'hidden lg:block': n === 3 }"
           >
-            <div class="h-56 bg-gray-300"></div>
+            <div class="h-44 sm:h-52 bg-gray-300"></div>
             <div class="p-6 space-y-3">
               <div class="h-4 bg-gray-300 rounded w-1/3"></div>
               <div class="h-6 bg-gray-300 rounded w-3/4"></div>
@@ -378,25 +379,27 @@ const formatNewsDate = (date) => {
 // Load products and news
 onMounted(async () => {
   if (import.meta.client) {
-    // Bakery products
-    try {
-      bakeryProducts.value = await getProductsByBakeryType("bakery");
-      console.log("✅ HOME: Bakery products loaded:", bakeryProducts.value.length);
-    } catch (error) {
-      console.error("Failed to load products:", error);
-    } finally {
-      productsLoading.value = false;
-    }
-
-    // Latest news (3 newest published)
-    try {
-      latestNews.value = await getLatestNews(8);
-      console.log("✅ HOME: Latest news loaded:", latestNews.value.length);
-    } catch (error) {
-      console.error("Failed to load news:", error);
-    } finally {
-      newsLoading.value = false;
-    }
+    // Products and news load side by side, so a slow product query does not
+    // hold up the news carousel.
+    const loadProducts = async () => {
+      try {
+        bakeryProducts.value = await getProductsByBakeryType("bakery");
+      } catch (error) {
+        console.error("Failed to load products:", error);
+      } finally {
+        productsLoading.value = false;
+      }
+    };
+    const loadNews = async () => {
+      try {
+        latestNews.value = await getLatestNews(8);
+      } catch (error) {
+        console.error("Failed to load news:", error);
+      } finally {
+        newsLoading.value = false;
+      }
+    };
+    await Promise.all([loadProducts(), loadNews()]);
   } else {
     productsLoading.value = false;
     newsLoading.value = false;

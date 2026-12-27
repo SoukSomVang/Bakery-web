@@ -11,9 +11,10 @@
     <ul
       ref="track"
       class="carousel-track -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 sm:-mx-1 sm:gap-6 sm:px-1 sm:scroll-px-1"
-      :class="{ 'justify-center': !overflowing }"
       :tabindex="overflowing ? 0 : -1"
       @scroll.passive="onScroll"
+      @pointerdown="touched = true"
+      @touchstart.passive="touched = true"
     >
       <li
         v-for="(item, i) in items"
@@ -87,6 +88,9 @@ const atEnd = ref(false)
 const overflowing = ref(false)
 const page = ref(0)
 const pages = ref(1)
+// Set once the visitor swipes or uses the arrows/dots; until then the track is
+// kept at the first slide.
+const touched = ref(false)
 
 const measure = () => {
   const el = track.value
@@ -110,6 +114,7 @@ const smooth = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const go = (dir) => {
   const el = track.value
   if (!el) return
+  touched.value = true
   const slide = el.querySelector('li')
   const step = slide ? slide.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || 0) : el.clientWidth
   // Move by as many whole slides as fit on screen.
@@ -118,24 +123,44 @@ const go = (dir) => {
 }
 
 const toPage = (p) => {
+  touched.value = true
   const el = track.value
   if (el) el.scrollTo({ left: p * el.clientWidth, behavior: smooth() })
 }
 
 let ro
-onMounted(() => {
+// Open on the first slide. iOS Safari can otherwise keep the track snapped to
+// a later slide after the content changes (items arriving from Firestore).
+const toStart = () => {
+  const el = track.value
+  if (el && !touched.value && el.scrollLeft !== 0) el.scrollLeft = 0
   measure()
+}
+
+onMounted(() => {
+  toStart()
+  requestAnimationFrame(toStart)
   ro = new ResizeObserver(measure)
   if (track.value) ro.observe(track.value)
 })
 onBeforeUnmount(() => ro?.disconnect())
-watch(() => props.items.length, () => nextTick(measure))
+watch(() => props.items.length, () => nextTick(toStart))
 </script>
 
 <style scoped>
 .carousel-track {
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+}
+/* Centre the slides when they all fit, without justify-content: center. A
+   centred track that later overflows makes iOS Safari keep the middle slide
+   snapped, so the carousel opens part way through. Auto margins centre when
+   there is room and collapse to 0 when there is not. */
+.carousel-track > li:first-child {
+  margin-inline-start: auto;
+}
+.carousel-track > li:last-child {
+  margin-inline-end: auto;
 }
 .carousel-track::-webkit-scrollbar {
   display: none;

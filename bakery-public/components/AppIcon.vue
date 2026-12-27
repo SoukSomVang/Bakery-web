@@ -25,6 +25,9 @@ defineProps({
   width: 1em;
   height: 1em;
   font-size: 1.25rem;
+  /* Centre on the text line when the icon sits in running text or a plain
+     block; inside flex rows this has no effect. */
+  vertical-align: middle;
 }
 .app-icon {
   overflow: visible;
